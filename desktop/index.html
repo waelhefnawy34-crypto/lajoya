@@ -902,7 +902,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 const LK={on:false,fails:0,until:0,t:null};
 function lockNow(){const pin=S.settings.pin;if(!pin||LK.on)return;LK.on=true;document.querySelectorAll('.ov').forEach(o=>o.style.visibility='hidden');
  const d=document.createElement('div');d.className='lock';d.innerHTML=`<form class="lockbox" autocomplete="off"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h1>حسابات لاجويا</h1></div><p>البرنامج مقفل. أدخل الرقم السري.</p>
- <input id="lkp" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><button class="p" id="lko">فتح</button>${cl?'<button type="button" id="lkf" class="lglater">نسيت كلمة السر؟</button>':''}<p class="st" id="lke"></p></form>`;document.body.append(d);
+ <input id="lkp" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><button class="p" id="lko">فتح</button><p class="st" id="lke"></p></form>`;document.body.append(d);
  const inp=d.querySelector('#lkp');setTimeout(()=>inp.focus(),50);
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const now=Date.now();if(now<LK.until){d.querySelector('#lke').textContent='محاولات كثيرة. انتظر '+Math.ceil((LK.until-now)/1000)+' ثانية';return}
   if(await sha(pin.s+inp.value)===pin.h){LK.on=false;LK.fails=0;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='');idle()}
@@ -1472,7 +1472,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.8.4';
+const LJ_VER='1.8.5';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1644,7 +1644,7 @@ function ljLoginScreen(opt={}){if(document.querySelector('.lock'))return;LK.on=t
  <p>${opt.msg||'تسجيل الدخول'}</p>
  ${cl?`<label class="lgl">اسم المستخدم أو الإيميل<input id="lku" autocomplete="username" dir="auto" value="${esc(last)}" placeholder="name@example.com"></label>`:''}
  <label class="lgl">${cl?'كلمة السر':'الرقم السري'}<input id="lkp" type="password" autocomplete="current-password"></label>
- <button class="p" id="lko">دخول</button>${opt.later?'<button type="button" id="lkl" class="lglater">لاحقاً</button>':''}<p class="st" id="lke"></p></form>`;document.body.append(d);
+ <button class="p" id="lko">دخول</button>${cl?'<button type="button" id="lkf" class="lglater">نسيت كلمة السر؟</button>':''}${opt.later?'<button type="button" id="lkl" class="lglater">لاحقاً</button>':''}<p class="st" id="lke"></p></form>`;document.body.append(d);
  const u=d.querySelector('#lku'),p=d.querySelector('#lkp'),er=d.querySelector('#lke'),go=d.querySelector('#lko');setTimeout(()=>(u&&!u.value?u:p).focus(),60);
  const done=()=>{LK.on=false;LK.fails=0;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='');idle();permUI();route()};
  const l=d.querySelector('#lkl');if(l)l.onclick=()=>{LK.on=false;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='')};
