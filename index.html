@@ -637,7 +637,7 @@ async function saveFile(filename,blob){if(window.lj){try{const ok=await lj.saveA
  try{await dl.save({filename,data:blob});}catch(e){toast('لم يتم التنزيل')}}
 function snapshot(){return {v:1,at:new Date().toISOString(),accounts:S.acc,entries:[...S.ent.values()],assets:S.assets,prepaid:S.prepaid,shifts:S.shifts,employees:S.employees,payroll:S.payroll,inventory:S.inventory,settings:S.settings}}
 V.backup=()=>head('نسخ احتياطي وتصدير','البيانات محفوظة تلقائياً في قاعدة بيانات البرنامج')+(window.lj&&!window.LJ_CLOUD?`<div class="card"><h3 style="margin-top:0">قاعدة البيانات على هذا الجهاز</h3><p>الملف: <code>${esc(S.dbPath||'')}</code></p><p class="st">قاعدة SQLite تُحفظ تلقائياً بعد كل تعديل، وتُنسخ نسخة يومية في مجلد backups بجانبها (آخر 30 يوماً). يمكن فتحها ببرنامج DB Browser for SQLite.</p><div class="bar"><button id="opf">فتح مجلد القاعدة</button><button class="p" id="bdb">حفظ نسخة من القاعدة</button><button class="d" id="rdb">استعادة قاعدة من ملف</button></div></div>`:'')+
- ``+xCard()+`<div class="card"><h3 style="margin-top:0">تصدير</h3><div class="bar"><button class="p" id="bj">تنزيل نسخة احتياطية كاملة (JSON)</button><button id="bx">تصدير الدفاتر كاملة إلى Excel</button></div>
+ ``+xCard()+abCard()+`<div class="card"><h3 style="margin-top:0">تصدير</h3><div class="bar"><button class="p" id="bj">تنزيل نسخة احتياطية كاملة (JSON)</button><button id="bx">تصدير الدفاتر كاملة إلى Excel</button></div>
  <p class="st">ملف Excel يحتوي على اليومية وشجرة الحسابات وميزان المراجعة وسجل الأصول والمصروفات المقدمة والشفتات والرواتب والمخزون.</p></div>
  <div class="card"><h3 style="margin-top:0">استعادة من نسخة احتياطية</h3><p>سيحل محتوى الملف محل كل البيانات الحالية.</p><input type="file" id="fi" accept=".json,application/json"></div>`;
 V.backup.bind=()=>{if(window.lj&&!window.LJ_CLOUD){$('#opf').onclick=()=>lj.openFolder();$('#bdb').onclick=async()=>{if(await lj.backupNow())toast('تم حفظ النسخة')};$('#rdb').onclick=async()=>{if(!(await ask('استبدال كل البيانات الحالية بقاعدة من ملف؟ تُحفظ نسخة من الحالية قبل الاستبدال.','استعادة')))return;try{if(await lj.restoreDb()){S.ready=false;await start();toast('تمت الاستعادة')}}catch(e){toast(e.message)}}}
@@ -876,11 +876,33 @@ async function showAudit(){if(!ICL())return toast('سجّل الدخول للس�
 document.addEventListener('click',e=>{if(e.target.closest('#audB')){e.preventDefault();showAudit()}});
 const xCard=()=>`<div class="card"><h3>ملف برو الكامل</h3><p>ملف Excel واحد فيه كل أوراق الدفاتر: شجرة الحسابات، اليومية، ميزان المراجعة، قائمة الدخل، المركز المالي، التدفقات النقدية، سجل الأصول، المصروفات المقدمة، الشفتات، الرواتب، والمخزون.</p><div class="bar" style="margin:0"><button class="p" data-x="pro">تصدير ملف برو (Excel)</button></div></div>
 <div class="card"><h3>استيراد</h3><p>قيود من ملف Excel بأعمدة: رقم القيد، التاريخ، رقم المستند، البيان، كود الحساب، مدين، دائن. وتقدر تستورد ورقة اليومية من ملف برو نفسه. والفواتير صورة أو PDF من زر "قيد من فاتورة".</p><div class="bar" style="margin:0"><button class="p" data-x="imx">استيراد قيود من Excel</button><button data-x="tpl">تنزيل نموذج الاستيراد</button><button data-inv>قيد من فاتورة</button></div></div>`;
+/* ============ النسخ التلقائي ============ */
+const abCard=()=>`<div class="card" id="autob"><h3>النسخ التلقائي</h3><p class="st">جاري التحميل…</p></div>`;
+async function abFill(){const el=document.getElementById('autob');if(!el)return;let h='<h3>النسخ التلقائي</h3>';
+ if(window.lj&&lj.backupInfo){try{const i=await lj.backupInfo();h+=`<p><span class="tag ok">على هذا الجهاز</span> نسخة كل ساعتين وعند فتح البرنامج وإغلاقه، ويحتفظ بآخر 30 يوماً.${i.last?' آخر نسخة: <b>'+esc(i.last)+'</b>':''}</p>
+  <p class="st">المجلد: <code>${esc(i.dir)}</code></p><p>${i.mirror?`<span class="tag ok">نسخة إضافية</span> تُنسخ أيضاً مع المرفقات إلى <code>${esc(i.mirror)}</code>`:'<span class="tag w">بدون نسخة إضافية</span> اختر فلاشة أو مجلد Google Drive أو OneDrive عشان لو تعطل الجهاز تبقى النسخ.'}</p>
+  <div class="bar"><button class="p" data-ab="mirror">${i.mirror?'تغيير المجلد الإضافي':'اختيار مجلد إضافي'}</button>${i.mirror?'<button data-ab="nomirror">إلغاء المجلد الإضافي</button>':''}<button data-ab="open">فتح مجلد النسخ</button><button data-ab="now">نسخة الآن</button></div>`}catch(e){}}
+ if(ICL()){const {data,error}=await CL.client.from('lj_backups').select('id,at,n_entries').order('at',{ascending:false}).limit(30);
+  if(error)h+='<p class="st">النسخ السحابية متاحة لمالك الحساب فقط.</p>';
+  else h+=`<p><span class="tag ok">في السحابة</span> نسخة كاملة كل يوم الساعة 3 الفجر، ويحتفظ بآخر 30 نسخة. تقدر تنزل أي نسخة وتستعيدها من "استعادة من نسخة احتياطية".</p>
+  <div class="bar"><button class="p" data-ab="cnow">نسخة سحابية الآن</button></div><div class="scroll"><table><thead><tr><th>الوقت</th><th class="n">عدد القيود</th><th></th></tr></thead><tbody>${data.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString('en-GB'))}</td><td class="n">${r.n_entries}</td><td><button class="sm" data-abd="${r.id}">تنزيل</button></td></tr>`).join('')||'<tr><td colspan="3" class="empty">لا توجد نسخ بعد</td></tr>'}</tbody></table></div>`}
+ else if(typeof CL!=='undefined')h+='<p class="st">سجّل الدخول للسحابة لترى النسخ السحابية اليومية.</p>';
+ else h+='<p class="st">بياناتك في هذا الرابط محفوظة تلقائياً في قاعدة بيانات Claude. للنسخ الخارجية استخدم "تصدير ملف برو" أو النسخة الكاملة JSON.</p>';
+ el.innerHTML=h}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ab],[data-abd]');if(!b)return;e.preventDefault();const k=b.dataset.ab;
+ try{if(k==='mirror'){if(await lj.pickMirror())toast('تم تفعيل النسخ للمجلد الإضافي')}
+ if(k==='nomirror')await lj.clearMirror();if(k==='open')await lj.openBackups();if(k==='now'){await lj.backupTick();toast('تم أخذ نسخة')}
+ if(k==='cnow'){const {error}=await CL.client.rpc('lj_take_backup');if(error)throw error;toast('تم أخذ نسخة سحابية')}
+ if(b.dataset.abd){const {data,error}=await CL.client.from('lj_backups').select('*').eq('id',+b.dataset.abd).single();if(error)throw error;const R=data.registers||{},g=k=>R[k]?.rows||[];
+  const snap={v:1,at:data.at,accounts:g('accounts'),entries:data.entries||[],assets:g('assets'),prepaid:g('prepaid'),shifts:g('shifts'),employees:g('employees'),payroll:g('payroll'),inventory:g('inventory'),settings:g('settings')[0]||{}};
+  await saveFile('lajoya-cloud-backup-'+String(data.at).slice(0,10)+'.json',new Blob([JSON.stringify(snap)],{type:'application/json'}))}
+ abFill()}catch(er){toast('تعذر التنفيذ: '+(er.message||er))}});
+
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
  if(!S.ready){return}
- const y=scrollY;$('#main').innerHTML=(S.live?'':`<div class="banner">${S.note||'قاعدة البيانات غير متصلة. أي تعديل لن يُحفظ.'}</div>`)+v();v.bind&&v.bind();addTools();if(S.settings.pin&&!LK.started){LK.started=1;lockNow()}
+ const y=scrollY;$('#main').innerHTML=(S.live?'':`<div class="banner">${S.note||'قاعدة البيانات غير متصلة. أي تعديل لن يُحفظ.'}</div>`)+v();v.bind&&v.bind();addTools();abFill();if(S.settings.pin&&!LK.started){LK.started=1;lockNow()}
  const mn=$('#mn');if(mn)mn.onclick=()=>$('#nav').classList.toggle('open');
  if(route.last===h)scrollTo(0,y);else scrollTo(0,0);route.last=h}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-no],[data-led]');if(!t||t.closest('.dlg'))return;
