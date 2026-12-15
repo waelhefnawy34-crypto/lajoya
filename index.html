@@ -197,6 +197,11 @@ input,select,textarea{font-size:16px}
 }
 @media print{.mbar,.navbk{display:none!important}}
 .mnew{display:grid;gap:8px}.mnew button{display:flex;align-items:center;gap:10px;justify-content:flex-start;min-height:52px;font-size:16px}.mnew svg{width:22px;height:22px;stroke:currentColor}
+
+#ljupd{position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9999;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#5c3116;color:#fff;padding:10px 14px;border-radius:14px;box-shadow:0 8px 24px #0004;font-weight:600}
+#ljupd .btn{background:#fff;color:#5c3116;border:0;padding:8px 14px;border-radius:10px;font-weight:700}
+#ljupd .x{background:none;border:0;color:#fff;font-size:18px}
+@media(min-width:900px){#ljupd{inset-inline:auto;left:20px;bottom:20px;max-width:420px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1398,6 +1403,16 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
  const mark=()=>{const h=location.hash.slice(1)||'dash';bar.querySelectorAll('[data-mb]').forEach(a=>a.classList.toggle('on',a.dataset.mb===h))};addEventListener('hashchange',()=>{close();mark()});mark();
  bar.addEventListener('click',e=>{const a=e.target.closest('a[data-mb]');if(a&&location.hash==='#'+a.dataset.mb){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}});
 })();
+
+/* ============ lj-update ============ */
+const LJ_VER='1.7.2';
+function updBanner(msg,fn){let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
+window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
+if(window.__ljUpd)window.ljUpdateReady(window.__ljUpd);
+if(window.LJ_CLOUD){
+ const chk=async()=>{try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==LJ_VER)updBanner('نسخة جديدة متاحة ('+v+')',async()=>{try{const g=await navigator.serviceWorker?.getRegistration();await g?.update();const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('lj-app')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}catch(e){}};
+ setTimeout(chk,3000);setInterval(chk,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+}
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
