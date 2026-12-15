@@ -208,6 +208,10 @@ input,select,textarea{font-size:16px}
 .pdfpage.bclab{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:34mm;gap:3mm;padding:6mm;align-content:start}.bclab .lab{border:1px dashed #bbb;border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5mm;overflow:hidden;color:#000;background:#fff}.bclab .lab small{font-size:8pt;color:#555}.bclab .lab b{font-size:9.5pt;text-align:center;line-height:1.2;max-height:2.4em;overflow:hidden}.bclab .lab svg{max-width:100%;height:auto}
 .phc{width:52px;padding:4px!important}.ph{width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:10px;overflow:hidden;display:grid;place-items:center;border:1px dashed var(--line);background:var(--ld2,#0001);color:#a8551b}.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .apit .apimg{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none}
+.umpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.umpg label{display:flex;gap:6px;align-items:center;font-size:14px;flex-direction:row}.umpg input{min-height:auto;width:18px;height:18px}
+body.ro #main button.p:not([data-dbsave]):not(.tools *),body.ro #main .ii,body.ro #main [data-di],body.ro .mbar .mbnew,body.ro #mbNew{pointer-events:none;opacity:.4}
+body.noexp .tools{display:none!important}
+#cloudSt .rl{opacity:.85}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1446,7 +1450,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.7.7';
+const LJ_VER='1.7.8';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1529,6 +1533,61 @@ const timer=setTimeout(()=>{if(!S.ready){S.ready=true;S.note='تعذر الوص�
  let gotE=false,gotC=false;const done=()=>{if(gotE&&gotC){clearTimeout(timer);S.ready=true;S.live=true;rebuild();if(!document.querySelector('.ov'))route()}};
  unsubs.push(db.collection('entries').onSnapshot(snap=>{S.ent=new Map(snap.docs.map(d=>{const x=d.data();return [x.no,x]}));if(!snap.metadata.fromCache)gotE=true;done();},err=>{S.note='خطأ في قراءة القيود: '+err.code;S.ready=true;route()}));
  unsubs.push(db.collection('cfg').onSnapshot(snap=>{for(const d of snap.docs){const x=d.data();if(d.id==='settings')S.settings=Object.assign({},x.rows?.[0]||{});else S[d.id==='accounts'?'acc':d.id]=JSON.parse(JSON.stringify(x.rows||[]))}if(!snap.metadata.fromCache)gotC=true;done()},err=>{S.note='خطأ في قراءة الإعدادات: '+err.code;S.ready=true;route()}));}
+/* lj-perms: المستخدمين والصلاحيات */
+const PG=[['dash','لوحة التحكم'],['checks','فحص ومطابقة'],['coa','شجرة الحسابات'],['journal','قيود اليومية'],['ledger','كشف حساب'],['tb','ميزان المراجعة'],['pl','قائمة الدخل'],['bs','المركز المالي'],['cf','التدفقات النقدية'],['shifts','مطابقة الشفتات'],['assets','سجل الأصول'],['prepaid','المصروفات المقدمة'],['payroll','الرواتب'],['inventory','المخزون'],['backup','نسخ احتياطي وتصدير'],['settings','الإعدادات'],['users','المستخدمين والصلاحيات']];
+const ROLES={owner:'المالك',admin:'مدير',editor:'محاسب',entry:'مدخل بيانات',viewer:'مشاهد فقط'};
+const ROLE_PG={owner:PG.map(p=>p[0]),admin:PG.map(p=>p[0]),editor:PG.map(p=>p[0]).filter(p=>p!=='users'),entry:['dash','journal','ledger','shifts','inventory'],viewer:['dash','journal','ledger','tb','pl','bs','cf']};
+const ME={role:null,perms:{},name:'',email:''};
+try{Object.assign(ME,JSON.parse(localStorage.getItem('lj-me')||'{}'))}catch(e){}
+const myRole=()=>(typeof CL!=='undefined'&&CL.user&&ME.role)?ME.role:(window.LJ_CLOUD&&ME.role?ME.role:'owner');
+const myPages=()=>{const r=myRole();const p=ME.perms&&Array.isArray(ME.perms.pages)&&r!=='owner'?ME.perms.pages:ROLE_PG[r]||[];return new Set([...p,'dash'])};
+const canPage=h=>myPages().has(h)||!PG.some(p=>p[0]===h);
+const canWrite=kind=>{const r=myRole();if(r==='viewer')return false;if(r==='entry')return kind==='e'||kind==='inventory'||kind==='shifts';return true};
+const canExport=()=>myRole()==='owner'||ME.perms?.exp!==false&&myRole()!=='viewer'||ME.perms?.exp===true;
+async function loadMe(){if(typeof CL==='undefined'||!CL.client||!CL.user)return;try{const em=(CL.user.email||'').toLowerCase();const {data,error}=await CL.client.from('lj_members').select('*').ilike('email',em).limit(1);if(error)return;
+ const m=data&&data[0];const nw=m&&m.active!==false?{role:m.role,perms:m.perms||{},name:m.name||'',email:em}:{role:'viewer',perms:{pages:[]},name:'',email:em,none:1};
+ const ch=JSON.stringify(nw)!==JSON.stringify({role:ME.role,perms:ME.perms,name:ME.name,email:ME.email,...(ME.none?{none:1}:{})});Object.keys(ME).forEach(k=>delete ME[k]);Object.assign(ME,nw);localStorage.setItem('lj-me',JSON.stringify(ME));if(ch){permUI();route()}}catch(e){}}
+function permUI(){const ps=myPages();document.querySelectorAll('nav a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h&&PG.some(p=>p[0]===h))a.style.display=ps.has(h)?'':'none'});
+ document.body.classList.toggle('ro',!canWrite('x')&&!canWrite('e'));document.body.classList.toggle('noexp',!canExport());document.body.dataset.role=myRole();
+ const b=document.getElementById('cloudSt');if(b&&CL?.user&&ME.role){let t=b.querySelector('.rl');if(!t){t=document.createElement('span');t.className='rl';b.append(t)}t.textContent=' · '+(ME.name||'')+' ('+(ROLES[ME.role]||ME.role)+')'}}
+/* حراسة الحفظ */
+{const se=saveEntry,de=delEntry,sc=saveCfg,ss=saveSettings;const deny=()=>{toast('مالكش صلاحية تعمل التعديل ده');return Promise.reject(new Error('no-perm'))};
+ saveEntry=function(e){if(!canWrite('e'))return deny();if(myRole()==='entry'){const old=S.ent.get(e.no);if(old&&old.by&&old.by!==ME.email)return deny()}if(!e.by&&CL?.user)e.by=(CL.user.email||'').toLowerCase();return se(e)};
+ delEntry=function(n){const r=myRole();if(r==='viewer')return deny();if(r==='entry'){const o=S.ent.get(n);if(!o||o.by!==ME.email)return deny()}return de(n)};
+ saveCfg=function(k){if(!canWrite(k))return deny();return sc(k)};saveSettings=function(){if(!canWrite('settings'))return deny();return ss()}}
+{const r0=route;route=function(){const h=location.hash.slice(1)||'dash';if(S.ready&&!canPage(h)){$('#main').innerHTML=head('غير مسموح','')+'<div class="card"><p>الصفحة دي مش ضمن صلاحياتك. كلم المالك لو محتاجها.</p></div>';permUI();return}r0();permUI()}}
+/* صفحة المستخدمين */
+const UM={list:null,err:''};
+async function umLoad(){UM.err='';try{const {data,error}=await CL.client.from('lj_members').select('*').order('added_at');if(error)throw error;UM.list=data}catch(e){UM.err=e.message||String(e);UM.list=[]}}
+V.users=()=>{if(typeof CL==='undefined'||!CL.user)return head('المستخدمين والصلاحيات','')+'<div class="card"><p>لازم تسجل دخول للسحابة الأول من "سجّل الدخول للمزامنة".</p></div>';
+ if(!UM.list){umLoad().then(()=>route());return head('المستخدمين والصلاحيات','جاري التحميل…')}
+ const L=UM.list;const noCols=L.length&&!('perms' in L[0]);
+ return head('المستخدمين والصلاحيات',`${L.length} مستخدم`,`<button class="p" id="umAdd">+ مستخدم جديد</button>`)+
+ (noCols?`<div class="banner">لازم تشغّل ملف supabase-permissions.sql مرة واحدة في Supabase عشان الصلاحيات التفصيلية تشتغل.</div>`:'')+(UM.err?`<div class="banner">${esc(UM.err)}</div>`:'')+
+ `<div class="card scroll"><table class="stack"><thead><tr><th>الاسم</th><th>الإيميل</th><th>الدور</th><th>الصفحات</th><th>الحالة</th><th></th></tr></thead><tbody>${L.map((m,i)=>{const pg=Array.isArray(m.perms?.pages)?m.perms.pages:ROLE_PG[m.role]||[];return `<tr><td>${esc(m.name||'—')}</td><td dir="ltr">${esc(m.email)}</td><td><span class="tag">${ROLES[m.role]||m.role}</span></td><td class="st">${m.role==='owner'?'الكل':pg.length+' صفحة'}</td><td>${m.active===false?'<span class="tag w">موقوف</span>':'<span class="tag ok">نشط</span>'}</td><td><button class="sm" data-um="${i}">تعديل</button></td></tr>`}).join('')}</tbody></table></div>
+ <div class="card"><h3>إزاي تضيف مستخدم</h3><p>1. اضغط "+ مستخدم جديد" واكتب إيميله ودوره والصفحات المسموحة.</p><p>2. اعمل له كلمة مرور من Supabase: <a href="https://supabase.com/dashboard/project/mvlkaespqqofjzdrvxgf/auth/users" target="_blank" rel="noopener">صفحة المستخدمين</a> ← Add user ← Create new user ← اكتب نفس الإيميل وكلمة مرور وفعّل Auto Confirm.</p><p>3. ابعت له رابط البرنامج والإيميل وكلمة المرور، ويدخل من "سجّل الدخول للمزامنة".</p>
+ <p class="st">الأدوار: <b>المالك</b> كل حاجة · <b>مدير</b> كل حاجة + إدارة المستخدمين · <b>محاسب</b> كل الدفاتر بدون إدارة المستخدمين · <b>مدخل بيانات</b> يضيف قيود ويعدّل قيوده هو بس + الجرد والشفتات · <b>مشاهد</b> يتفرج على التقارير بس من غير تعديل.</p></div>`};
+V.users.bind=()=>{const b=$('#umAdd');if(b)b.onclick=()=>umEdit(null);document.querySelectorAll('[data-um]').forEach(x=>x.onclick=()=>umEdit(+x.dataset.um))};
+function umEdit(i){const m=i!=null?UM.list[i]:{email:'',name:'',role:'entry',perms:{},active:true};const isOwner=m.role==='owner';const meOwner=myRole()==='owner';
+ const pg=new Set(Array.isArray(m.perms?.pages)?m.perms.pages:ROLE_PG[m.role]||[]);
+ const ov=modal(`<h3>${i!=null?'تعديل مستخدم':'مستخدم جديد'}</h3><div class="grid"><label>الإيميل<input id="ue" dir="ltr" value="${esc(m.email)}" ${i!=null?'disabled':''} autocomplete="off"></label><label>الاسم<input id="un" value="${esc(m.name||'')}"></label>
+ <label>الدور<select id="ur" ${isOwner?'disabled':''}>${Object.entries(ROLES).filter(([k])=>k!=='owner'||isOwner||meOwner).map(([k,v])=>`<option value="${k}" ${m.role===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>الحالة<select id="ua" ${isOwner?'disabled':''}><option value="1" ${m.active!==false?'selected':''}>نشط</option><option value="0" ${m.active===false?'selected':''}>موقوف</option></select></label></div>
+ <h4 style="margin:14px 0 6px">الصفحات المسموحة</h4><div class="umpg">${PG.map(([k,t])=>`<label><input type="checkbox" value="${k}" ${pg.has(k)||isOwner?'checked':''} ${isOwner||k==='dash'?'disabled':''}> ${t}</label>`).join('')}</div>
+ <label style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="ux" ${m.perms?.exp!==false?'checked':''} style="min-height:auto"> مسموح له يصدّر ويطبع (Excel / PDF)</label>
+ <div class="bar" style="margin-top:14px"><button class="p" id="us">حفظ</button>${i!=null&&!isOwner&&meOwner?'<button class="d" id="ud">حذف المستخدم</button>':''}<button id="uc">إلغاء</button></div>`);
+ const rs=ov.querySelector('#ur');rs.onchange=()=>{const d=new Set(ROLE_PG[rs.value]||[]);ov.querySelectorAll('.umpg input').forEach(c=>{if(!c.disabled)c.checked=d.has(c.value)})};
+ ov.querySelector('#uc').onclick=()=>ov.remove();
+ ov.querySelector('#us').onclick=async()=>{const email=ov.querySelector('#ue').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email))return toast('اكتب إيميل صحيح');
+  const row={email,name:ov.querySelector('#un').value.trim(),role:isOwner?'owner':rs.value,active:isOwner?true:ov.querySelector('#ua').value==='1',perms:{pages:[...ov.querySelectorAll('.umpg input:checked')].map(c=>c.value),exp:ov.querySelector('#ux').checked}};
+  let {error}=await CL.client.from('lj_members').upsert(row,{onConflict:'email'});
+  if(error&&/column|perms|active|name/i.test(error.message)){({error}=await CL.client.from('lj_members').upsert({email,role:['owner','editor','viewer'].includes(row.role)?row.role:'editor'},{onConflict:'email'}));if(!error)toast('اتحفظ الدور بس. شغّل ملف الصلاحيات في Supabase عشان باقي الإعدادات')}
+  if(error)return toast('تعذر الحفظ: '+error.message);ov.remove();UM.list=null;toast('تم حفظ المستخدم');if(email===ME.email)loadMe();route()};
+ const d=ov.querySelector('#ud');if(d)d.onclick=async()=>{if(!await ask('حذف '+m.email+'؟ مش هيقدر يدخل البرنامج تاني.','حذف'))return;const {error}=await CL.client.from('lj_members').delete().eq('email',m.email);if(error)return toast(error.message);ov.remove();UM.list=null;route()}}
+{const n=document.querySelector('nav a[href="#settings"]');if(n&&!document.querySelector('nav a[href="#users"]')){const a=document.createElement('a');a.href='#users';a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/></svg><span>المستخدمين والصلاحيات</span>';n.after(a)}}
+setInterval(loadMe,60000);setTimeout(loadMe,2500);addEventListener('focus',()=>loadMe());
+window.ME=ME;window.permUI=permUI;window.canPage=canPage;window.canWrite=canWrite;
+
 start();
 
 }
