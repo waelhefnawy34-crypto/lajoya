@@ -222,6 +222,9 @@ body.noexp .tools{display:none!important}
 .hmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.hmt a{display:block;color:inherit;text-decoration:none}.hmt h3{margin:0 0 8px}.hmt b{font-size:22px;display:block}.hmt .p{margin-top:10px;width:100%}
 body.limited .vfab,body.limited .cfab{display:none!important}
 @media(max-width:900px){header.top h2{display:block;width:100%;margin-top:8px}}
+.lgbox .lgl{display:flex;flex-direction:column;gap:6px;text-align:right;font-size:14px;margin:8px 0;color:#f5ece2}.lgbox .lgl input{font-size:17px}.lgbox .lglater{background:transparent;color:#f5ece2;border:1px solid #fff4;margin-top:8px;width:100%}
+.lock{z-index:10050!important}
+.lgbox input{letter-spacing:normal!important;text-align:start!important;font-size:17px!important}.lgbox #lku{direction:ltr;text-align:left!important}.lgbox .brand h1{white-space:nowrap;font-size:26px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1467,7 +1470,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.8.1';
+const LJ_VER='1.8.2';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1599,7 +1602,7 @@ function umEdit(i){const m=i!=null?UM.list[i]:{email:'',name:'',role:'entry',per
   const row={email,name:ov.querySelector('#un').value.trim(),role:isOwner?'owner':rs.value,active:isOwner?true:ov.querySelector('#ua').value==='1',perms:{pages:[...ov.querySelectorAll('.umpg input:checked')].map(c=>c.value),exp:ov.querySelector('#ux').checked}};
   let {error}=await CL.client.from('lj_members').upsert(row,{onConflict:'email'});
   if(error&&/column|perms|active|name/i.test(error.message)){({error}=await CL.client.from('lj_members').upsert({email,role:['owner','editor','viewer'].includes(row.role)?row.role:'editor'},{onConflict:'email'}));if(!error)toast('اتحفظ الدور بس. شغّل ملف الصلاحيات في Supabase عشان باقي الإعدادات')}
-  if(error)return toast('تعذر الحفظ: '+error.message);ov.remove();UM.list=null;toast('تم حفظ المستخدم');if(email===ME.email)loadMe();route()};
+  if(error)return toast('تعذر الحفظ: '+error.message);ov.remove();UM.list=null;try{UN.add(row.name,email)}catch(e){}toast('تم حفظ المستخدم');if(email===ME.email)loadMe();route()};
  const d=ov.querySelector('#ud');if(d)d.onclick=async()=>{if(!await ask('حذف '+m.email+'؟ مش هيقدر يدخل البرنامج تاني.','حذف'))return;const {error}=await CL.client.from('lj_members').delete().eq('email',m.email);if(error)return toast(error.message);ov.remove();UM.list=null;route()}}
 {const n=document.querySelector('nav a[href="#settings"]');if(n&&!document.querySelector('nav a[href="#users"]')){const a=document.createElement('a');a.href='#users';a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/></svg><span>المستخدمين والصلاحيات</span>';n.after(a)}}
 setInterval(loadMe,60000);setTimeout(loadMe,2500);addEventListener('focus',()=>loadMe());
@@ -1630,6 +1633,34 @@ V.myhome=()=>{const ps=myPages();const T=[];const n=fmt;
  return head('أهلاً '+esc(ME.name||''),'الصفحات المتاحة لك')+(T.length?`<div class="hmgrid">${T.map(([k,t,a,b,x])=>`<div class="card hmt"><a href="#${k}"><h3>${t}</h3>${a?`<b>${a}</b>`:''}${b?`<p class="st">${b}</p>`:''}</a>${x}</div>`).join('')}</div>`:'<div class="card"><p>لسه مفيش صفحات متاحة لك. كلم المالك.</p></div>')};
 V.myhome.bind=()=>{const c=document.getElementById('hmCam');if(c)c.onclick=()=>invCam()};
 {const r1=route;route=function(){const h=location.hash.slice(1)||'dash';if(S.ready&&h==='dash'&&!myPages().has('dash')){$('#main').innerHTML=V.myhome();V.myhome.bind();try{addTools()}catch(e){}permUI();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#dash'));scrollTo(0,0);return}r1()}}
+
+/* lj-login: شاشة دخول بالإيميل/اسم المستخدم وكلمة السر */
+const UN={get:()=>{try{return JSON.parse(localStorage.getItem('lj-unames')||'{}')}catch(e){return {}}},add:(n,em)=>{if(!n||!em)return;const m=UN.get();m[vnorm(n)]=em;localStorage.setItem('lj-unames',JSON.stringify(m))}};
+function ljLoginScreen(opt={}){if(document.querySelector('.lock'))return;LK.on=true;document.querySelectorAll('.ov').forEach(o=>o.style.visibility='hidden');
+ const cl=typeof CL!=='undefined'&&CL.client,pin=S.settings.pin,last=(CL?.user?.email)||ME.email||localStorage.getItem('lj-last-email')||'';
+ const d=document.createElement('div');d.className='lock';d.innerHTML=`<form class="lockbox lgbox" autocomplete="on"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h1>حسابات لاجويا</h1></div>
+ <p>${opt.msg||'تسجيل الدخول'}</p>
+ ${cl?`<label class="lgl">اسم المستخدم أو الإيميل<input id="lku" autocomplete="username" dir="auto" value="${esc(last)}" placeholder="name@example.com"></label>`:''}
+ <label class="lgl">${cl?'كلمة السر':'الرقم السري'}<input id="lkp" type="password" autocomplete="current-password"></label>
+ <button class="p" id="lko">دخول</button>${opt.later?'<button type="button" id="lkl" class="lglater">لاحقاً</button>':''}<p class="st" id="lke"></p></form>`;document.body.append(d);
+ const u=d.querySelector('#lku'),p=d.querySelector('#lkp'),er=d.querySelector('#lke'),go=d.querySelector('#lko');setTimeout(()=>(u&&!u.value?u:p).focus(),60);
+ const done=()=>{LK.on=false;LK.fails=0;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='');idle();permUI();route()};
+ const l=d.querySelector('#lkl');if(l)l.onclick=()=>{LK.on=false;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='')};
+ d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const now=Date.now();if(now<LK.until){er.textContent='محاولات كثيرة. انتظر '+Math.ceil((LK.until-now)/1000)+' ثانية';return}
+  const pw=p.value;if(!pw){er.textContent='اكتب كلمة السر';return}
+  const fail=t=>{LK.fails=(LK.fails||0)+1;p.value='';if(LK.fails>=5)LK.until=Date.now()+30000*Math.pow(2,LK.fails-5);er.textContent=t;go.disabled=false;go.textContent='دخول'};
+  if(!cl){if(pin&&await sha(pin.s+pw)===pin.h)return done();return fail('الرقم السري غير صحيح')}
+  let id=(u.value||'').trim();if(!id)return fail('اكتب اسم المستخدم أو الإيميل');
+  if(!id.includes('@')){const em=UN.get()[vnorm(id)];if(!em)return fail('اسم المستخدم ده مش معروف على الجهاز ده. ادخل بالإيميل أول مرة');id=em}
+  go.disabled=true;go.textContent='جاري الدخول…';
+  try{const {data,error}=await CL.client.auth.signInWithPassword({email:id,password:pw});
+   if(error){if(!navigator.onLine||/fetch|network/i.test(error.message)){if(pin&&id===last&&await sha(pin.s+pw)===pin.h)return done();return fail('مفيش إنترنت. ادخل بالرقم السري بتاع الجهاز')}return fail(/invalid/i.test(error.message)?'الإيميل أو كلمة السر غلط':'تعذر الدخول: '+error.message)}
+   const em=(data.user.email||'').toLowerCase();if(em!==(ME.email||'')){Object.keys(ME).forEach(k=>delete ME[k]);localStorage.removeItem('lj-me')}
+   CL.user=data.user;CL.status='on';localStorage.setItem('lj-last-email',em);clBadge();await loadMe();if(ME.name)UN.add(ME.name,em);UN.add(em.split('@')[0],em);done();toast('أهلاً '+(ME.name||''));clSync()}
+  catch(e){if(pin&&id===last&&await sha(pin.s+pw)===pin.h)return done();fail('تعذر الاتصال: '+(e.message||e))}}}
+lockNow=function(){if(LK.on)return;const cl=typeof CL!=='undefined'&&CL.client;if(!cl&&!S.settings.pin)return;ljLoginScreen({msg:'البرنامج مقفل. سجّل دخولك تاني.'})};
+clLogin=function(){ljLoginScreen({later:!window.LJ_CLOUD})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lock]');if(!b)return;const cl=typeof CL!=='undefined'&&CL.client;if(cl||S.settings.pin){e.preventDefault();e.stopImmediatePropagation();lockNow()}},true);
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
