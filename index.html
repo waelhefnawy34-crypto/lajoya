@@ -629,7 +629,7 @@ function editEmp(i){const e=i!=null?S.employees[i]:{id:Math.max(1000,...S.employ
 
 /* ============ المخزون والإقفال ============ */
 V.inventory=()=>{const it=S.inventory;const tot=it.reduce((s,x)=>s+(x.qty||0)*(x.cost||0),0);const st=set();const cats=[...new Set(it.map(x=>x.cat))];
- return head('المخزون وإقفال المتاجرة',`${it.length} صنف · قيمة الجرد الحالي ${fmt(tot)} · رصيد بضاعة آخر المدة في الدفاتر ${fmt(bal(st.stock,null,today()))}`,`<button id="addI">+ صنف</button><button class="p" id="close">إقفال شهر (تكلفة المبيعات)</button>`)+
+ return head('المخزون وإقفال المتاجرة',`${it.length} صنف · قيمة الجرد الحالي ${fmt(tot)} · رصيد بضاعة آخر المدة في الدفاتر ${fmt(bal(st.stock,null,today()))}`,`<button class="p" id="invCam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg> جرد بالكاميرا</button><button id="addI">+ صنف</button><button class="p" id="close">إقفال شهر (تكلفة المبيعات)</button>`)+
  `<div class="kpis">${cats.map(c=>`<div class="kpi"><span>${esc(c)}</span><b>${fmt(it.filter(x=>x.cat===c).reduce((s,x)=>s+(x.qty||0)*(x.cost||0),0))}</b></div>`).join('')}</div>
  <div class="card scroll"><table class="stack"><thead><tr><th>#</th><th>التصنيف</th><th>كود</th><th>الصنف</th><th>الوحدة</th><th>الكمية المعدودة</th><th>تكلفة الوحدة</th><th class="n">القيمة</th><th></th></tr></thead><tbody>
  ${it.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.id)}</td><td>${esc(x.cat)}</td><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.unit)}</td><td><input class="ii" data-f="qty" inputmode="decimal" value="${x.qty||''}" style="width:90px"></td><td><input class="ii" data-f="cost" inputmode="decimal" value="${x.cost||''}" style="width:90px"></td><td class="n">${fmt((x.qty||0)*(x.cost||0))}</td><td><button class="sm d" data-di="${i}">حذف</button></td></tr>`).join('')}
@@ -997,6 +997,7 @@ async function vRun(raw){const n=vnorm(raw);if(!n)return;VC.last=raw;
  if(has('ليلي','الوضع الداكن','غامق')){document.documentElement.dataset.theme='dark';localStorage.setItem('lj-theme','dark');document.querySelector('[data-thm]')?.click();document.querySelector('[data-thm]')?.click();return vSay('تم تفعيل الوضع الليلي')}
  if(has('نهاري','فاتح')){document.documentElement.dataset.theme='light';localStorage.setItem('lj-theme','light');return vSay('تم تفعيل الوضع النهاري')}
  if(has('قفل','اقفل','قفّل')&&!has('قيد')){return lockNow()}
+ if(has('جرد','مخزون')&&has('كاميرا','كامره','صور','تصوير')){await vGo('inventory');invCam();return vSay('وجّه الكاميرا على اسم الصنف')}
  if(has('صور','كاميرا','كامره','تصوير')){camScan();return vSay('وجّه الكاميرا على الفاتورة')}
  if(has('فاتوره','فاتورة')){const ov=modal(`<h3>قيد من فاتورة</h3><p class="st">اختر صورة أو PDF الفاتورة، والبرنامج يقرأها ويجهز القيد.</p><div class="bar"><button class="p" id="vpick">اختيار الفاتورة / تصوير</button><button id="vx">إلغاء</button></div>`);
   ov.querySelector('#vpick').onclick=()=>{ov.remove();pickInvoice()};ov.querySelector('#vx').onclick=()=>ov.remove();return vSay('اختر الفاتورة')}
@@ -1227,6 +1228,45 @@ async function camScan(){await loadJs(LIB.qr).catch(()=>{});
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg>';b.onclick=camScan;document.body.append(b)})();
 document.addEventListener('click',e=>{if(e.target.closest('[data-cam]')){e.preventDefault();camScan()}});
 window.camScan=camScan;
+/* ============ جرد المخزون بالكاميرا (قراءة اسم الصنف) ============ */
+const OCRB=window.LJ_CLOUD?new URL('ocr/',location.href).href:'https://waelhefnawy34-crypto.github.io/lajoya/ocr/';
+let OCRW=null;
+async function ocrWorker(st){if(OCRW)return OCRW;st&&st('جاري تجهيز قارئ النصوص (أول مرة فقط)…');await loadJs(OCRB+'tesseract.min.js');
+ OCRW=await Tesseract.createWorker(['ara','eng'],1,{workerPath:OCRB+'worker.min.js',corePath:OCRB+'core',langPath:OCRB+'lang',gzip:true,
+  logger:m=>{if(st&&m.status&&/loading|initializ/.test(m.status))st('جاري تجهيز قارئ النصوص… '+Math.round((m.progress||0)*100)+'%')}});
+ await OCRW.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});return OCRW}
+const tri=s=>{s=' '+vnorm(s).replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ')+' ';const g=new Set();for(let i=0;i<s.length-2;i++)g.add(s.slice(i,i+3));return g};
+function invMatch(text,k=6){const tt=vtok(text).filter(w=>w.length>1),tg=tri(text),AL=S.settings.invAlias||{};
+ return S.inventory.map((x,i)=>{const nt=vtok(x.name+' '+(x.code||'')),ng=tri(x.name);let hit=0;for(const w of nt)if(tt.some(t=>t===w||(w.length>3&&t.length>3&&(t.includes(w)||w.includes(t)))))hit++;
+  let inter=0;for(const g of ng)if(tg.has(g))inter++;const dice=ng.size?inter/ng.size:0;let al=0;for(const w of tt)if(AL[w]===x.code)al+=.5;
+  return {i,x,s:hit/Math.max(1,nt.length)*1.2+dice+al+(String(x.code)&&tt.includes(String(x.code))?1:0)}}).filter(r=>r.s>0.15).sort((a,b)=>b.s-a.s).slice(0,k)}
+async function invCam(){const ov=modal(`<h3>جرد بالكاميرا</h3><div class="camv" style="aspect-ratio:4/3"><video id="ic_v" playsinline autoplay muted></video><div class="camf" style="inset:28% 8%"></div><p id="ic_s">وجّه الكاميرا على اسم الصنف المكتوب على المنتج…</p></div>
+ <div style="display:flex;gap:8px;margin-top:10px"><input id="ic_q" placeholder="أو اكتب جزء من اسم الصنف" style="flex:1"><button class="p" id="ic_r">قراءة الاسم</button></div>
+ <div id="ic_l" class="aplist" style="margin-top:8px;max-height:30vh"></div><div class="bar" style="margin-top:10px"><label style="flex-direction:row;display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="ic_a" checked style="min-height:auto"> قراءة تلقائية</label><button id="ic_x">إغلاق</button></div>`);
+ const v=ov.querySelector('#ic_v'),st=ov.querySelector('#ic_s'),l=ov.querySelector('#ic_l'),q=ov.querySelector('#ic_q'),auto=ov.querySelector('#ic_a');let stream=null,alive=true,busy=false,lastTxt='',t=null,hold=false;
+ const stop=()=>{alive=false;clearTimeout(t);stream?.getTracks().forEach(k=>k.stop())};ov.querySelector('#ic_x').onclick=()=>{stop();ov.remove();route()};
+ new MutationObserver((m,o)=>{if(!ov.isConnected){stop();o.disconnect()}}).observe(document.getElementById('layer'),{childList:true});
+ const show=(rs,txt)=>{l.innerHTML=rs.length?rs.map(r=>`<button class="apit" data-ii="${r.i}"><b>${esc(r.x.code??'')}</b><span>${esc(r.x.name)}</span><em>${r.x.qty?fmtQ(r.x.qty)+' '+esc(r.x.unit||''):'—'}</em></button>`).join(''):`<p class="st">ما لقيت صنف شبيه${txt?' لـ "'+esc(txt.slice(0,40))+'"':''}. قرّب الكاميرا من الاسم أو اكتبه.</p>`};
+ const fmtQ=n=>+n%1?(+n).toFixed(2):String(+n);
+ q.oninput=()=>{hold=!!q.value.trim();show(q.value.trim()?invMatch(q.value):[],q.value)};
+ l.onclick=e=>{const b=e.target.closest('[data-ii]');if(b)askQty(+b.dataset.ii)};
+ const askQty=i=>{hold=true;const x=S.inventory[i];const o2=modal(`<h3>${esc(x.name)}</h3><p class="st">${esc(x.cat||'')} · الكمية الحالية: <b>${fmtQ(x.qty||0)} ${esc(x.unit||'')}</b></p>
+  <input id="qq" inputmode="decimal" placeholder="الكمية" style="width:100%;font-size:26px;text-align:center;min-height:56px"><div class="bar" style="margin-top:12px"><button class="p" id="q_set">تسجيل الكمية</button><button id="q_add">إضافة على الموجود</button><button id="q_x">رجوع</button></div>`);
+  const qq=o2.querySelector('#qq');setTimeout(()=>qq.focus(),100);
+  const done=async add=>{const n=num(qq.value);if(qq.value.trim()===''){toast('اكتب الكمية');return}x.qty=r2((add?(+x.qty||0):0)+n);
+   if(lastTxt){const AL=Object.assign({},S.settings.invAlias);for(const w of vtok(lastTxt).filter(w=>w.length>2).slice(0,6))AL[w]=x.code;S.settings.invAlias=AL;saveSettings()}
+   await saveCfg('inventory');o2.remove();toast('تم: '+x.name+' = '+fmtQ(x.qty)+' '+(x.unit||''));q.value='';l.innerHTML='';lastTxt='';hold=false;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
+  o2.querySelector('#q_set').onclick=()=>done(false);o2.querySelector('#q_add').onclick=()=>done(true);qq.onkeydown=e=>{if(e.key==='Enter')done(false)};o2.querySelector('#q_x').onclick=()=>{o2.remove();hold=false}};
+ const frame=()=>{const W=v.videoWidth,H=v.videoHeight;const c=document.createElement('canvas');const sx=W*.08,sy=H*.28,sw=W*.84,sh=H*.44,k=Math.min(1.6,1400/sw);c.width=sw*k|0;c.height=sh*k|0;const cx=c.getContext('2d');cx.filter='grayscale(1) contrast(1.5)';cx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return c};
+ const read=async manual=>{if(busy||!alive||!v.videoWidth)return;if(hold&&!manual)return;busy=true;try{const w=await ocrWorker(s=>st.textContent=s);const {data}=await w.recognize(frame());
+   const txt=(data.text||'').replace(/\s+/g,' ').trim();if(txt.length>2){lastTxt=txt;const rs=invMatch(txt);st.textContent='قريت: '+txt.slice(0,60);if(rs.length||manual)show(rs,txt)}else if(manual)st.textContent='ما قدرت أقرأ نص. قرّب الكاميرا وخلي الإضاءة كويسة.';else st.textContent='وجّه الكاميرا على اسم الصنف…'}
+  catch(e){st.textContent='تعذر تشغيل قارئ النصوص: '+(e.message||e)}finally{busy=false}};
+ ov.querySelector('#ic_r').onclick=()=>{hold=false;q.value='';read(true)};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});v.srcObject=stream;await v.play().catch(()=>{})}
+ catch(e){st.textContent=e.name==='NotAllowedError'?'اسمح للبرنامج باستخدام الكاميرا من إعدادات المتصفح.':'الكاميرا غير متاحة هنا. اكتب اسم الصنف في الخانة.';return}
+ const loop=()=>{if(!alive)return;if(auto.checked&&!document.querySelector('#qq'))read(false);t=setTimeout(loop,2200)};ocrWorker(s=>st.textContent=s).then(()=>{st.textContent='وجّه الكاميرا على اسم الصنف…';loop()}).catch(e=>st.textContent='تعذر تحميل قارئ النصوص، تأكد من الإنترنت أول مرة.')}
+document.addEventListener('click',e=>{if(e.target.closest('#invCam')){e.preventDefault();invCam()}});
+window.invCam=invCam;window.invMatch=invMatch;
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
