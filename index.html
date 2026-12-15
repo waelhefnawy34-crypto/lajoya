@@ -170,6 +170,33 @@ input,select,textarea{font-size:16px}
 .camv video{width:100%;height:100%;object-fit:cover;display:block}
 .camf{position:absolute;inset:18% 14%;border:3px solid #ffffffcc;border-radius:16px;box-shadow:0 0 0 999px #0006;transition:border-color .2s}.camf.ok{border-color:#5fd39a}
 .camv p{position:absolute;bottom:0;inset-inline:0;margin:0;padding:10px 12px;color:#fff;background:linear-gradient(transparent,#000a);font-size:14px;text-align:center}
+/* lj-mobile */
+*{-webkit-tap-highlight-color:transparent}button,a,input,select{touch-action:manipulation}
+.navbk{position:fixed;inset:0;background:#0007;z-index:39;opacity:0;pointer-events:none;transition:opacity .2s}
+.navx{display:none}
+.mbar{display:none}
+@media(max-width:900px){
+ body{background-attachment:scroll}
+ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(165deg,var(--g1),var(--g2));pointer-events:none}
+ nav{transition:transform .22s ease-out;will-change:transform;overscroll-behavior:contain;padding-bottom:90px}
+ nav.open~.navbk,.navbk.on{opacity:1;pointer-events:auto}
+ .navx{display:grid;place-items:center;position:absolute;top:max(12px,env(safe-area-inset-top));inset-inline-end:10px;width:38px;height:38px;padding:0;border-radius:10px;background:#ffffff14;border:0;color:#fff;box-shadow:none;min-height:0}
+ .ov{backdrop-filter:none;-webkit-backdrop-filter:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(10px,env(safe-area-inset-top)) 8px 90px}
+ .dlg{max-width:100%;border-radius:16px}
+ .card,.kpi,button,.hero{box-shadow:none}
+ .menu{display:none!important}
+ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ .mbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;inset-inline:0;z-index:45;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0000001f}
+ .mbar a,.mbar button{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;background:none;border:0;box-shadow:none;padding:4px 0;min-height:48px;font-weight:500}
+ .mbar svg{width:23px;height:23px;stroke:currentColor}
+ .mbar .on{color:var(--acc2)}
+ .mbar .mplus{align-self:center;justify-self:center;width:54px;height:54px;min-height:0;border-radius:50%;background:linear-gradient(135deg,#bb6a2e,#8c4514);color:#fff;margin-top:-22px;box-shadow:0 6px 18px #7a3a1066;padding:0;place-items:center}
+ .mbar .mplus svg{width:26px;height:26px}
+ .vfab,.cfab{display:none!important}
+ .toast{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+}
+@media print{.mbar,.navbk{display:none!important}}
+.mnew{display:grid;gap:8px}.mnew button{display:flex;align-items:center;gap:10px;justify-content:flex-start;min-height:52px;font-size:16px}.mnew svg{width:22px;height:22px;stroke:currentColor}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1341,6 +1368,36 @@ const _coa=V.coa;V.coa=()=>{if(!S.settings.coaStd)return _coa();const tb=new Map
  return head('شجرة الحسابات',`${S.acc.length} حساب · دليل معياري بالمجموعات`,`<input id="q" placeholder="بحث" style="width:180px"><button class="p" id="addA">+ حساب جديد</button>`)+`<div class="card scroll"><table class="stack"><thead><tr><th>الكود</th><th>اسم الحساب</th><th>التصنيف</th><th class="n">افتتاحي مدين</th><th class="n">افتتاحي دائن</th><th class="n">الرصيد الحالي</th><th class="n">عدد الحركات</th><th></th></tr></thead><tbody id="tb">${rows.join('')}</tbody></table></div>`};
 V.coa.bind=_coa.bind;
 window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccounts=planAccounts;
+/* ============ تحسينات الجوال: القائمة والشريط السفلي ============ */
+(function(){const nav=$('#nav');if(!nav)return;
+ const bk=document.createElement('div');bk.className='navbk';nav.after(bk);
+ const x=document.createElement('button');x.className='navx';x.setAttribute('aria-label','إغلاق القائمة');x.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';nav.prepend(x);
+ const close=()=>{nav.classList.remove('open');nav.style.transform='';bk.classList.remove('on')};const open=()=>{nav.classList.add('open');bk.classList.add('on')};
+ window.navClose=close;window.navOpen=open;
+ bk.addEventListener('click',close);x.addEventListener('click',close);
+ nav.addEventListener('click',e=>{if(e.target.closest('a,button')&&!e.target.closest('.navx'))setTimeout(close,10)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ let sx=null,sy=0,dx=0;nav.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0},{passive:true});
+ nav.addEventListener('touchmove',e=>{if(sx==null)return;dx=e.touches[0].clientX-sx;if(Math.abs(e.touches[0].clientY-sy)>Math.abs(dx))return;if(dx>0){nav.style.transition='none';nav.style.transform=`translateX(${dx}px)`}},{passive:true});
+ nav.addEventListener('touchend',()=>{nav.style.transition='';if(dx>70)close();else nav.style.transform='';sx=null},{passive:true});
+ new MutationObserver(()=>bk.classList.toggle('on',nav.classList.contains('open'))).observe(nav,{attributes:true,attributeFilter:['class']});
+ const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+ const bar=document.createElement('div');bar.className='mbar';bar.innerHTML=
+  `<a href="#dash" data-mb="dash">${I('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>')}الرئيسية</a>`+
+  `<a href="#journal" data-mb="journal">${I('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>')}اليومية</a>`+
+  `<button class="mplus" id="mbNew" aria-label="قيد جديد">${I('<path d="M12 5v14M5 12h14"/>')}</button>`+
+  `<a href="#ledger" data-mb="ledger">${I('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}كشف حساب</a>`+
+  `<button id="mbMenu">${I('<path d="M4 6h16M4 12h16M4 18h16"/>')}المزيد</button>`;
+ document.body.append(bar);
+ bar.querySelector('#mbMenu').onclick=()=>nav.classList.contains('open')?close():open();
+ bar.querySelector('#mbNew').onclick=()=>{close();const ov=modal(`<h3>إضافة</h3><div class="mnew">
+  <button class="p" data-mn="entry">${I('<path d="M12 5v14M5 12h14"/>')} قيد يومية جديد</button><button data-mn="cam">${I('<path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/>')} تصوير فاتورة</button>
+  <button data-mn="file">${I('<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8"/>')} فاتورة من الملفات</button><button data-mn="bank">${I('<path d="M3 21h18M4 10h16M12 3l8 5H4z"/>')} استيراد كشف البنك</button>
+  <button data-mn="voice">${I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')} أمر صوتي</button></div><div class="bar" style="margin-top:10px"><button onclick="this.closest('.ov').remove()">إغلاق</button></div>`);
+  ov.querySelector('.mnew').onclick=e=>{const b=e.target.closest('[data-mn]');if(!b)return;ov.remove();({entry:()=>openEntry(null),cam:()=>camScan(),file:()=>pickInvoice(),bank:()=>pickBank(),voice:()=>vOpen()})[b.dataset.mn]()}};
+ const mark=()=>{const h=location.hash.slice(1)||'dash';bar.querySelectorAll('[data-mb]').forEach(a=>a.classList.toggle('on',a.dataset.mb===h))};addEventListener('hashchange',()=>{close();mark()});mark();
+ bar.addEventListener('click',e=>{const a=e.target.closest('a[data-mb]');if(a&&location.hash==='#'+a.dataset.mb){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}});
+})();
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
