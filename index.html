@@ -207,6 +207,8 @@ input,select,textarea{font-size:16px}
 .bclist{max-height:48vh;overflow:auto;border:1px solid var(--line);border-radius:12px}.bcrow{display:grid;grid-template-columns:auto 1fr 150px auto;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line)}.bcrow input.bc_c{min-height:auto;width:18px;height:18px}.bcrow .bc_v{min-height:36px;font-family:monospace}.bcrow .bc_s{padding:4px 8px;min-height:36px}
 @media(max-width:600px){.bcrow{grid-template-columns:auto 1fr auto}.bcrow .bc_v{grid-column:2/3}.bcrow .bcn{grid-column:2/4}}
 .pdfpage.bclab{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:34mm;gap:3mm;padding:6mm;align-content:start}.bclab .lab{border:1px dashed #bbb;border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5mm;overflow:hidden;color:#000;background:#fff}.bclab .lab small{font-size:8pt;color:#555}.bclab .lab b{font-size:9.5pt;text-align:center;line-height:1.2;max-height:2.4em;overflow:hidden}.bclab .lab svg{max-width:100%;height:auto}
+.phc{width:52px;padding:4px!important}.ph{width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:10px;overflow:hidden;display:grid;place-items:center;border:1px dashed var(--line);background:var(--ld2,#0001);color:#a8551b}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.apit .apimg{width:38px;height:38px;border-radius:8px;object-fit:cover;flex:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -630,8 +632,8 @@ const prRow=r=>{const gross=r.basic+r.allow+(r.ot||0)+(r.bonus||0),ded=(r.adv||0
 V.payroll=()=>{const runs=S.payroll.slice().sort((a,b)=>a.month<b.month?1:-1);if(!PR.m)PR.m=runs[0]?.month||ym(today());const run=S.payroll.find(p=>p.month===PR.m);
  const tot=run?run.rows.reduce((s,r)=>{const c=prRow(r);s.g+=c.gross;s.d+=c.ded;s.n+=c.net;s.p+=r.paid||0;return s},{g:0,d:0,n:0,p:0}):null;
  return head('الرواتب',`${S.employees.length} موظف · ${S.payroll.length} مسير`,`<button id="addEmp">+ موظف</button><button class="p" id="newRun">+ مسير شهر جديد</button>`)+
- `<div class="card"><h3 style="margin:0 0 8px">الموظفون</h3><div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>الاسم</th><th>الفرع</th><th class="n">الأساسي</th><th class="n">البدلات</th><th>الحالة</th><th></th></tr></thead><tbody>
- ${S.employees.map((e,i)=>`<tr><td>${e.id}</td><td>${esc(e.name)}</td><td>${esc(e.branch)}</td><td class="n">${fmt(e.basic)}</td><td class="n">${fmt(e.allow)}</td><td>${esc(e.status)}</td><td><button class="sm" data-emp="${i}">تعديل</button></td></tr>`).join('')}</tbody></table></div></div>
+ `<div class="card"><h3 style="margin:0 0 8px">الموظفون</h3><div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>صورة</th><th>الاسم</th><th>الفرع</th><th class="n">الأساسي</th><th class="n">البدلات</th><th>الحالة</th><th></th></tr></thead><tbody>
+ ${S.employees.map((e,i)=>`<tr><td>${e.id}</td>${phCell(e,'emp',i)}<td>${esc(e.name)}</td><td>${esc(e.branch)}</td><td class="n">${fmt(e.basic)}</td><td class="n">${fmt(e.allow)}</td><td>${esc(e.status)}</td><td><button class="sm" data-emp="${i}">تعديل</button></td></tr>`).join('')}</tbody></table></div></div>
  <div class="bar"><label>مسير شهر<select id="pm">${runs.map(r=>`<option ${r.month===PR.m?'selected':''}>${r.month}</option>`).join('')}</select></label></div>
  ${run?`<div class="kpis"><div class="kpi"><span>إجمالي المستحق</span><b>${fmt(tot.g)}</b></div><div class="kpi"><span>الاستقطاعات</span><b>${fmt(tot.d)}</b></div><div class="kpi"><span>صافي الرواتب</span><b>${fmt(tot.n)}</b></div><div class="kpi"><span>المدفوع</span><b>${fmt(tot.p)}</b><span>المتبقي ${fmt(tot.n-tot.p)}</span></div></div>
  <div class="card scroll"><table><thead><tr><th>الموظف</th><th>الأساسي</th><th>البدلات</th><th>الإضافي</th><th>المكافآت</th><th>استرداد سلف</th><th>التأمينات</th><th>استقطاعات أخرى</th><th class="n">المستحق</th><th class="n">الصافي</th><th class="n">المدفوع</th><th></th></tr></thead><tbody id="prb">
@@ -668,9 +670,9 @@ function editEmp(i){const e=i!=null?S.employees[i]:{id:Math.max(1000,...S.employ
 V.inventory=()=>{const it=S.inventory;const tot=it.reduce((s,x)=>s+(x.qty||0)*(x.cost||0),0);const st=set();const cats=[...new Set(it.map(x=>x.cat))];
  return head('المخزون وإقفال المتاجرة',`${it.length} صنف · قيمة الجرد الحالي ${fmt(tot)} · رصيد بضاعة آخر المدة في الدفاتر ${fmt(bal(st.stock,null,today()))}`,`<button class="p" id="invCam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg> جرد بالكاميرا</button><button id="invBc">▮▮ باركود الأصناف</button><button id="addI">+ صنف</button><button class="p" id="close">إقفال شهر (تكلفة المبيعات)</button>`)+
  `<div class="kpis">${cats.map(c=>`<div class="kpi"><span>${esc(c)}</span><b>${fmt(it.filter(x=>x.cat===c).reduce((s,x)=>s+(x.qty||0)*(x.cost||0),0))}</b></div>`).join('')}</div>
- <div class="card scroll"><table class="stack"><thead><tr><th>#</th><th>التصنيف</th><th>كود</th><th>الصنف</th><th>الوحدة</th><th>الكمية المعدودة</th><th>تكلفة الوحدة</th><th class="n">القيمة</th><th></th></tr></thead><tbody>
- ${it.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.id)}</td><td>${esc(x.cat)}</td><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.unit)}</td><td><input class="ii" data-f="qty" inputmode="decimal" value="${x.qty||''}" style="width:90px"></td><td><input class="ii" data-f="cost" inputmode="decimal" value="${x.cost||''}" style="width:90px"></td><td class="n">${fmt((x.qty||0)*(x.cost||0))}</td><td><button class="sm d" data-di="${i}">حذف</button></td></tr>`).join('')}
- <tr class="tot"><td colspan="7">إجمالي الجرد</td><td class="n">${fmt(tot)}</td><td></td></tr></tbody></table></div>
+ <div class="card scroll"><table class="stack"><thead><tr><th>#</th><th>التصنيف</th><th>كود</th><th>صورة</th><th>الصنف</th><th>الوحدة</th><th>الكمية المعدودة</th><th>تكلفة الوحدة</th><th class="n">القيمة</th><th></th></tr></thead><tbody>
+ ${it.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.id)}</td><td>${esc(x.cat)}</td><td>${esc(x.code)}</td>${phCell(x,'inv',i)}<td>${esc(x.name)}</td><td>${esc(x.unit)}</td><td><input class="ii" data-f="qty" inputmode="decimal" value="${x.qty||''}" style="width:90px"></td><td><input class="ii" data-f="cost" inputmode="decimal" value="${x.cost||''}" style="width:90px"></td><td class="n">${fmt((x.qty||0)*(x.cost||0))}</td><td><button class="sm d" data-di="${i}">حذف</button></td></tr>`).join('')}
+ <tr class="tot"><td colspan="8">إجمالي الجرد</td><td class="n">${fmt(tot)}</td><td></td></tr></tbody></table></div>
  <p class="st">الإقفال بالجرد الدوري كما في الشيت: تكلفة المبيعات = بضاعة أول المدة + المشتريات − مردودات المشتريات − بضاعة آخر المدة (قيمة الجرد).</p>`};
 V.inventory.bind=()=>{document.querySelectorAll('.ii').forEach(inp=>inp.onchange=async()=>{S.inventory[+inp.closest('tr').dataset.i][inp.dataset.f]=num(inp.value);await saveCfg('inventory');route()});
  document.querySelectorAll('[data-di]').forEach(b=>b.onclick=async()=>{if(await ask('حذف الصنف؟','حذف')){S.inventory.splice(+b.dataset.di,1);await saveCfg('inventory');route()}});
@@ -1308,12 +1310,12 @@ async function invCam(){const ov=modal(`<h3>جرد بالكاميرا</h3><div c
  new MutationObserver((m,o)=>{if(!ov.isConnected){stop();o.disconnect()}}).observe(document.getElementById('layer'),{childList:true});
  const fmtQ=n=>+n%1?(+n).toFixed(2):String(+n);
  const tag={bc:'باركود',name:'بالاسم',vis:'بالشكل'};
- const show=(rs,txt)=>{l.innerHTML=rs.length?rs.map(r=>`<button class="apit" data-ii="${r.i}"><b>${esc(r.x.code??'')}</b><span>${esc(r.x.name)}${r.by?` <small class="ictag">${tag[r.by]}${r.by==='vis'?' '+Math.round(r.s*100)+'%':''}</small>`:''}</span><em>${r.x.qty?fmtQ(r.x.qty)+' '+esc(r.x.unit||''):'—'}</em></button>`).join(''):`<p class="st">ما لقيت صنف شبيه${txt?' لـ "'+esc(txt.slice(0,40))+'"':''}. قرّب الكاميرا أو اكتب الاسم، وأول ما تختار الصنف هحفظ شكله وباركوده للمرة الجاية.</p>`};
+ const show=(rs,txt)=>{l.innerHTML=rs.length?rs.map(r=>`<button class="apit" data-ii="${r.i}">${r.x.img?`<img class="apimg" src="${r.x.img}">`:''}<b>${esc(r.x.code??'')}</b><span>${esc(r.x.name)}${r.by?` <small class="ictag">${tag[r.by]}${r.by==='vis'?' '+Math.round(r.s*100)+'%':''}</small>`:''}</span><em>${r.x.qty?fmtQ(r.x.qty)+' '+esc(r.x.unit||''):'—'}</em></button>`).join(''):`<p class="st">ما لقيت صنف شبيه${txt?' لـ "'+esc(txt.slice(0,40))+'"':''}. قرّب الكاميرا أو اكتب الاسم، وأول ما تختار الصنف هحفظ شكله وباركوده للمرة الجاية.</p>`};
  const merge=(...lists)=>{const m=new Map();for(const [by,w,rs] of lists)for(const r of rs){const sc=r.s*w,o=m.get(r.i);if(!o||sc>o.sc)m.set(r.i,{...r,by,sc:(o?o.sc*.3:0)+sc})}return [...m.values()].sort((a,b)=>b.sc-a.sc).slice(0,6)};
  q.oninput=()=>{hold=!!q.value.trim();show(q.value.trim()?invMatch(q.value).map(r=>({...r,by:'name'})):[],q.value)};
  l.onclick=e=>{const b=e.target.closest('[data-ii]');if(b)askQty(+b.dataset.ii)};
  const crop=()=>{const W=v.videoWidth,H=v.videoHeight;return [W*.12,H*.18,W*.76,H*.64]};
- const askQty=i=>{hold=true;const x=S.inventory[i];const learnBc=lastBc&&x.bc!==lastBc,vis=lastVis;const o2=modal(`<h3>${esc(x.name)}</h3><p class="st">${esc(x.cat||'')} · الكمية الحالية: <b>${fmtQ(x.qty||0)} ${esc(x.unit||'')}</b>${learnBc?`<br>سيتم ربط الباركود <b dir="ltr">${esc(lastBc)}</b> بهذا الصنف`:''}</p>
+ const askQty=i=>{hold=true;const x=S.inventory[i];const learnBc=lastBc&&x.bc!==lastBc,vis=lastVis;const o2=modal(`${x.img?`<img src="${x.img}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 6px">`:''}<h3>${esc(x.name)}</h3><p class="st">${esc(x.cat||'')} · الكمية الحالية: <b>${fmtQ(x.qty||0)} ${esc(x.unit||'')}</b>${learnBc?`<br>سيتم ربط الباركود <b dir="ltr">${esc(lastBc)}</b> بهذا الصنف`:''}</p>
   <input id="qq" inputmode="decimal" placeholder="الكمية" style="width:100%;font-size:26px;text-align:center;min-height:56px"><div class="bar" style="margin-top:12px"><button class="p" id="q_set">تسجيل الكمية</button><button id="q_add">إضافة على الموجود</button><button id="q_x">رجوع</button></div>`);
   const qq=o2.querySelector('#qq');setTimeout(()=>qq.focus(),100);
   const done=async add=>{const n=num(qq.value);if(qq.value.trim()===''){toast('اكتب الكمية');return}x.qty=r2((add?(+x.qty||0):0)+n);
@@ -1452,7 +1454,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.7.4';
+const LJ_VER='1.7.5';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1495,6 +1497,20 @@ async function invBc(){const it=S.inventory;const ov=modal(`<h3>باركود ا�
  ov.querySelector('#bc_prn').onclick=()=>labels('print');ov.querySelector('#bc_pdf').onclick=()=>labels('pdf')}
 document.addEventListener('click',e=>{if(e.target.closest('#invBc')){e.preventDefault();invBc()}});
 window.invBc=invBc;window.newBc=newBc;window.ean13=ean13;window.invCam=invCam;window.visVec=visVec;window.visMatch=visMatch;
+
+/* lj-photos: صور الأصناف والموظفين */
+const phCell=(o,kind,i)=>`<td class="phc"><button class="ph" data-ph="${kind}:${i}" title="صورة">${o.img?`<img src="${o.img}" alt="">`:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>'}</button></td>`;
+function imgThumb(file,max=200){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=Math.round(Math.min(max,s));const x=c.getContext('2d');x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,c.width,c.height);URL.revokeObjectURL(u);res({url:c.toDataURL('image/jpeg',.78),canvas:c,im})};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('صورة غير صالحة'))};im.src=u})}
+function pickImg(){return new Promise(res=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>res(f.files[0]||null);f.click()})}
+async function editPhoto(kind,i){const arr=kind==='inv'?S.inventory:S.employees,o=arr[i];if(!o)return;
+ const setNew=async()=>{const f=await pickImg();if(!f)return;try{const t=await imgThumb(f);o.img=t.url;
+   if(kind==='inv'&&typeof visVec==='function'){const im=t.im,v=visVec(im,im.width*.12,im.height*.18,im.width*.76,im.height*.64),V=(o.vis||[]).filter(w=>w.length===v.length);V.unshift(v);o.vis=V.slice(0,6)}
+   await saveCfg(kind==='inv'?'inventory':'employees');toast('تم حفظ الصورة');document.querySelector('.ov.phm')?.remove();route()}catch(e){toast(e.message)}};
+ if(!o.img)return setNew();
+ const ov=modal(`<h3>${esc(o.name)}</h3><img src="${o.img}" style="width:100%;max-width:320px;display:block;margin:8px auto;border-radius:14px"><div class="bar"><button class="p" id="pc">تغيير الصورة</button><button class="d" id="pd">حذف الصورة</button><button id="px">إغلاق</button></div>`);ov.classList.add('phm');
+ ov.querySelector('#pc').onclick=setNew;ov.querySelector('#px').onclick=()=>ov.remove();
+ ov.querySelector('#pd').onclick=async()=>{delete o.img;await saveCfg(kind==='inv'?'inventory':'employees');ov.remove();route()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;e.preventDefault();const [k,i]=b.dataset.ph.split(':');editPhoto(k,+i)});
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
