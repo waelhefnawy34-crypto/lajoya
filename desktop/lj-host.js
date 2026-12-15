@@ -45,6 +45,7 @@ window.lj={
  openBackups:function(){return call('openBackups')},
  backupTick:async function(){await wq;return call('backup')},
  attOpen:function(f){return call('attOpen',f)},
+ dbBytes:async function(){await R();await wq;return db.export()},
  applyUpdate:async function(){await wq;return call('applyUpdate')},
  version:async function(){return call('version')},
  checkUpdate:async function(){return call('checkUpdate')},
