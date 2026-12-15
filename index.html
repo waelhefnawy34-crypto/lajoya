@@ -910,7 +910,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 const LK={on:false,fails:0,until:0,t:null};
 function lockNow(){const pin=S.settings.pin;if(!pin||LK.on)return;LK.on=true;document.querySelectorAll('.ov').forEach(o=>o.style.visibility='hidden');
  const d=document.createElement('div');d.className='lock';d.innerHTML=`<form class="lockbox" autocomplete="off"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h1>حسابات لاجويا</h1></div><p>البرنامج مقفل. أدخل الرقم السري.</p>
- <input id="lkp" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><button class="p" id="lko">فتح</button><p class="st" id="lke"></p></form>`;document.body.append(d);
+ <input id="lkp" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><button class="p" id="lko">فتح</button>${cl?'<button type="button" id="lkf" class="lglater">نسيت كلمة السر؟</button>':''}<p class="st" id="lke"></p></form>`;document.body.append(d);
  const inp=d.querySelector('#lkp');setTimeout(()=>inp.focus(),50);
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const now=Date.now();if(now<LK.until){d.querySelector('#lke').textContent='محاولات كثيرة. انتظر '+Math.ceil((LK.until-now)/1000)+' ثانية';return}
   if(await sha(pin.s+inp.value)===pin.h){LK.on=false;LK.fails=0;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='');idle()}
@@ -1480,7 +1480,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.8.3';
+const LJ_VER='1.8.4';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1664,7 +1664,7 @@ function ljLoginScreen(opt={}){if(document.querySelector('.lock'))return;LK.on=t
   if(!id.includes('@')){const em=UN.get()[vnorm(id)];if(!em)return fail('اسم المستخدم ده مش معروف على الجهاز ده. ادخل بالإيميل أول مرة');id=em}
   go.disabled=true;go.textContent='جاري الدخول…';
   try{const {data,error}=await CL.client.auth.signInWithPassword({email:id,password:pw});
-   if(error){if(!navigator.onLine||/fetch|network/i.test(error.message)){if(pin&&id===last&&await sha(pin.s+pw)===pin.h)return done();return fail('مفيش إنترنت. ادخل بالرقم السري بتاع الجهاز')}return fail(/invalid/i.test(error.message)?'الإيميل أو كلمة السر غلط':'تعذر الدخول: '+error.message)}
+   if(error){if(!navigator.onLine||/fetch|network/i.test(error.message)){if(pin&&id===last&&await sha(pin.s+pw)===pin.h)return done();return fail('مفيش إنترنت. ادخل بالرقم السري بتاع الجهاز')}if(pin&&await sha(pin.s+pw)===pin.h){toast('اتفتح بالرقم السري بتاع الجهاز (من غير مزامنة لحد ما تسجل دخول)');return done()}return fail(/invalid/i.test(error.message)?'الإيميل أو كلمة السر غلط. لو ناسيها اضغط "نسيت كلمة السر؟"':'تعذر الدخول: '+error.message)}
    const em=(data.user.email||'').toLowerCase();if(em!==(ME.email||'')){Object.keys(ME).forEach(k=>delete ME[k]);localStorage.removeItem('lj-me')}
    CL.user=data.user;CL.status='on';localStorage.setItem('lj-last-email',em);clBadge();await loadMe();if(ME.name)UN.add(ME.name,em);UN.add(em.split('@')[0],em);done();toast('أهلاً '+(ME.name||''));clSync()}
   catch(e){if(pin&&id===last&&await sha(pin.s+pw)===pin.h)return done();fail('تعذر الاتصال: '+(e.message||e))}}}
@@ -1777,6 +1777,18 @@ V.fa.bind=()=>{const e=$('#pt');if(e)e.onchange=()=>{F.to=e.value;route()}};
  const be=mk('be','نقطة التعادل','<path d="M3 20h18"/><path d="M4 16l6-6 4 4 6-7"/><circle cx="12" cy="12" r="2"/>'),fa=mk('fa','التحليل المالي','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>');ref.after(be);ref.after(fa)}
  try{PG.splice(PG.findIndex(p=>p[0]==='cf')+1,0,['fa','التحليل المالي'],['be','نقطة التعادل']);['owner','admin','editor'].forEach(r=>{ROLE_PG[r].push('fa','be')});ROLE_PG.viewer.push('fa','be')}catch(e){}}
 window.plCalc=plCalc;window.beMonth=beMonth;window.bsCalc=bsCalc;
+
+/* lj-login2: نسيت كلمة السر + الفتح بالرقم السري + تعيين كلمة سر جديدة */
+const LJ_WEB='https://waelhefnawy34-crypto.github.io/lajoya/';
+async function ljForgot(email){if(!CL?.client)return toast('السحابة مش مربوطة');if(!/^\S+@\S+\.\S+$/.test(email||''))return toast('اكتب إيميلك الأول في الخانة');
+ const to=window.LJ_CLOUD?location.origin+location.pathname:LJ_WEB;const {error}=await CL.client.auth.resetPasswordForEmail(email,{redirectTo:to});
+ if(error)return toast('تعذر الإرسال: '+error.message);toast('بعتنا رابط تغيير كلمة السر على '+email+'. افتحه من الجوال أو الكمبيوتر')}
+function ljNewPass(){const ov=modal(`<h3>كلمة سر جديدة</h3><p class="st">اكتب كلمة السر الجديدة (6 حروف أو أرقام على الأقل).</p><div class="grid"><label>كلمة السر الجديدة<input id="np1" type="password" autocomplete="new-password"></label><label>تأكيدها<input id="np2" type="password" autocomplete="new-password"></label></div><p id="npe" class="neg"></p><div class="bar"><button class="p" id="nps">حفظ</button></div>`);
+ ov.querySelector('#nps').onclick=async()=>{const a=ov.querySelector('#np1').value,b=ov.querySelector('#np2').value;if(a.length<6)return ov.querySelector('#npe').textContent='قصيرة: 6 على الأقل';if(a!==b)return ov.querySelector('#npe').textContent='التأكيد مش زي كلمة السر';
+  const {data,error}=await CL.client.auth.updateUser({password:a});if(error)return ov.querySelector('#npe').textContent=error.message;CL.user=data.user;CL.status='on';ov.remove();document.querySelector('.lock')?.remove();LK.on=false;toast('تم تغيير كلمة السر ✅');try{history.replaceState(null,'',location.pathname)}catch(e){};loadMe();clSync();route()}}
+{let hooked=false;const hook=()=>{if(hooked||!CL?.client)return;hooked=true;CL.client.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){CL.user=ses?.user||CL.user;document.querySelector('.lock')?.remove();LK.on=false;setTimeout(ljNewPass,300)}})};
+ const iv=setInterval(()=>{hook();if(hooked)clearInterval(iv)},400);if(/type=recovery/.test(location.hash))setTimeout(()=>{if(!document.querySelector('#np1'))ljNewPass()},2500)}
+document.addEventListener('click',e=>{if(e.target.closest('#lkf')){e.preventDefault();ljForgot((document.querySelector('#lku')?.value||'').trim())}});
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
