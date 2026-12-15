@@ -113,6 +113,15 @@ nav #cloudSt{margin-top:2px!important}
 .navinv{width:100%;margin:14px 0 4px;background:#1a1c2b;border-color:#2a2d40;color:#fff;box-shadow:none;display:flex;align-items:center;justify-content:center;gap:8px}
 .navinv:hover{background:#23263a;border-color:#3a3e55}
 .navinv svg{width:18px;height:18px;stroke:currentColor}
+.atts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--soft)}
+.att{display:flex;gap:2px}.att button:first-child{display:flex;align-items:center;gap:6px;max-width:260px}.att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.att em{font-style:normal;color:var(--mute);font-size:12px}
+.attadd{cursor:pointer;color:var(--acc2);font-weight:500;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel)}
+.lock{position:fixed;inset:0;z-index:300;background:var(--side);display:grid;place-items:center;padding:20px}
+.lockbox{background:#141623;border:1px solid #262938;border-radius:18px;padding:28px;width:min(380px,100%);display:grid;gap:12px;color:#eceef6;text-align:center}
+.lockbox .brand{justify-content:center}.lockbox input{text-align:center;font-size:22px;letter-spacing:6px;background:#0d0e18;color:#fff;border-color:#2a2d40}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.clip{color:var(--acc2);display:inline-flex;vertical-align:middle}
+@media print{nav,.bar button,.menu,.toast,.banner,header.top .bar{display:none!important}.app{display:block}main{padding:0;max-width:none}body{background:#fff;color:#000}.card,.kpi{box-shadow:none;border-color:#ccc;break-inside:avoid}th{position:static;background:#eee}.hero{box-shadow:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -120,7 +129,7 @@ nav #cloudSt{margin-top:2px!important}
 <div class="app">
 <nav id="nav">
  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h1>حسابات لاجويا</h1></div><p class="sub" id="coName">النظام المحاسبي</p><p class="sub" id="cloudSt" style="margin-top:-8px"></p>
- <button class="navinv" data-inv><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> قيد من فاتورة</button><div class="grp">الرئيسية</div>
+ <button class="navinv" data-inv><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> قيد من فاتورة</button><button class="navinv" data-lock style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> قفل البرنامج</button><div class="grp">الرئيسية</div>
  <a href="#dash"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>لوحة التحكم</span></a><a href="#checks"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>فحص ومطابقة</span></a>
  <div class="grp">الحسابات العامة</div>
  <a href="#coa"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg><span>شجرة الحسابات</span></a><a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>قيود اليومية</span></a><a href="#ledger"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>كشف حساب</span></a>
@@ -211,8 +220,8 @@ function openEntry(no,preset){const ex=no!=null?S.ent.get(no):null;
  <label>رقم المستند<input id="edoc" value="${esc(e.doc)}"></label><label>البيان العام<input id="ememo" value="${esc(e.memo||'')}"></label></div>
  <div class="scroll" style="margin-top:12px"><table class="lines"><thead><tr><th style="width:34%">الحساب</th><th>البيان</th><th style="width:120px">مدين</th><th style="width:120px">دائن</th><th style="width:130px">تاريخ السطر</th><th></th></tr></thead><tbody id="lb"></tbody>
  <tfoot><tr class="tot"><td><button class="sm" id="addl">+ سطر</button></td><td id="diff"></td><td class="n" id="tdr"></td><td class="n" id="tcr"></td><td></td><td></td></tr></tfoot></table></div>
- <div class="bar" style="margin-top:12px"><button class="p" id="sv">حفظ القيد</button><button id="cx">إلغاء</button>${ex?'<button class="d" id="dl">حذف القيد</button>':''}</div>`,true);
- const lb=ov.querySelector('#lb');
+ <div id="attb"></div><div class="bar" style="margin-top:12px"><button class="p" id="sv">حفظ القيد</button><button id="cx">إلغاء</button>${ex?'<button class="d" id="dl">حذف القيد</button>':''}</div>`,true);
+ const lb=ov.querySelector('#lb');attBox(ov,e);
  const row=(l,i)=>`<tr data-i="${i}"><td><input list="acclist" class="la" value="${esc(accVal(l.a))}" placeholder="اكتب رقم أو اسم الحساب"></td><td><input class="lm" value="${esc(l.m)}"></td>
  <td><input class="ld" inputmode="decimal" value="${l.dr||''}"></td><td><input class="lc" inputmode="decimal" value="${l.cr||''}"></td><td><input class="lt" type="date" value="${esc(l.d||'')}"></td><td><button class="sm d lx" title="حذف السطر">×</button></td></tr>`;
  const draw=()=>{lb.innerHTML=e.lines.map(row).join('');calc()};
@@ -233,7 +242,7 @@ function openEntry(no,preset){const ex=no!=null?S.ent.get(no):null;
   if(no!==e.no&&S.ent.has(no)){toast('رقم القيد '+no+' مستخدم');return}
   const date=ov.querySelector('#edate').value;if(!date){toast('أدخل التاريخ');return}
   const out={no,date,doc:ov.querySelector('#edoc').value.trim(),memo:ov.querySelector('#ememo').value.trim(),src:e.src||'manual',
-   lines:e.lines.filter(l=>l.a&&(l.dr||l.cr)).map(l=>({a:l.a,dr:l.dr,cr:l.cr,m:l.m||ov.querySelector('#ememo').value.trim(),d:l.d||date})),ts:Date.now()};
+   lines:e.lines.filter(l=>l.a&&(l.dr||l.cr)).map(l=>({a:l.a,dr:l.dr,cr:l.cr,m:l.m||ov.querySelector('#ememo').value.trim(),d:l.d||date})),ts:Date.now(),att:e.att||[]};
   if(ex&&!ex.lines.some(l=>l.d&&l.d!==ex.date))out.lines.forEach(l=>{if(l.d===ex.date)l.d=date});
   if(ex&&no!==ex.no)await delEntry(ex.no);
   await saveEntry(out);ov.remove();route();toast('تم حفظ القيد رقم '+no)};
@@ -316,7 +325,7 @@ V.journal=()=>{let list=[...S.ent.values()].filter(e=>(!F.from||e.lines.some(l=>
  `<div class="bar">${period()}<label>بحث<input id="jq" value="${esc(J.q)}" placeholder="رقم، مستند، بيان"></label><label>حساب<input id="ja" list="acclist" value="${esc(J.acc)}" style="width:240px"></label></div>
  <div class="card scroll"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>المستند</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th>الحالة</th><th></th></tr></thead><tbody>
  ${pg.map(e=>{const d=e.lines.reduce((s,l)=>s+l.dr,0),c=e.lines.reduce((s,l)=>s+l.cr,0),ok=Math.abs(d-c)<0.01,op=J.open.has(e.no);
- return `<tr class="click" data-tg="${e.no}"><td><b>${e.no}</b></td><td>${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${esc(e.memo||e.lines[0]?.m||'')}</td><td class="n">${fmt(d)}</td><td class="n">${fmt(c)}</td><td>${ok?'<span class="tag ok">متوازن</span>':`<span class="tag bad">فرق ${fmt(d-c)}</span>`}</td><td><button class="sm" data-no="${e.no}">تعديل</button></td></tr>`+
+ return `<tr class="click" data-tg="${e.no}"><td><b>${e.no}</b></td><td>${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${e.att?.length?'<span class="clip">'+ICON_CLIP+'</span> ':''}${esc(e.memo||e.lines[0]?.m||'')}</td><td class="n">${fmt(d)}</td><td class="n">${fmt(c)}</td><td>${ok?'<span class="tag ok">متوازن</span>':`<span class="tag bad">فرق ${fmt(d-c)}</span>`}</td><td><button class="sm" data-no="${e.no}">تعديل</button></td></tr>`+
  (op?e.lines.map(l=>`<tr><td></td><td class="st">${esc(l.d||'')}</td><td colspan="2">${esc(aname(l.a))}<div class="st">${esc(l.m)}</div></td><td class="n">${fmt(l.dr)}</td><td class="n">${fmt(l.cr)}</td><td colspan="2"></td></tr>`).join(''):'')}).join('')}
  </tbody></table></div><div class="bar"><button id="pv" ${J.page?'':'disabled'}>السابق</button><span class="st">صفحة ${J.page+1} من ${pages||1}</span><button id="nx" ${J.page<pages-1?'':'disabled'}>التالي</button></div>`};
 V.journal.bind=()=>{$('#newE').onclick=()=>openEntry();bindPeriod(route);
@@ -628,7 +637,7 @@ async function saveFile(filename,blob){if(window.lj){try{const ok=await lj.saveA
  try{await dl.save({filename,data:blob});}catch(e){toast('لم يتم التنزيل')}}
 function snapshot(){return {v:1,at:new Date().toISOString(),accounts:S.acc,entries:[...S.ent.values()],assets:S.assets,prepaid:S.prepaid,shifts:S.shifts,employees:S.employees,payroll:S.payroll,inventory:S.inventory,settings:S.settings}}
 V.backup=()=>head('نسخ احتياطي وتصدير','البيانات محفوظة تلقائياً في قاعدة بيانات البرنامج')+(window.lj&&!window.LJ_CLOUD?`<div class="card"><h3 style="margin-top:0">قاعدة البيانات على هذا الجهاز</h3><p>الملف: <code>${esc(S.dbPath||'')}</code></p><p class="st">قاعدة SQLite تُحفظ تلقائياً بعد كل تعديل، وتُنسخ نسخة يومية في مجلد backups بجانبها (آخر 30 يوماً). يمكن فتحها ببرنامج DB Browser for SQLite.</p><div class="bar"><button id="opf">فتح مجلد القاعدة</button><button class="p" id="bdb">حفظ نسخة من القاعدة</button><button class="d" id="rdb">استعادة قاعدة من ملف</button></div></div>`:'')+
- `<div class="card"><h3 style="margin-top:0">تصدير</h3><div class="bar"><button class="p" id="bj">تنزيل نسخة احتياطية كاملة (JSON)</button><button id="bx">تصدير الدفاتر كاملة إلى Excel</button></div>
+ ``+xCard()+`<div class="card"><h3 style="margin-top:0">تصدير</h3><div class="bar"><button class="p" id="bj">تنزيل نسخة احتياطية كاملة (JSON)</button><button id="bx">تصدير الدفاتر كاملة إلى Excel</button></div>
  <p class="st">ملف Excel يحتوي على اليومية وشجرة الحسابات وميزان المراجعة وسجل الأصول والمصروفات المقدمة والشفتات والرواتب والمخزون.</p></div>
  <div class="card"><h3 style="margin-top:0">استعادة من نسخة احتياطية</h3><p>سيحل محتوى الملف محل كل البيانات الحالية.</p><input type="file" id="fi" accept=".json,application/json"></div>`;
 V.backup.bind=()=>{if(window.lj&&!window.LJ_CLOUD){$('#opf').onclick=()=>lj.openFolder();$('#bdb').onclick=async()=>{if(await lj.backupNow())toast('تم حفظ النسخة')};$('#rdb').onclick=async()=>{if(!(await ask('استبدال كل البيانات الحالية بقاعدة من ملف؟ تُحفظ نسخة من الحالية قبل الاستبدال.','استعادة')))return;try{if(await lj.restoreDb()){S.ready=false;await start();toast('تمت الاستعادة')}}catch(e){toast(e.message)}}}
@@ -653,7 +662,7 @@ $('#bj').onclick=()=>saveFile('lajoya-backup-'+today()+'.json',new Blob([JSON.st
   for(const en of d.entries)await saveEntry(en);rebuild();route();toast('تمت الاستعادة')}};
 
 V.settings=()=>{const s=set();const keys=[['cash','كاش وسيط'],['net','شبكة وسيط'],['diff','وسيط عجز وفائض'],['sales','المبيعات'],['vatAcc','ضريبة القيمة المضافة'],['bank','البنك الرئيسي'],['salary','مصروف الرواتب'],['allow','مصروف البدلات'],['ot','مصروف الإضافي'],['bonus','مصروف المكافآت'],['adv','سلف الموظفين'],['gosi','التأمينات المستحقة'],['ded','استقطاعات أخرى مستحقة'],['accrued','رواتب مستحقة'],['stock','بضاعة آخر المدة'],['purch','المشتريات'],['pret','مردودات المشتريات'],['cogs','تكلفة المبيعات']];
- return head('الإعدادات','ربط العمليات الآلية بحسابات الشجرة')+(window.LJ_CLOUD?'':`<div class="card"><h3 style="margin-top:0">الربط بالإنترنت (Supabase)</h3><p class="st">البيانات تبقى على الجهاز وتعمل بدون إنترنت، وتُزامن مع قاعدة Supabase عند الاتصال، فتظهر على الجوال وأي جهاز آخر.</p>
+ return head('الإعدادات','ربط العمليات الآلية بحسابات الشجرة')+secCard()+(window.LJ_CLOUD?'':`<div class="card"><h3 style="margin-top:0">الربط بالإنترنت (Supabase)</h3><p class="st">البيانات تبقى على الجهاز وتعمل بدون إنترنت، وتُزامن مع قاعدة Supabase عند الاتصال، فتظهر على الجوال وأي جهاز آخر.</p>
 <div class="grid"><label>Project URL<input id="sbu" value="${esc(CL.url)}" placeholder="https://xxxx.supabase.co" dir="ltr"></label><label>anon / publishable key<input id="sbk" value="${esc(CL.key)}" dir="ltr"></label></div>
 <p>الحالة: <b>${CL.status==='on'?'متصل'+(CL.user?' ('+esc(CL.user.email)+')':''):CL.status==='login'?'يحتاج تسجيل دخول':CL.status==='offline'?'بدون إنترنت':CL.status==='err'?'خطأ':'غير مربوط'}</b>${CL.err&&CL.status!=='on'?` <span class="neg">${esc(CL.err)}</span>`:''}</p>
 <div class="bar"><button class="p" id="sbs">حفظ وربط</button>${CL.client?'<button id="sbl">تسجيل الدخول</button><button id="sbn">مزامنة الآن</button><button id="sbo">تسجيل الخروج</button>':''}</div></div>`)+`<div class="card"><div class="grid"><label>اسم المنشأة<input id="co" value="${esc(s.company)}"></label><label>نسبة الضريبة %<input id="vt" value="${s.vat}"></label>
@@ -745,8 +754,8 @@ async function invoiceFlow(file){toast('جاري قراءة الفاتورة…'
  g('iv_ok').onclick=async()=>{const t=r2(num(g('iv_t').value)),x=r2(num(g('iv_x').value)),a=parseAcc(g('iv_a').value),p=parseAcc(g('iv_p').value),sel=g('iv_s').value.trim(),vn=g('iv_v').value.trim(),inv=g('iv_n').value.trim(),d=g('iv_d').value||today();
   if(!t){toast('أدخل إجمالي الفاتورة');return}if(!a||!p){toast('اختر حساب المصروف وطريقة الدفع من الشجرة');return}if(x>=t){toast('الضريبة أكبر من الإجمالي');return}
   const key=vn||sel;if(key){S.settings.vendors=Object.assign({},S.settings.vendors,{[key]:{a,p,n:sel}});saveSettings()}
-  const m='فاتورة '+(sel||'مورد')+(inv?' رقم '+inv:'');ov.remove();
-  openEntry(null,{date:d,doc:inv,memo:m,src:'invoice',lines:[{a,dr:r2(t-x),cr:0,m,d},...(x?[{a:s.vatAcc,dr:x,cr:0,m:m+' - ضريبة',d}]:[]),{a:p,dr:0,cr:t,m,d}]})}}
+  const m='فاتورة '+(sel||'مورد')+(inv?' رقم '+inv:'');ov.remove();let att=[];try{att=[await attPut(file)]}catch(e){toast('لم يُرفق الملف: '+(e.message||e))}
+  openEntry(null,{date:d,doc:inv,memo:m,src:'invoice',att,lines:[{a,dr:r2(t-x),cr:0,m,d},...(x?[{a:s.vatAcc,dr:x,cr:0,m:m+' - ضريبة',d}]:[]),{a:p,dr:0,cr:t,m,d}]})}}
 function pickInvoice(){const i=document.createElement('input');i.type='file';i.accept='image/*,application/pdf';i.onchange=()=>i.files[0]&&invoiceFlow(i.files[0]);i.click()}
 {const dz=document.createElement('div');dz.className='drop';dz.innerHTML='<div><b>أفلت الفاتورة هنا</b><span>صورة أو PDF، ويتجهز القيد تلقائياً</span></div>';document.body.append(dz);let dc=0;
  const hasF=e=>[...(e.dataTransfer?.types||[])].includes('Files');
@@ -754,11 +763,124 @@ function pickInvoice(){const i=document.createElement('input');i.type='file';i.a
  addEventListener('dragover',e=>{if(hasF(e))e.preventDefault()});addEventListener('drop',e=>{if(!hasF(e))return;e.preventDefault();dc=0;dz.classList.remove('on');const f=e.dataTransfer.files[0];if(f)invoiceFlow(f)})}
 document.addEventListener('click',e=>{if(e.target.closest('[data-inv]')){e.preventDefault();pickInvoice()}});
 
+/* ============ المرفقات ============ */
+const ICL=()=>typeof CL!=='undefined'&&CL.client&&CL.user;
+const fileB64=async f=>{const u=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const b64Blob=(b,t)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:t||'application/octet-stream'})};
+const fsize=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function attPut(file){if(file.size>20971520)throw new Error('حجم الملف أكبر من 20 ميجا');
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),safe=file.name.replace(/[^\w.\-]+/g,'_').slice(-80),it={id,n:file.name,t:file.type||'',s:file.size,at:new Date().toISOString()};
+ if(window.lj&&lj.attSave){it.l=await lj.attSave(id+'-'+safe,await fileB64(file))}
+ if(ICL()){const p='att/'+id+'-'+safe;const {error}=await CL.client.storage.from('lj-files').upload(p,file,{contentType:file.type||'application/octet-stream'});if(error){if(!it.l)throw error}else it.p=p}
+ else if(!window.lj&&typeof db!=='undefined'&&db){if(file.size>1500000)throw new Error('في هذا الرابط الحد الأقصى للمرفق 1.5 ميجا. استخدم البرنامج أو الرابط العام للملفات الأكبر');await db.doc('att/'+id).set({n:file.name,t:file.type,b:await fileB64(file)});it.d='att/'+id}
+ if(!it.l&&!it.p&&!it.d)throw new Error('سجّل الدخول للسحابة أولاً لحفظ المرفقات');return it}
+async function attOpen(it){try{
+ if(it.l&&window.lj&&lj.attOpen){try{await lj.attOpen(it.l);return}catch(e){if(!it.p)throw e}}
+ let blob=null;if(it.p&&ICL()){const {data,error}=await CL.client.storage.from('lj-files').download(it.p);if(error)throw error;blob=data}
+ else if(it.d&&typeof db!=='undefined'&&db){const sn=await db.doc(it.d).get();const x=sn&&sn.data?sn.data():sn;if(x&&x.b)blob=b64Blob(x.b,x.t)}
+ if(!blob){toast(it.p?'سجّل الدخول للسحابة لفتح المرفق':'المرفق غير متاح على هذا الجهاز');return}
+ if(!window.lj&&/^(image\/|application\/pdf)/.test(it.t)){const u=URL.createObjectURL(blob);const w=window.open(u,'_blank');if(w){setTimeout(()=>URL.revokeObjectURL(u),60000);return}}
+ await saveFile(it.n,blob)}catch(e){toast('تعذر فتح المرفق: '+(e.message||e))}}
+function attBox(ov,e){e.att=e.att||[];const box=ov.querySelector('#attb');
+ const draw=()=>{box.innerHTML=`<div class="atts">${e.att.map((a,i)=>`<div class="att"><button class="sm" data-ao="${i}" title="فتح">${ICON_CLIP}<span>${esc(a.n)}</span><em>${fsize(a.s||0)}</em></button><button class="sm d" data-ax="${i}" title="إزالة من القيد">×</button></div>`).join('')}
+  <label class="attadd"><input type="file" id="attf" multiple accept="image/*,application/pdf,.xlsx,.xls,.csv,.doc,.docx,.txt" hidden><span>+ إرفاق ملف</span></label><span class="st">أو اسحب الملف هنا</span></div>`;
+  box.querySelector('#attf').onchange=ev=>add([...ev.target.files])};
+ const add=async fs=>{for(const f of fs){try{toast('جاري رفع '+f.name+'…');e.att.push(await attPut(f));draw()}catch(er){toast(er.message||String(er))}}};
+ box.addEventListener('click',async ev=>{const o=ev.target.closest('[data-ao]'),x=ev.target.closest('[data-ax]');if(o){ev.preventDefault();attOpen(e.att[+o.dataset.ao])}
+  if(x){ev.preventDefault();if(await ask('إزالة المرفق من القيد؟ يبقى الملف محفوظاً في الأرشيف.','إزالة')){e.att.splice(+x.dataset.ax,1);draw()}}});
+ const dlg=ov.querySelector('.dlg');dlg.addEventListener('dragover',ev=>{if([...ev.dataTransfer.types].includes('Files')){ev.preventDefault();ev.stopPropagation()}});
+ dlg.addEventListener('drop',ev=>{if(!ev.dataTransfer.files.length)return;ev.preventDefault();ev.stopPropagation();add([...ev.dataTransfer.files])});draw()}
+const ICON_CLIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"/></svg>';
+
+/* ============ القفل برقم سري ============ */
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const LK={on:false,fails:0,until:0,t:null};
+function lockNow(){const pin=S.settings.pin;if(!pin||LK.on)return;LK.on=true;document.querySelectorAll('.ov').forEach(o=>o.style.visibility='hidden');
+ const d=document.createElement('div');d.className='lock';d.innerHTML=`<form class="lockbox" autocomplete="off"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h1>حسابات لاجويا</h1></div><p>البرنامج مقفل. أدخل الرقم السري.</p>
+ <input id="lkp" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري"><button class="p" id="lko">فتح</button><p class="st" id="lke"></p></form>`;document.body.append(d);
+ const inp=d.querySelector('#lkp');setTimeout(()=>inp.focus(),50);
+ d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const now=Date.now();if(now<LK.until){d.querySelector('#lke').textContent='محاولات كثيرة. انتظر '+Math.ceil((LK.until-now)/1000)+' ثانية';return}
+  if(await sha(pin.s+inp.value)===pin.h){LK.on=false;LK.fails=0;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='');idle()}
+  else{LK.fails++;inp.value='';if(LK.fails>=5){LK.until=Date.now()+30000*Math.pow(2,LK.fails-5)}d.querySelector('#lke').textContent='الرقم السري غير صحيح'}}}
+function idle(){clearTimeout(LK.t);const m=+(S.settings.lockMin||10);if(S.settings.pin&&m>0)LK.t=setTimeout(lockNow,m*60000)}
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(!LK.on)idle()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)LK.hid=Date.now();else if(LK.hid&&S.settings.pin&&Date.now()-LK.hid>(+(S.settings.lockMin||10))*60000)lockNow()});
+async function setPin(){const cur=S.settings.pin;const ov=modal(`<h3>${cur?'تغيير الرقم السري':'تعيين رقم سري'}</h3><div class="grid">${cur?'<label>الرقم الحالي<input id="p0" type="password" inputmode="numeric"></label>':''}
+ <label>الرقم الجديد (4 أرقام أو أكثر)<input id="p1" type="password" inputmode="numeric"></label><label>تأكيد الرقم<input id="p2" type="password" inputmode="numeric"></label>
+ <label>القفل التلقائي بعد (دقائق)<input id="p3" type="number" min="0" value="${+(S.settings.lockMin||10)}"></label></div>
+ <div class="bar" style="margin-top:14px"><button class="p" id="ps">حفظ</button>${cur?'<button class="d" id="pr">إلغاء الرقم السري</button>':''}<button id="pc">إغلاق</button></div>`);
+ const g=i=>ov.querySelector('#'+i);g('pc').onclick=()=>ov.remove();
+ const okCur=async()=>!cur||await sha(cur.s+g('p0').value)===cur.h;
+ g('ps').onclick=async()=>{if(!(await okCur()))return toast('الرقم الحالي غير صحيح');const a=g('p1').value,b=g('p2').value;if(!/^\d{4,}$/.test(a))return toast('الرقم السري 4 أرقام على الأقل');if(a!==b)return toast('الرقمان غير متطابقين');
+  const s=crypto.getRandomValues(new Uint32Array(4)).join('-');S.settings={...S.settings,pin:{s,h:await sha(s+a)},lockMin:Math.max(0,+g('p3').value||0)};await saveSettings();ov.remove();idle();route();toast('تم حفظ الرقم السري')};
+ if(cur)g('pr').onclick=async()=>{if(!(await okCur()))return toast('الرقم الحالي غير صحيح');const n={...S.settings};delete n.pin;S.settings=n;await saveSettings();ov.remove();route();toast('تم إلغاء الرقم السري')}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-lock]')){e.preventDefault();S.settings.pin?lockNow():setPin()}if(e.target.closest('[data-setpin]')){e.preventDefault();setPin()}});
+
+/* ============ نسخ وتصدير الجداول ============ */
+const tblAoa=t=>[...t.rows].map(r=>[...r.cells].map(c=>{const inp=c.querySelector('input,select');let v=(inp?inp.value:c.innerText).replace(/\s+/g,' ').trim();if(v==='—')v='';
+ const m=v.match(/^\((-?[\d,]+\.?\d*)\)$/);if(m)return -num(m[1]);return /^-?[\d,]+\.?\d*$/.test(v)&&/\d/.test(v)?num(v):v}));
+const mainTables=()=>[...document.querySelectorAll('#main table')].filter(t=>!t.closest('.dlg'));
+const pageTitle=()=>($('#main h2')?.textContent||'تقرير').trim();
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
+async function toolAct(k){const ts=mainTables();if(!ts.length)return toast('لا يوجد جدول في هذه الصفحة');const aoa=ts.flatMap((t,i)=>(i?[[]]:[]).concat(tblAoa(t))),name=pageTitle()+' '+today();
+ if(k==='copy'){const ok=await copyText(aoa.map(r=>r.join('\t')).join('\n'));toast(ok?'تم نسخ الجدول. الصقه في Excel':'تعذر النسخ')}
+ if(k==='csv')saveFile(name+'.csv',new Blob(['﻿'+aoa.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')],{type:'text/csv'}));
+ if(k==='xlsx')exportX(name,aoa);
+ if(k==='pdf'){document.body.classList.add('printing');setTimeout(()=>{try{print()}catch(e){toast('الطباعة غير متاحة هنا')}document.body.classList.remove('printing')},50)}}
+function addTools(){const b=$('#main header.top .bar');if(!b||!mainTables().length||b.querySelector('.tools'))return;const d=document.createElement('div');d.className='tools';
+ d.innerHTML=[['copy','نسخ'],['xlsx','Excel'],['csv','CSV'],['pdf','PDF / طباعة']].map(([k,l])=>`<button class="sm" data-tool="${k}">${l}</button>`).join('');b.prepend(d)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){e.preventDefault();toolAct(t.dataset.tool)}});
+
+/* ============ ملف برو الكامل ============ */
+async function exportPro(){if(!window.XLSX)return toast('مكتبة Excel لم تُحمّل');toast('جاري تجهيز ملف برو…');const wb=XLSX.utils.book_new();
+ const put=(n,ws)=>{ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,n.slice(0,31))};
+ put('شجرة الحسابات',XLSX.utils.aoa_to_sheet([['كود الحساب','التصنيف','اسم الحساب','افتتاحي مدين','افتتاحي دائن','الرصيد']].concat(S.acc.map(a=>[a.code,a.type,a.name,a.od||0,a.oc||0,r2(bal(a.code))]))));
+ put('اليومية',XLSX.utils.aoa_to_sheet([['رقم القيد','التاريخ','رقم المستند','البيان','كود الحساب','اسم الحساب','مدين','دائن','المرفقات']].concat([...S.ent.values()].sort((a,b)=>a.no-b.no).flatMap(e=>e.lines.map(l=>[e.no,l.d||e.date,e.doc||'',l.m||e.memo||'',l.a,aname(l.a),l.dr||0,l.cr||0,(e.att||[]).map(x=>x.n).join(' | ')])))));
+ const views=[['tb','ميزان المراجعة'],['pl','قائمة الدخل'],['bs','المركز المالي'],['cf','التدفقات النقدية'],['assets','سجل الأصول'],['prepaid','المصروفات المقدمة'],['shifts','مطابقة إقفال الشيفت'],['payroll','مسير الرواتب'],['inventory','بضاعة اخر المدة']];
+ const tmp=document.createElement('div');tmp.style.cssText='position:absolute;left:-99999px;top:0;width:1400px';document.body.append(tmp);
+ for(const [k,n] of views){if(!V[k])continue;try{tmp.innerHTML=V[k]();const ts=[...tmp.querySelectorAll('table')];if(!ts.length)continue;put(n,XLSX.utils.aoa_to_sheet(ts.flatMap((t,i)=>(i?[[]]:[]).concat(tblAoa(t)))))}catch(e){}}
+ tmp.remove();
+ if(S.employees.length){const ks=[...new Set(S.employees.flatMap(o=>Object.keys(o)))];put('الموظفون',XLSX.utils.aoa_to_sheet([ks].concat(S.employees.map(o=>ks.map(k=>o[k]??'')))))}
+ const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});saveFile('برو-'+today()+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+
+/* ============ استيراد قيود من Excel ============ */
+function xlDate(v){if(v instanceof Date){const d=new Date(v.getTime()-v.getTimezoneOffset()*60000);return d.toISOString().slice(0,10)}if(typeof v==='number'){const p=XLSX.SSF.parse_date_code(v);return p?`${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`:''}return guessDate(v)}
+function importTemplate(){exportX('نموذج استيراد القيود',[['رقم القيد','التاريخ','رقم المستند','البيان','كود الحساب','اسم الحساب','مدين','دائن'],[1,today(),'INV-1','مثال: شراء مستلزمات',set().purch,aname(set().purch),100,''],[1,today(),'INV-1','مثال: شراء مستلزمات',set().bank,aname(set().bank),'',100]])}
+async function importExcel(file){if(!window.XLSX)return toast('مكتبة Excel لم تُحمّل');let rows;
+ try{const wb=XLSX.read(await file.arrayBuffer(),{cellDates:true});const ws=wb.Sheets[wb.SheetNames.find(n=>/اليومية|قيود/.test(n))||wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''})}catch(e){return toast('تعذرت قراءة الملف')}
+ const hi=rows.findIndex(r=>r.some(c=>/مدين/.test(c))&&r.some(c=>/دائن/.test(c)));if(hi<0)return toast('لم أجد عمودي مدين ودائن في الملف');
+ const H=rows[hi].map(c=>String(c).trim()),col=re=>H.findIndex(h=>re.test(h));
+ const cN=col(/رقم القيد|^قيد|^رقم$/),cD=col(/تاريخ/),cDoc=col(/مستند|فاتورة/),cM=col(/بيان|وصف/),cA=col(/كود/),cAn=col(/اسم الحساب|^الحساب$/),cDr=col(/مدين/),cCr=col(/دائن/);
+ const byName=new Map(S.acc.map(a=>[a.name.replace(/\s+/g,''),a.code]));const groups=new Map();let auto=0,bad=new Set();
+ for(const r of rows.slice(hi+1)){const dr=r2(num(r[cDr])),cr=r2(num(r[cCr]));if(!dr&&!cr)continue;
+  let a=cA>=0?parseAcc(r[cA]):null;if(!a&&cAn>=0)a=byName.get(String(r[cAn]).replace(/\s+/g,''))||parseAcc(r[cAn]);if(!a&&cA>=0)a=byName.get(String(r[cA]).replace(/\s+/g,''))||null;if(!a)bad.add(String(cA>=0?r[cA]:r[cAn]));
+  let k=cN>=0&&r[cN]!==''?String(r[cN]):null;if(!k){const last=[...groups.values()].at(-1);k=last&&Math.abs(last.lines.reduce((s,l)=>s+l.dr-l.cr,0))>0.009?last.k:'auto'+(++auto)}
+  if(!groups.has(k))groups.set(k,{k,date:xlDate(r[cD])||today(),doc:cDoc>=0?String(r[cDoc]):'',memo:cM>=0?String(r[cM]):'',lines:[]});
+  const g=groups.get(k);g.lines.push({a,dr,cr,m:cM>=0?String(r[cM]):g.memo,d:xlDate(r[cD])||g.date})}
+ const gs=[...groups.values()],unb=gs.filter(g=>Math.abs(g.lines.reduce((s,l)=>s+l.dr-l.cr,0))>0.009).length,td=gs.reduce((s,g)=>s+g.lines.reduce((x,l)=>x+l.dr,0),0);
+ const ov=modal(`<h3>استيراد قيود من Excel</h3><p>${esc(file.name)}</p><div class="kpis"><div class="kpi"><span>عدد القيود</span><b>${gs.length}</b></div><div class="kpi"><span>إجمالي المدين</span><b>${fmt(td)}</b></div><div class="kpi"><span>قيود غير متوازنة</span><b class="${unb?'neg':''}">${unb}</b></div><div class="kpi"><span>حسابات غير معروفة</span><b class="${bad.size?'neg':''}">${bad.size}</b></div></div>
+ ${bad.size?`<p class="banner">حسابات غير موجودة في الشجرة: ${[...bad].slice(0,12).map(esc).join('، ')}. صحّحها في الملف أو أضفها للشجرة ثم أعد الاستيراد.</p>`:''}
+ <p class="st">القيود تأخذ أرقاماً جديدة بعد آخر قيد، ويبقى رقمها في الملف ضمن رقم المستند إن لم يوجد.</p><div class="bar"><button class="p" id="imok" ${unb||bad.size||!gs.length?'disabled':''}>استيراد ${gs.length} قيد</button><button id="imc">إلغاء</button></div>`);
+ ov.querySelector('#imc').onclick=()=>ov.remove();
+ ov.querySelector('#imok').onclick=async()=>{ov.querySelector('#imok').disabled=true;let n=0;for(const g of gs){const no=nextNo();await saveEntry({no,date:g.date,doc:g.doc||(g.k.startsWith('auto')?'':g.k),memo:g.memo,src:'import',ts:Date.now(),lines:g.lines});n++}ov.remove();route();toast('تم استيراد '+n+' قيد')}}
+function pickExcel(){const i=document.createElement('input');i.type='file';i.accept='.xlsx,.xls,.csv';i.onchange=()=>i.files[0]&&importExcel(i.files[0]);i.click()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const k=t.dataset.x;if(k==='pro'){e.preventDefault();exportPro()}if(k==='imx'){e.preventDefault();pickExcel()}if(k==='tpl'){e.preventDefault();importTemplate()}});
+
+
+function secCard(){const p=S.settings.pin,cl=typeof CL!=='undefined';return `<div class="card"><h3>الحماية</h3><p>${p?`<span class="tag ok">الرقم السري مفعّل</span> يقفل البرنامج تلقائياً بعد ${+(S.settings.lockMin||10)} دقيقة بدون استخدام.`:'<span class="tag w">لا يوجد رقم سري</span> أي شخص يفتح الجهاز يقدر يدخل على الدفاتر.'}</p>
+ ${cl?'<p class="st">السحابة: الدخول بحسابات محددة فقط، والتسجيل الجديد مقفل، والحذف النهائي ممنوع، وكل تعديل يُسجَّل باسم من عدّله مع نسخته القديمة.</p>':''}
+ <div class="bar" style="margin:0"><button class="p" data-setpin>${p?'تغيير الرقم السري':'تعيين رقم سري'}</button>${p?'<button data-lock>قفل الآن</button>':''}${cl?'<button id="audB">سجل التعديلات</button>':''}</div></div>`}
+async function showAudit(){if(!ICL())return toast('سجّل الدخول للسحابة أولاً');const {data,error}=await CL.client.from('lj_audit').select('at,by_email,tbl,key,action').order('id',{ascending:false}).limit(200);
+ if(error)return toast('سجل التعديلات متاح لمالك الحساب فقط');const A={INSERT:'إضافة',UPDATE:'تعديل',DELETE:'حذف'};
+ modal(`<h3>سجل التعديلات (آخر 200)</h3><div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>المستخدم</th><th>النوع</th><th>العنصر</th><th>العملية</th></tr></thead><tbody>${data.map(r=>`<tr><td>${esc(new Date(r.at).toLocaleString('en-GB'))}</td><td>${esc(r.by_email||'')}</td><td>${r.tbl==='lj_entries'?'قيد':'سجل'}</td><td>${esc(r.key||'')}</td><td>${A[r.action]||esc(r.action)}</td></tr>`).join('')}</tbody></table></div><div class="bar" style="margin-top:12px"><button onclick="this.closest('.ov').remove()">إغلاق</button></div>`,true)}
+document.addEventListener('click',e=>{if(e.target.closest('#audB')){e.preventDefault();showAudit()}});
+const xCard=()=>`<div class="card"><h3>ملف برو الكامل</h3><p>ملف Excel واحد فيه كل أوراق الدفاتر: شجرة الحسابات، اليومية، ميزان المراجعة، قائمة الدخل، المركز المالي، التدفقات النقدية، سجل الأصول، المصروفات المقدمة، الشفتات، الرواتب، والمخزون.</p><div class="bar" style="margin:0"><button class="p" data-x="pro">تصدير ملف برو (Excel)</button></div></div>
+<div class="card"><h3>استيراد</h3><p>قيود من ملف Excel بأعمدة: رقم القيد، التاريخ، رقم المستند، البيان، كود الحساب، مدين، دائن. وتقدر تستورد ورقة اليومية من ملف برو نفسه. والفواتير صورة أو PDF من زر "قيد من فاتورة".</p><div class="bar" style="margin:0"><button class="p" data-x="imx">استيراد قيود من Excel</button><button data-x="tpl">تنزيل نموذج الاستيراد</button><button data-inv>قيد من فاتورة</button></div></div>`;
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
  if(!S.ready){return}
- const y=scrollY;$('#main').innerHTML=(S.live?'':`<div class="banner">${S.note||'قاعدة البيانات غير متصلة. أي تعديل لن يُحفظ.'}</div>`)+v();v.bind&&v.bind();
+ const y=scrollY;$('#main').innerHTML=(S.live?'':`<div class="banner">${S.note||'قاعدة البيانات غير متصلة. أي تعديل لن يُحفظ.'}</div>`)+v();v.bind&&v.bind();addTools();if(S.settings.pin&&!LK.started){LK.started=1;lockNow()}
  const mn=$('#mn');if(mn)mn.onclick=()=>$('#nav').classList.toggle('open');
  if(route.last===h)scrollTo(0,y);else scrollTo(0,0);route.last=h}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-no],[data-led]');if(!t||t.closest('.dlg'))return;
