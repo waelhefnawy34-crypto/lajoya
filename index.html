@@ -159,6 +159,11 @@ input,select,textarea{font-size:16px}
 .apit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;box-shadow:none;padding:10px 12px;min-height:46px}
 .apit b{color:var(--acc2);font-variant-numeric:tabular-nums}.apit em{font-style:normal;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}.apit.on{border-color:var(--acc);background:var(--sea)}
 #la{cursor:pointer;caret-color:transparent}
+.vch .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px;font-size:13px;text-align:center}.vch .sig i{display:block;border-bottom:1px solid #2b1d13;height:34px;margin-top:6px}
+.vch small{color:#7b6857}
+#prn{display:none}
+@media print{body.prnmode>*:not(#prn){display:none!important}body.prnmode #prn{display:block!important}body.prnmode{background:#fff!important}
+ #prn .pdfpage{width:auto;padding:0;break-after:page;box-shadow:none}#prn .pdfpage:last-child{break-after:auto}@page{size:A4;margin:12mm}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -257,7 +262,7 @@ function openEntry(no,preset){const ex=no!=null?S.ent.get(no):null;
  <label>رقم المستند<input id="edoc" value="${esc(e.doc)}"></label><label>البيان العام<input id="ememo" value="${esc(e.memo||'')}"></label></div>
  <div class="scroll" style="margin-top:12px"><table class="lines"><thead><tr><th style="width:34%">الحساب</th><th>البيان</th><th style="width:120px">مدين</th><th style="width:120px">دائن</th><th style="width:130px">تاريخ السطر</th><th></th></tr></thead><tbody id="lb"></tbody>
  <tfoot><tr class="tot"><td><button class="sm" id="addl">+ سطر</button></td><td id="diff"></td><td class="n" id="tdr"></td><td class="n" id="tcr"></td><td></td><td></td></tr></tfoot></table></div>
- <div id="attb"></div><div class="bar" style="margin-top:12px"><button class="p" id="sv">حفظ القيد</button><button id="cx">إلغاء</button>${ex?'<button class="d" id="dl">حذف القيد</button>':''}</div>`,true);
+ <div id="attb"></div><div class="bar" style="margin-top:12px"><button class="p" id="sv">حفظ القيد</button><button id="vprn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg> PDF</button><button id="vprt" class="p" style="background:var(--panel);color:var(--acc2)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg> طباعة</button><button id="cx">إلغاء</button>${ex?'<button class="d" id="dl">حذف القيد</button>':''}</div>`,true);
  const lb=ov.querySelector('#lb');attBox(ov,e);
  const row=(l,i)=>`<tr data-i="${i}"><td><input list="acclist" class="la" value="${esc(accVal(l.a))}" placeholder="اكتب رقم أو اسم الحساب"></td><td><input class="lm" value="${esc(l.m)}"></td>
  <td><input class="ld" inputmode="decimal" value="${l.dr||''}"></td><td><input class="lc" inputmode="decimal" value="${l.cr||''}"></td><td><input class="lt" type="date" value="${esc(l.d||'')}"></td><td><button class="sm d lx" title="حذف السطر">×</button></td></tr>`;
@@ -864,9 +869,9 @@ async function toolAct(k){const ts=mainTables();if(!ts.length)return toast('لا
  if(k==='csv')saveFile(name+'.csv',new Blob(['﻿'+aoa.map(r=>r.map(v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')],{type:'text/csv'}));
  if(k==='xlsx')exportX(name,aoa);
  if(k==='pdf')return makePdf();
- if(k==='print'){document.body.classList.add('printing');setTimeout(()=>{try{print()}catch(e){toast('الطباعة غير متاحة هنا')}document.body.classList.remove('printing')},50)}}
+ if(k==='print')return makePdf('print');}
 function addTools(){const b=$('#main header.top .bar');if(!b||!mainTables().length||b.querySelector('.tools'))return;const d=document.createElement('div');d.className='tools';
- d.innerHTML=[['copy','نسخ'],['xlsx','Excel'],['csv','CSV'],['pdf','PDF'],...(matchMedia('(pointer:fine)').matches?[['print','طباعة']]:[])].map(([k,l])=>`<button class="sm" data-tool="${k}">${l}</button>`).join('');b.prepend(d)}
+ d.innerHTML=[['copy','نسخ'],['xlsx','Excel'],['csv','CSV'],['pdf','PDF'],...[['print','طباعة']]].map(([k,l])=>`<button class="sm" data-tool="${k}">${l}</button>`).join('');b.prepend(d)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t){e.preventDefault();toolAct(t.dataset.tool)}});
 
 /* ============ ملف برو الكامل ============ */
@@ -939,7 +944,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ab],
 /* ============ تصدير PDF ============ */
 LIB.h2c=LOCALLIB?'html2canvas.min.js':'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
 LIB.jspdf=LOCALLIB?'jspdf.umd.min.js':'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-async function makePdf(){const ts=mainTables();if(!ts.length)return toast('لا يوجد جدول في هذه الصفحة');toast('جاري تجهيز ملف PDF…');
+async function makePdf(mode){const ts=mainTables();if(!ts.length)return toast('لا يوجد جدول في هذه الصفحة');toast('جاري تجهيز ملف PDF…');
  try{await loadJs(LIB.h2c);await loadJs(LIB.jspdf)}catch(e){return toast(e.message)}
  const title=pageTitle(),sub=($('#main header.top .st')?.innerText||'').trim(),co=set().company||'';
  const box=document.createElement('div');box.className='pdfwrap';document.body.append(box);
@@ -954,7 +959,7 @@ async function makePdf(){const ts=mainTables();if(!ts.length)return toast('لا 
   for(let i=0;i<pages.length;i++){const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});
    let w=190,h=c.height*w/c.width;if(h>277){w=w*277/h;h=277}if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(210-w)/2,10,w,h);
    doc.setFontSize(9);doc.text((i+1)+' / '+pages.length,105,292,{align:'center'})}
-  await saveFile(title+' '+today()+'.pdf',doc.output('blob'))}catch(e){toast('تعذر إنشاء PDF: '+(e.message||e))}finally{box.remove()}}
+  await outPdf(title+' '+today()+'.pdf',doc.output('blob'),pages,mode)}catch(e){toast('تعذر إنشاء PDF: '+(e.message||e))}finally{box.remove()}}
 
 /* lj-theme toggle */
 (function(){const IC={light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> نهاري',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> ليلي'};
@@ -991,7 +996,8 @@ async function vRun(raw){const n=vnorm(raw);if(!n)return;VC.last=raw;
  const pg=vPage(raw.replace(/كشف حساب.*/,''));
  if(has('كشف البنك','كشف بنك','كشف الراجحي','استيراد كشف','كشف حساب البنك')){const ov=modal(`<h3>استيراد كشف البنك</h3><p class="st">اختر ملف الكشف (PDF أو Excel) اللي نزلته من الراجحي.</p><div class="bar"><button class="p" id="vpb">اختيار الكشف</button><button id="vx">إلغاء</button></div>`);ov.querySelector('#vpb').onclick=()=>{ov.remove();pickBank()};ov.querySelector('#vx').onclick=()=>ov.remove();return vSay('اختر ملف كشف الحساب')}
  if(has('كشف','حركه حساب','حركة حساب')){await ledgerApply(raw);if(has('طباع','اطبع','pdf','بي دي اف'))setTimeout(()=>makePdf(),500);return}
- if(has('طباع','اطبع','pdf','بي دي اف')){if(pg)await vGo(pg);setTimeout(()=>makePdf(),pg?600:0);return vSay('جاري تجهيز ملف PDF')}
+ if(has('طباع','اطبع','pdf','بي دي اف')&&/قيد/.test(n)&&/\d+/.test(n)){const no=+n.match(/\d+/)[0];const e=S.ent.get(no);if(!e)return vSay('ما لقيت القيد رقم '+no);voucherPdf(e,'print');return vSay('جاري طباعة القيد رقم '+no)}
+ if(has('طباع','اطبع','pdf','بي دي اف')){if(pg)await vGo(pg);setTimeout(()=>makePdf(has('pdf','بي دي اف')?undefined:'print'),pg?600:0);return vSay('جاري تجهيز الطباعة')}
  if(has('اكسل','إكسل','excel','تصدير')){if(has('برو'))return document.querySelector('[data-pro]')?.click()||vSay('افتح صفحة النسخ الاحتياطي للتصدير');if(pg)await vGo(pg);setTimeout(()=>toolAct('xlsx'),pg?600:0);return vSay('جاري التصدير إلى إكسل')}
  if(has('رصيد','كم في','كم عندي')){const a=vAcc(raw.replace(/رصيد|كم في|كم عندي/g,''));if(!a)return vSay('ما عرفت الحساب');const b=bal(a.code,null,today());return vSay('رصيد '+a.name+' '+fmt(Math.abs(b))+(b<0?' دائن':' مدين'))}
  if(has('قيد','سجل','سجّل','صرف','اصرف','دفع','ادفع','دفعنا','قبض','استلم','تحويل','حول','حوّل','مصروف','شراء','اشترينا','ايراد','بيع')){
@@ -1012,7 +1018,7 @@ function vOpen(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
  const ov=modal(`<h3>أمر صوتي</h3><div class="vwave" id="vw"><span></span><span></span><span></span><span></span><span></span></div><p class="st" id="vs">${SR?'تكلم الآن…':'الميكروفون غير مدعوم هنا. اكتب الأمر، أو اضغط Win + H في ويندوز وتكلم.'}</p>
  <input id="vt" placeholder="مثال: قيد كهرباء 500 من بنك الراجحي" style="width:100%">
  <div class="bar" style="margin-top:12px"><button class="p" id="vgo">تنفيذ</button>${SR?'<button id="vre">إعادة الاستماع</button>':''}<button id="vx">إغلاق</button></div>
- <details class="st"><summary>أمثلة أوامر</summary><ul style="margin:6px 0;padding-inline-start:18px;line-height:1.9"><li>قيد كهرباء 500 من بنك الراجحي</li><li>تحويل 2000 من بنك الراجحي إلى عهدة ابوصالح</li><li>قيد من فاتورة</li><li>استيراد كشف البنك</li><li>افتح ميزان المراجعة</li><li>اطبع قائمة الدخل</li><li>كشف حساب بنك الراجحي من 1 ديسمبر إلى 14 ديسمبر</li><li>رصيد الصندوق</li><li>صدّر إكسل · الوضع الليلي · قفل</li></ul></details>`);
+ <details class="st"><summary>أمثلة أوامر</summary><ul style="margin:6px 0;padding-inline-start:18px;line-height:1.9"><li>قيد كهرباء 500 من بنك الراجحي</li><li>تحويل 2000 من بنك الراجحي إلى عهدة ابوصالح</li><li>قيد من فاتورة</li><li>استيراد كشف البنك</li><li>افتح ميزان المراجعة</li><li>اطبع قائمة الدخل</li><li>اطبع القيد 357</li><li>كشف حساب بنك الراجحي من 1 ديسمبر إلى 14 ديسمبر</li><li>رصيد الصندوق</li><li>صدّر إكسل · الوضع الليلي · قفل</li></ul></details>`);
  const vt=ov.querySelector('#vt'),vs=ov.querySelector('#vs'),vw=ov.querySelector('#vw');let rec=null;
  const go=()=>{const t=vt.value.trim();if(!t)return;try{rec&&rec.abort()}catch(e){}ov.remove();vRun(t)};
  ov.querySelector('#vgo').onclick=go;vt.onkeydown=e=>{if(e.key==='Enter')go()};ov.querySelector('#vx').onclick=()=>{try{rec&&rec.abort()}catch(e){}ov.remove()};
@@ -1160,6 +1166,36 @@ document.addEventListener('focusin',e=>{if(e.target.id==='la'&&matchMedia('(poin
 window.vRange=vRange;window.ledgerApply=ledgerApply;window.LJF=()=>F;
 document.addEventListener('click',e=>{if(e.target.closest('[data-foodics]')){e.preventDefault();const u=S.settings.foodicsUrl||'https://console.foodics.com';window.open(u,'_blank','noopener')}});
 addEventListener('offline',()=>toast('النت مقطوع. اشتغل عادي، والتعديلات محفوظة على الجهاز وتتزامن أول ما يرجع النت'));addEventListener('online',()=>toast('رجع النت، جاري المزامنة…'));
+/* ============ طباعة سند القيد ============ */
+async function voucherPdf(e,mode){toast('جاري تجهيز سند القيد…');try{await loadJs(LIB.h2c);await loadJs(LIB.jspdf)}catch(x){return toast(x.message)}
+ const co=set().company||'لاجويا',ls=e.lines.filter(l=>l.a||l.dr||l.cr),td=ls.reduce((s,l)=>s+(+l.dr||0),0),tc=ls.reduce((s,l)=>s+(+l.cr||0),0);
+ const box=document.createElement('div');box.className='pdfwrap';document.body.append(box);const pg=document.createElement('div');pg.className='pdfpage vch';
+ pg.innerHTML=`<div class="ph"><div><b>سند قيد يومية</b><span>${esc(co)}</span></div><span style="text-align:start">رقم القيد: <b style="display:inline;font-size:18px">${e.no}</b><br>التاريخ: ${esc(e.date)}${e.doc?'<br>المستند: '+esc(e.doc):''}</span></div>
+ ${e.memo?`<p style="margin:0 0 10px"><b style="display:inline;font-size:13px">البيان: </b>${esc(e.memo)}</p>`:''}
+ <table><thead><tr><th style="width:60px">الكود</th><th>الحساب</th><th>البيان</th><th style="width:110px">مدين</th><th style="width:110px">دائن</th></tr></thead><tbody>
+ ${ls.map(l=>`<tr><td>${l.a??''}</td><td>${esc(l.a?aname(l.a):'')}</td><td>${esc(l.m||'')}${l.d&&l.d!==e.date?` <small>(${esc(l.d)})</small>`:''}</td><td class="n">${+l.dr?fmt(+l.dr):''}</td><td class="n">${+l.cr?fmt(+l.cr):''}</td></tr>`).join('')}
+ <tr class="tot"><td colspan="3">الإجمالي ${Math.abs(td-tc)<0.005?'(متوازن)':'(غير متوازن)'}</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td></tr></tbody></table>
+ ${(e.att||[]).length?`<p style="font-size:12px;color:#7b6857;margin:10px 0 0">المرفقات: ${e.att.map(a=>esc(a.n)).join('، ')}</p>`:''}
+ <div class="sig"><div>المحاسب<i></i></div><div>المراجع<i></i></div><div>المدير المالي<i></i></div></div>`;
+ box.append(pg);try{const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});const c=await html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false});
+  let w=190,h=c.height*w/c.width;if(h>277){w=w*277/h;h=277}doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(210-w)/2,10,w,h);
+  await outPdf('سند قيد '+e.no+'.pdf',doc.output('blob'),[pg],mode)}catch(x){toast('تعذر إنشاء PDF')}finally{box.remove()}}
+function editorData(ov){const g=id=>ov.querySelector('#'+id)?.value||'';return {no:+g('eno'),date:g('edate'),doc:g('edoc'),memo:g('ememo'),att:(S.ent.get(+g('eno'))||{}).att||[],
+ lines:[...ov.querySelectorAll('#lb tr')].map(tr=>({a:parseAcc(tr.querySelector('.la')?.value),m:tr.querySelector('.lm')?.value||'',dr:num(tr.querySelector('.ld')?.value),cr:num(tr.querySelector('.lc')?.value),d:tr.querySelector('.lt')?.value||''}))}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('#vprn');if(!b)return;ev.preventDefault();voucherPdf(editorData(b.closest('.ov')))});
+window.voucherPdf=voucherPdf;
+/* ============ الطباعة على الطابعة (كمبيوتر وجوال) ============ */
+const isPhone=()=>matchMedia('(pointer:coarse)').matches&&!matchMedia('(pointer:fine)').matches;
+function printPages(pages){let p=document.getElementById('prn');if(!p){p=document.createElement('div');p.id='prn';document.body.append(p)}p.innerHTML='';pages.forEach(x=>p.append(x.cloneNode(true)));
+ document.body.classList.add('prnmode');let done=false;const end=()=>{if(done)return;done=true;document.body.classList.remove('prnmode');p.innerHTML=''};
+ addEventListener('afterprint',end,{once:true});setTimeout(()=>{try{print()}catch(e){toast('الطباعة غير متاحة هنا')}setTimeout(end,1500)},80)}
+function sharePdf(name,blob){const f=new File([blob],name,{type:'application/pdf'});
+ const ov=modal(`<h3>الملف جاهز للطباعة</h3><p class="st">${esc(name)}</p><p>اضغط "طباعة" وبعدين اختار <b>طباعة (Print)</b> من القائمة اللي تطلع، واختار الطابعة.</p><div class="bar"><button class="p" id="sh_p">طباعة</button><button id="sh_o">فتح الملف</button><button id="sh_x">إغلاق</button></div>`);
+ ov.querySelector('#sh_x').onclick=()=>ov.remove();
+ ov.querySelector('#sh_o').onclick=()=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+ ov.querySelector('#sh_p').onclick=async()=>{if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});ov.remove()}catch(e){if(e.name!=='AbortError')ov.querySelector('#sh_o').click()}}else ov.querySelector('#sh_o').click()}}
+async function outPdf(name,blob,pages,mode){if(mode!=='print')return saveFile(name,blob);if(isPhone())return sharePdf(name,blob);return printPages(pages)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('#vprt');if(!b)return;ev.preventDefault();voucherPdf(editorData(b.closest('.ov')),'print')});
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
