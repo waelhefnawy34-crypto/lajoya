@@ -1452,8 +1452,9 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.7.3';
-function updBanner(msg,fn){let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
+const LJ_VER='1.7.4';
+function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
+function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
 if(window.__ljUpd)window.ljUpdateReady(window.__ljUpd);
 if(window.LJ_CLOUD){
