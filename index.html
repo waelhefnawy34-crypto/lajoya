@@ -164,6 +164,12 @@ input,select,textarea{font-size:16px}
 #prn{display:none}
 @media print{body.prnmode>*:not(#prn){display:none!important}body.prnmode #prn{display:block!important}body.prnmode{background:#fff!important}
  #prn .pdfpage{width:auto;padding:0;break-after:page;box-shadow:none}#prn .pdfpage:last-child{break-after:auto}@page{size:A4;margin:12mm}}
+.cfab{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);width:50px;height:50px;left:calc(max(18px,env(safe-area-inset-left)) + 3px)}
+@media(pointer:fine){.cfab{display:none}}
+.camv{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:62vh;margin:0 auto}
+.camv video{width:100%;height:100%;object-fit:cover;display:block}
+.camf{position:absolute;inset:18% 14%;border:3px solid #ffffffcc;border-radius:16px;box-shadow:0 0 0 999px #0006;transition:border-color .2s}.camf.ok{border-color:#5fd39a}
+.camv p{position:absolute;bottom:0;inset-inline:0;margin:0;padding:10px 12px;color:#fff;background:linear-gradient(transparent,#000a);font-size:14px;text-align:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -171,7 +177,7 @@ input,select,textarea{font-size:16px}
 <div class="app">
 <nav id="nav">
  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h1>حسابات لاجويا</h1></div><p class="sub" id="coName">النظام المحاسبي</p><p class="sub" id="cloudSt" style="margin-top:-8px"></p>
- <button class="navinv" data-inv><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> قيد من فاتورة</button><button class="navinv" data-bank style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg> استيراد كشف البنك</button><button class="navinv" data-lock style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> قفل البرنامج</button><div class="grp">الرئيسية</div>
+ <button class="navinv" data-inv><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg> قيد من فاتورة</button><button class="navinv" data-cam style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg> تصوير فاتورة</button><button class="navinv" data-bank style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg> استيراد كشف البنك</button><button class="navinv" data-lock style="margin-top:0"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> قفل البرنامج</button><div class="grp">الرئيسية</div>
  <a href="#dash"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>لوحة التحكم</span></a><a href="#checks"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>فحص ومطابقة</span></a>
  <div class="grp">الحسابات العامة</div>
  <a href="#coa"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg><span>شجرة الحسابات</span></a><a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>قيود اليومية</span></a><a href="#ledger"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>كشف حساب</span></a>
@@ -991,6 +997,7 @@ async function vRun(raw){const n=vnorm(raw);if(!n)return;VC.last=raw;
  if(has('ليلي','الوضع الداكن','غامق')){document.documentElement.dataset.theme='dark';localStorage.setItem('lj-theme','dark');document.querySelector('[data-thm]')?.click();document.querySelector('[data-thm]')?.click();return vSay('تم تفعيل الوضع الليلي')}
  if(has('نهاري','فاتح')){document.documentElement.dataset.theme='light';localStorage.setItem('lj-theme','light');return vSay('تم تفعيل الوضع النهاري')}
  if(has('قفل','اقفل','قفّل')&&!has('قيد')){return lockNow()}
+ if(has('صور','كاميرا','كامره','تصوير')){camScan();return vSay('وجّه الكاميرا على الفاتورة')}
  if(has('فاتوره','فاتورة')){const ov=modal(`<h3>قيد من فاتورة</h3><p class="st">اختر صورة أو PDF الفاتورة، والبرنامج يقرأها ويجهز القيد.</p><div class="bar"><button class="p" id="vpick">اختيار الفاتورة / تصوير</button><button id="vx">إلغاء</button></div>`);
   ov.querySelector('#vpick').onclick=()=>{ov.remove();pickInvoice()};ov.querySelector('#vx').onclick=()=>ov.remove();return vSay('اختر الفاتورة')}
  const pg=vPage(raw.replace(/كشف حساب.*/,''));
@@ -1018,7 +1025,7 @@ function vOpen(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
  const ov=modal(`<h3>أمر صوتي</h3><div class="vwave" id="vw"><span></span><span></span><span></span><span></span><span></span></div><p class="st" id="vs">${SR?'تكلم الآن…':'الميكروفون غير مدعوم هنا. اكتب الأمر، أو اضغط Win + H في ويندوز وتكلم.'}</p>
  <input id="vt" placeholder="مثال: قيد كهرباء 500 من بنك الراجحي" style="width:100%">
  <div class="bar" style="margin-top:12px"><button class="p" id="vgo">تنفيذ</button>${SR?'<button id="vre">إعادة الاستماع</button>':''}<button id="vx">إغلاق</button></div>
- <details class="st"><summary>أمثلة أوامر</summary><ul style="margin:6px 0;padding-inline-start:18px;line-height:1.9"><li>قيد كهرباء 500 من بنك الراجحي</li><li>تحويل 2000 من بنك الراجحي إلى عهدة ابوصالح</li><li>قيد من فاتورة</li><li>استيراد كشف البنك</li><li>افتح ميزان المراجعة</li><li>اطبع قائمة الدخل</li><li>اطبع القيد 357</li><li>كشف حساب بنك الراجحي من 1 ديسمبر إلى 14 ديسمبر</li><li>رصيد الصندوق</li><li>صدّر إكسل · الوضع الليلي · قفل</li></ul></details>`);
+ <details class="st"><summary>أمثلة أوامر</summary><ul style="margin:6px 0;padding-inline-start:18px;line-height:1.9"><li>قيد كهرباء 500 من بنك الراجحي</li><li>تحويل 2000 من بنك الراجحي إلى عهدة ابوصالح</li><li>صوّر فاتورة</li><li>قيد من فاتورة</li><li>استيراد كشف البنك</li><li>افتح ميزان المراجعة</li><li>اطبع قائمة الدخل</li><li>اطبع القيد 357</li><li>كشف حساب بنك الراجحي من 1 ديسمبر إلى 14 ديسمبر</li><li>رصيد الصندوق</li><li>صدّر إكسل · الوضع الليلي · قفل</li></ul></details>`);
  const vt=ov.querySelector('#vt'),vs=ov.querySelector('#vs'),vw=ov.querySelector('#vw');let rec=null;
  const go=()=>{const t=vt.value.trim();if(!t)return;try{rec&&rec.abort()}catch(e){}ov.remove();vRun(t)};
  ov.querySelector('#vgo').onclick=go;vt.onkeydown=e=>{if(e.key==='Enter')go()};ov.querySelector('#vx').onclick=()=>{try{rec&&rec.abort()}catch(e){}ov.remove()};
@@ -1196,6 +1203,30 @@ function sharePdf(name,blob){const f=new File([blob],name,{type:'application/pdf
  ov.querySelector('#sh_p').onclick=async()=>{if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});ov.remove()}catch(e){if(e.name!=='AbortError')ov.querySelector('#sh_o').click()}}else ov.querySelector('#sh_o').click()}}
 async function outPdf(name,blob,pages,mode){if(mode!=='print')return saveFile(name,blob);if(isPhone())return sharePdf(name,blob);return printPages(pages)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('#vprt');if(!b)return;ev.preventDefault();voucherPdf(editorData(b.closest('.ov')),'print')});
+/* ============ تصوير الفاتورة بالكاميرا ============ */
+async function camScan(){await loadJs(LIB.qr).catch(()=>{});
+ if(!navigator.mediaDevices?.getUserMedia){const i=document.createElement('input');i.type='file';i.accept='image/*';i.setAttribute('capture','environment');i.onchange=()=>i.files[0]&&invoiceFlow(i.files[0]);i.click();return}
+ const ov=modal(`<h3>تصوير الفاتورة</h3><div class="camv"><video id="cm_v" playsinline autoplay muted></video><div class="camf"></div><p id="cm_s">وجّه الكاميرا على رمز QR في الفاتورة…</p></div>
+ <div class="bar" style="margin-top:12px"><button class="p" id="cm_c">التقاط الصورة</button><button id="cm_g">من الصور</button><button id="cm_x">إغلاق</button></div>`);
+ const v=ov.querySelector('#cm_v'),st=ov.querySelector('#cm_s');let stream=null,alive=true,t=null;
+ const stop=()=>{alive=false;clearTimeout(t);stream?.getTracks().forEach(k=>k.stop())};const close=()=>{stop();ov.remove()};
+ new MutationObserver((m,o)=>{if(!ov.isConnected){stop();o.disconnect()}}).observe(document.getElementById('layer'),{childList:true});
+ const grab=()=>new Promise(r=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>r(new File([b],'فاتورة '+today()+'.jpg',{type:'image/jpeg'})),'image/jpeg',.9)});
+ const take=async()=>{if(!v.videoWidth)return;const f=await grab();close();invoiceFlow(f)};
+ ov.querySelector('#cm_c').onclick=take;ov.querySelector('#cm_x').onclick=close;
+ ov.querySelector('#cm_g').onclick=()=>{close();const i=document.createElement('input');i.type='file';i.accept='image/*,application/pdf';i.multiple=true;i.onchange=()=>i.files.length&&smartImport([...i.files]);i.click()};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});v.srcObject=stream;await v.play().catch(()=>{})}
+ catch(e){st.textContent=e.name==='NotAllowedError'?'اسمح للبرنامج باستخدام الكاميرا من إعدادات المتصفح (Safari ← الكاميرا ← سماح).':'تعذر فتح الكاميرا. استخدم "من الصور".';return}
+ const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ const scan=()=>{if(!alive)return;if(v.videoWidth&&window.jsQR){const k=Math.min(1,900/v.videoWidth);cv.width=v.videoWidth*k|0;cv.height=v.videoHeight*k|0;cx.drawImage(v,0,0,cv.width,cv.height);
+   const d=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'});
+   if(r&&zatca(r.data)){st.textContent='تمت قراءة الفاتورة ✓';ov.querySelector('.camf').classList.add('ok');if(navigator.vibrate)navigator.vibrate(80);setTimeout(take,250);return}}
+  t=setTimeout(scan,220)};scan();
+ setTimeout(()=>{if(alive&&st.textContent.startsWith('وجّه'))st.textContent='ما لقيت رمز QR؟ اضغط "التقاط الصورة" وكمّل البيانات يدوياً.'},9000)}
+(function(){const b=document.createElement('button');b.className='vfab cfab';b.title='تصوير فاتورة';b.setAttribute('aria-label','تصوير فاتورة');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg>';b.onclick=camScan;document.body.append(b)})();
+document.addEventListener('click',e=>{if(e.target.closest('[data-cam]')){e.preventDefault();camScan()}});
+window.camScan=camScan;
 /* ============ التوجيه ============ */
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
