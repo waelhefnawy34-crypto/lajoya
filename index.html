@@ -1500,7 +1500,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.9.0';
+const LJ_VER='1.9.1';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1887,7 +1887,7 @@ function shCash(i,M,quiet){const s=S.shifts[i],g=(M||shCashMap())[s.date];
  if(!quiet){saveCfg('shifts').then(route);toast('الكاش المعدود '+fmt(g.sum)+' من قيد '+[...g.nos].join('، ')+(na?' · أرفقت '+na+' سند':''))}return 1}
 {const _b=V.shifts.bind;V.shifts.bind=()=>{_b();
  document.querySelectorAll('[data-shcs]').forEach(b=>b.onclick=()=>shCash(+b.dataset.shcs));
- const bar=document.querySelector('.shf');if(bar&&!document.getElementById('shCsAll')){const x=document.createElement('button');x.id='shCsAll';x.textContent='💵 جلب الكاش من القيود';x.title='يعبّي الكاش المعدود ويرفق السندات لكل الأيام الظاهرة اللي ناقصة';bar.appendChild(x);
+ const bar=document.querySelector('.shf');if(bar&&!document.getElementById('shCsAll')){const x=document.createElement('button');x.id='shCsAll';x.textContent='💵 جلب الكاش المعدود + المرفق';x.title='يعبّي الكاش المعدود ويرفق السندات لكل الأيام الظاهرة اللي ناقصة';bar.appendChild(x);
   x.onclick=async()=>{const M=shCashMap();const ids=[...document.querySelectorAll('#sb tr[data-i]')].map(t=>+t.dataset.i).filter(i=>{const s=S.shifts[i];return s.cashAct==null||s.cashAct===''});let k=0;ids.forEach(i=>k+=shCash(i,M,true));
    if(k){await saveCfg('shifts');route()}toast(k?'تم تعبئة الكاش المعدود في '+k+' يوم':'ما لقيت قيود إيراد كاش للأيام الناقصة')}}}}
 /* lj-logout */
