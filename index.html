@@ -1500,7 +1500,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.9.5';
+const LJ_VER='1.9.6';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1965,6 +1965,15 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nod
 
 /* lj-swupd */
 try{if(navigator.serviceWorker){const u=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>0);setInterval(u,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)u()})}}catch(_){}
+
+/* lj-stay: يظل البرنامج مسجل دخول لين المستخدم يقفله بنفسه */
+async function ljKeep(force){try{if(typeof CL==='undefined'||!CL.client)return false;const {data}=await CL.client.auth.getSession();const s=data&&data.session;
+ if(!s)return false;const left=(s.expires_at||0)*1000-Date.now();if(force||left<5*60000){const r=await CL.client.auth.refreshSession();if(r.error||!r.data.session)return false;CL.user=r.data.session.user}else CL.user=s.user;
+ if(CL.status==='login'){CL.status='on';try{clBadge()}catch(_){}}return true}catch(_){return false}}
+{const _cs=clSync;clSync=async function(){if(CL.client&&CL.user)await ljKeep(false);let r=await _cs.apply(this,arguments);
+ if(CL.status==='login'&&CL.client){if(await ljKeep(true))r=await _cs.apply(this,arguments)}return r}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof CL!=='undefined'&&CL.client){try{CL.client.auth.startAutoRefresh()}catch(_){}ljKeep(false).then(ok=>{if(ok)clSync()})}else if(document.hidden&&typeof CL!=='undefined'&&CL.client){try{CL.client.auth.stopAutoRefresh()}catch(_){}}});
+addEventListener('online',()=>ljKeep(false));
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
