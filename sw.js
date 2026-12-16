@@ -1,4 +1,4 @@
-const C='lj-app-v41';const PRE=['./','index.html','manifest.json','fonts.css','supabase.js','xlsx.full.min.js','jsQR.js','pdf.min.js','pdf.worker.min.js','html2canvas.min.js','jspdf.umd.min.js','icon-192.png','icon-512.png'];
+const C='lj-app-v42';const PRE=['./','index.html','manifest.json','fonts.css','supabase.js','xlsx.full.min.js','jsQR.js','pdf.min.js','pdf.worker.min.js','html2canvas.min.js','jspdf.umd.min.js','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(u).catch(()=>0)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('lj-app-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
