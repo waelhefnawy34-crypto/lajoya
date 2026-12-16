@@ -443,11 +443,11 @@ const J={q:'',acc:'',page:0,open:new Set()};
 V.journal=()=>{let list=[...S.ent.values()].filter(e=>(!F.from||e.lines.some(l=>(l.d||e.date)>=F.from))&&(!F.to||e.lines.some(l=>(l.d||e.date)<=F.to)));
  const ac=parseAcc(J.acc);if(ac)list=list.filter(e=>e.lines.some(l=>l.a===ac));
  if(J.q)list=list.filter(e=>(e.no+' '+(e.ref||'')+' '+e.doc+' '+e.memo+' '+e.lines.map(l=>l.m).join(' ')).includes(J.q));
- list.sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:b.no-a.no);
+ {const so=J.sort||localStorage.getItem('lj-jsort')||'last';if(so==='last')list.sort((a,b)=>(b.ts||0)-(a.ts||0)||b.no-a.no);else if(so==='old')list.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.no-b.no);else list.sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:b.no-a.no)}
  const pages=Math.ceil(list.length/40);J.page=Math.min(J.page,Math.max(0,pages-1));const pg=list.slice(J.page*40,J.page*40+40);
  const td=list.reduce((s,e)=>s+e.lines.reduce((x,l)=>x+l.dr,0),0),tc=list.reduce((s,e)=>s+e.lines.reduce((x,l)=>x+l.cr,0),0);
  return head('قيود اليومية',`${list.length} قيد · مدين ${fmt(td)} · دائن ${fmt(tc)}`,`<button class="p" id="newE">+ قيد جديد</button>`)+
- `<div class="bar">${period()}<label>بحث<input id="jq" value="${esc(J.q)}" placeholder="رقم، مستند، بيان"></label><label>حساب<input id="ja" list="acclist" value="${esc(J.acc)}" style="width:240px"></label></div>
+ `<div class="bar">${period()}<label>بحث<input id="jq" value="${esc(J.q)}" placeholder="رقم، مستند، بيان"></label><label>حساب<input id="ja" list="acclist" value="${esc(J.acc)}" style="width:240px"></label><label>الترتيب<select id="jso">${[["last","آخر قيد مُدخل أولاً"],["new","الأحدث تاريخاً أولاً"],["old","الأقدم أولاً"]].map(([k,t])=>`<option value="${k}" ${(J.sort||localStorage.getItem("lj-jsort")||"last")===k?"selected":""}>${t}</option>`).join("")}</select></label></div>
  <div class="card scroll"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>المستند</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th>الحالة</th><th></th></tr></thead><tbody>
  ${pg.map(e=>{const d=e.lines.reduce((s,l)=>s+l.dr,0),c=e.lines.reduce((s,l)=>s+l.cr,0),ok=Math.abs(d-c)<0.01,op=J.open.has(e.no);
  return `<tr class="click" data-tg="${e.no}"><td style="white-space:nowrap"><b>${e.ref||e.no}</b>${e.ref?`<div class="st">#${e.no}</div>`:''}</td><td>${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${e.att?.length?'<span class="clip">'+ICON_CLIP+'</span> ':''}${esc(e.memo||e.lines[0]?.m||'')}</td><td class="n">${fmt(d)}</td><td class="n">${fmt(c)}</td><td>${ok?'<span class="tag ok">متوازن</span>':`<span class="tag bad">فرق ${fmt(d-c)}</span>`}</td><td><button class="sm" data-no="${e.no}">تعديل</button></td></tr>`+
@@ -1492,7 +1492,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.9.6';
+const LJ_VER='1.9.7';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1966,6 +1966,9 @@ async function ljKeep(force){try{if(typeof CL==='undefined'||!CL.client)return f
  if(CL.status==='login'&&CL.client){if(await ljKeep(true))r=await _cs.apply(this,arguments)}return r}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof CL!=='undefined'&&CL.client){try{CL.client.auth.startAutoRefresh()}catch(_){}ljKeep(false).then(ok=>{if(ok)clSync()})}else if(document.hidden&&typeof CL!=='undefined'&&CL.client){try{CL.client.auth.stopAutoRefresh()}catch(_){}}});
 addEventListener('online',()=>ljKeep(false));
+
+/* lj-jsort */
+{const _b=V.journal.bind;V.journal.bind=()=>{_b&&_b();const s=$('#jso');if(s)s.onchange=e=>{J.sort=e.target.value;localStorage.setItem('lj-jsort',J.sort);J.page=0;route()}}}
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
