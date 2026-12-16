@@ -247,6 +247,13 @@ tr.shneed td{background:#ffb02014}tr.shdiff td{background:#d92d200f}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;background:#2e7d3214;color:#2e7d32;white-space:nowrap;vertical-align:middle}.live::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;animation:ljpulse 2s infinite}.live.mid{background:#a8551b14;color:#a8551b}.live.off{background:#d92d2014;color:#d92d20}.live.off::before,.live.mid::before{animation:none}
 @keyframes ljpulse{0%{box-shadow:0 0 0 0 #2e7d3277}70%{box-shadow:0 0 0 7px #2e7d3200}100%{box-shadow:0 0 0 0 #2e7d3200}}
 header.top .live{margin-top:8px}
+body[data-pg=shifts] main{max-width:none}
+body[data-pg=shifts] #sb td:first-child,body[data-pg=shifts] table th:first-child{white-space:nowrap;font-weight:700}
+body[data-pg=shifts] #sb td{padding:6px 6px;vertical-align:middle}body[data-pg=shifts] #sb input{min-height:36px}
+body[data-pg=shifts] #sb input[type=date]{width:140px}
+.shab{white-space:nowrap}.shab .cnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#a8551b;color:#fff;font-size:11px;margin-inline-start:4px}
+@media(min-width:901px){body[data-pg=shifts] .card.scroll{overflow-x:auto}}
+.shfld{display:flex;align-items:center;gap:4px}.shfld .shab{padding:4px 7px!important;min-height:36px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -632,8 +639,8 @@ V.shifts=()=>{let rows=S.shifts.slice().sort((a,b)=>a.date<b.date?-1:1);if(SH.m)
  <div class="card scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الكاشير</th><th class="n">كاش Foodics</th><th class="n">شبكة Foodics</th><th>الكاش المعدود</th><th>موازين الشبكة</th><th class="n">فرق الكاش</th><th class="n">فرق الشبكة</th><th>المحول للبنك</th><th>تاريخ البنك</th><th class="n">عمولة البنك</th><th>القيود</th><th></th></tr></thead><tbody id="sb">
  ${rows.map(s=>{const c=shCalc(s),i=S.shifts.indexOf(s);const cl=v=>v==null?'—':v<0?`<span class="neg">${fmt(v)} عجز</span>`:v>0?`<span class="good">${fmt(v)} فائض</span>`:'<span class="good">مطابق</span>';
  return `<tr data-i="${i}" class="${_dif(s)?'shdiff':_need(s)?'shneed':''}"><td>${esc(s.date)}</td><td>${esc(s.cashier||'')}</td><td class="n">${fmt(s.cash)}</td><td class="n">${fmt(s.net)}</td>
- <td><input class="ci" data-f="cashAct" inputmode="decimal" value="${s.cashAct==null?'':r2(s.cashAct)}" style="width:95px"></td><td><input class="ci" data-f="netAct" inputmode="decimal" value="${s.netAct==null?'':r2(s.netAct)}" style="width:95px"></td>
- <td class="n">${cl(c.dc)}</td><td class="n">${cl(c.dn)}</td><td><input class="ci" data-f="bank" inputmode="decimal" value="${s.bank==null?'':r2(s.bank)}" style="width:95px"></td><td><input class="ci" data-f="bankDate" type="date" value="${esc(s.bankDate||'')}"></td>
+ <td><div class="shfld"><input class="ci" data-f="cashAct" inputmode="decimal" value="${s.cashAct==null?'':r2(s.cashAct)}" style="width:95px"><button class="sm shab" data-shatt="${i}" data-k="cash" title="مرفق سند الكاش">📎${(s.att||[]).filter(a=>a.k==='cash').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='cash').length}</span>`:''}</button></div></td><td><div class="shfld"><input class="ci" data-f="netAct" inputmode="decimal" value="${s.netAct==null?'':r2(s.netAct)}" style="width:95px"><button class="sm shab" data-shatt="${i}" data-k="net" title="مرفق الموازنة">📎${(s.att||[]).filter(a=>a.k==='net').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='net').length}</span>`:''}</button></div></td>
+ <td class="n">${cl(c.dc)}</td><td class="n">${cl(c.dn)}</td><td><div class="shfld"><input class="ci" data-f="bank" inputmode="decimal" value="${s.bank==null?'':r2(s.bank)}" style="width:95px"><button class="sm shab" data-shbk="${i}" title="جمع تحويلات الشبكة اللي نزلت البنك (تاريخ البنك = اليوم التالي)">🏦</button></div></td><td><input class="ci" data-f="bankDate" type="date" value="${esc(s.bankDate||'')}"></td>
  <td class="n">${c.fee==null?'—':fmtS(c.fee)}</td><td>${s.je?`<a href="#journal" data-no="${s.je}">مبيعات ${s.je}</a>`:`<button class="sm" data-sale="${i}">قيد المبيعات</button>`}
  ${s.diffJe?` · <a href="#journal" data-no="${s.diffJe}">فروق ${s.diffJe}</a>`:(c.dc||c.dn)?` <button class="sm" data-dif="${i}">ترحيل الفروق</button>`:''}</td><td><button class="sm" data-es="${i}">تعديل</button></td></tr>`}).join('')}</tbody></table></div>
  <p class="st">أدخل الكاش المعدود وموازين الشبكة الفعلية لكل يوم، والمبلغ الذي نزل البنك فعلاً في اليوم التالي. قيد المبيعات: مدين كاش وسيط وشبكة وسيط، دائن المبيعات وضريبة القيمة المضافة. قيد الفروق يرحل العجز والفائض إلى حساب وسيط عجز وفائض.</p>`};
@@ -1485,7 +1492,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.8.7';
+const LJ_VER='1.8.9';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1826,6 +1833,30 @@ setInterval(()=>{if(!document.hidden&&CL?.user)clSync()},15000);setInterval(live
 {const r2_=route;route=function(){r2_();liveTick()}}
 if(window.lj&&lj.checkUpdate){setTimeout(()=>lj.checkUpdate().catch(()=>{}),20000);setInterval(()=>lj.checkUpdate().catch(()=>{}),5*60000)}
 
+
+/* lj-shatt: مرفقات الشفتات + صفحة بعرض الشاشة */
+{const r3=route;route=function(){document.body.dataset.pg=location.hash.slice(1)||'dash';r3()}}
+function shAtt(i,kind){const S0=S.shifts[i];if(!S0)return;S0.att=S0.att||[];const KN={cash:'سند الكاش المعدود',net:'موازنة الشبكة'}[kind]||'مستندات';const s={date:S0.date,cashier:S0.cashier,att:S0.att.filter(a=>(a.k||'')===(kind||''))};const n0=JSON.stringify(s.att);
+ const ov=modal(`<h3>${KN} · شيفت ${esc(s.date)}${s.cashier?' · '+esc(s.cashier):''}</h3><p class="st">ارفق صورة سند الإيداع، صورة الموازنة (تقرير الشبكة)، إيصال البنك، أو أي مستند. تقدر تصوّر من الكاميرا على طول.</p>
+ <div class="bar" style="margin:6px 0"><label class="attadd p"><input type="file" id="shcam" accept="image/*" capture="environment" hidden><span>📷 تصوير مستند</span></label></div><div id="attb"></div><div class="bar" style="margin-top:12px"><button class="p" id="shok">تم</button></div>`);
+ attBox(ov,s);const cam=ov.querySelector('#shcam');cam.onchange=()=>{const fi=ov.querySelector('#attf');if(!fi)return;fi.files=cam.files;fi.dispatchEvent(new Event('change'))};
+ const fin=async()=>{if(JSON.stringify(s.att)!==n0){S0.att=S0.att.filter(a=>(a.k||'')!==(kind||'')).concat(s.att.map(a=>Object.assign({},a,{k:kind||''})));try{await saveCfg('shifts')}catch(e){}}route()};
+ ov.querySelector('#shok').onclick=()=>{ov.remove()};new MutationObserver((m,o)=>{if(!ov.isConnected){o.disconnect();fin()}}).observe(document.getElementById('layer'),{childList:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shatt]');if(b){e.preventDefault();shAtt(+b.dataset.shatt,b.dataset.k)}});
+
+
+/* lj-shbank */
+const shNext=d=>{const t=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))+864e5);return t.toISOString().slice(0,10)};
+function shBankSum(s){const st=set(),bd=s.bankDate||shNext(s.date),nos=new Set(LINES.filter(l=>l.d===bd&&l.a===st.bank&&l.dr>0).map(l=>l.no));let sum=0,n=0;const used=new Set();
+ LINES.forEach(l=>{if(l.d===bd&&nos.has(l.no)&&l.a===st.net&&l.cr>0){sum+=l.cr;n++;used.add(l.no)}});return {bd,sum:r2(sum),n,nos:[...used]}}
+async function shBank(i,quiet){const s=S.shifts[i],r=shBankSum(s);
+ if(!r.n){if(!quiet)toast('ما فيه تحويلات شبكة في البنك بتاريخ '+r.bd+'. استورد كشف البنك لهذا اليوم أولاً');return 0}
+ s.bank=r.sum;s.bankDate=r.bd;if(!quiet){await saveCfg('shifts');route();toast('المحول للبنك '+fmt(r.sum)+' من '+r.n+' تحويل بتاريخ '+r.bd+(r.nos.length?' (قيد '+r.nos.join('، ')+')':''))}return 1}
+{const _b=V.shifts.bind;V.shifts.bind=()=>{_b();
+ document.querySelectorAll('[data-shbk]').forEach(b=>b.onclick=()=>shBank(+b.dataset.shbk));
+ const bar=document.querySelector('.shf');if(bar&&!document.getElementById('shBkAll')){const x=document.createElement('button');x.id='shBkAll';x.textContent='🏦 جلب تحويلات البنك';x.title='يعبّي خانة المحول للبنك لكل الأيام الظاهرة اللي ناقصة';bar.appendChild(x);
+  x.onclick=async()=>{const ids=[...document.querySelectorAll('#sb tr[data-i]')].map(t=>+t.dataset.i).filter(i=>{const s=S.shifts[i];return (s.bank==null||s.bank==='')&&(+s.net||0)>0});let k=0;for(const i of ids)k+=await shBank(i,true);
+   if(k){await saveCfg('shifts');route()}toast(k?('تم تعبئة المحول للبنك في '+k+' يوم'+(ids.length-k?' · '+(ids.length-k)+' يوم ما لقيت له تحويل بالبنك':'')):'ما لقيت تحويلات جديدة. استورد كشف البنك أولاً')}}}}
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
