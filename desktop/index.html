@@ -244,6 +244,9 @@ body.navmini nav .brand{flex-direction:column}body.navmini #navMini svg{transfor
 body.navmini nav a{justify-content:center;padding-inline:0}body.navmini nav .navinv{font-size:0!important;justify-content:center;padding-inline:0}body.navmini nav .navinv svg{width:20px;height:20px}}
 .shf{display:flex;gap:6px;flex-wrap:wrap}.shf button.on{background:#a8551b!important;color:#fff!important;border-color:#a8551b!important}.shf .cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#d92d20;color:#fff;font-size:12px;margin-inline-start:4px}
 tr.shneed td{background:#ffb02014}tr.shdiff td{background:#d92d200f}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;background:#2e7d3214;color:#2e7d32;white-space:nowrap;vertical-align:middle}.live::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;animation:ljpulse 2s infinite}.live.mid{background:#a8551b14;color:#a8551b}.live.off{background:#d92d2014;color:#d92d20}.live.off::before,.live.mid::before{animation:none}
+@keyframes ljpulse{0%{box-shadow:0 0 0 0 #2e7d3277}70%{box-shadow:0 0 0 7px #2e7d3200}100%{box-shadow:0 0 0 0 #2e7d3200}}
+header.top .live{margin-top:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -917,12 +920,12 @@ function lockNow(){const pin=S.settings.pin;if(!pin||LK.on)return;LK.on=true;doc
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const now=Date.now();if(now<LK.until){d.querySelector('#lke').textContent='محاولات كثيرة. انتظر '+Math.ceil((LK.until-now)/1000)+' ثانية';return}
   if(await sha(pin.s+inp.value)===pin.h){LK.on=false;LK.fails=0;d.remove();document.querySelectorAll('.ov').forEach(o=>o.style.visibility='');idle()}
   else{LK.fails++;inp.value='';if(LK.fails>=5){LK.until=Date.now()+30000*Math.pow(2,LK.fails-5)}d.querySelector('#lke').textContent='الرقم السري غير صحيح'}}}
-function idle(){clearTimeout(LK.t);const m=+(S.settings.lockMin||10);if(S.settings.pin&&m>0)LK.t=setTimeout(lockNow,m*60000)}
+function idle(){clearTimeout(LK.t);const m=+(S.settings.autoLock?(S.settings.lockMin||10):0);if(S.settings.pin&&m>0)LK.t=setTimeout(lockNow,m*60000)}
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(!LK.on)idle()},{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)LK.hid=Date.now();else if(LK.hid&&S.settings.pin&&Date.now()-LK.hid>(+(S.settings.lockMin||10))*60000)lockNow()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)LK.hid=Date.now();else if(LK.hid&&S.settings.pin&&Date.now()-LK.hid>(+(S.settings.autoLock?(S.settings.lockMin||10):0))*60000)lockNow()});
 async function setPin(){const cur=S.settings.pin;const ov=modal(`<h3>${cur?'تغيير الرقم السري':'تعيين رقم سري'}</h3><div class="grid">${cur?'<label>الرقم الحالي<input id="p0" type="password" inputmode="numeric"></label>':''}
  <label>الرقم الجديد (4 أرقام أو أكثر)<input id="p1" type="password" inputmode="numeric"></label><label>تأكيد الرقم<input id="p2" type="password" inputmode="numeric"></label>
- <label>القفل التلقائي بعد (دقائق)<input id="p3" type="number" min="0" value="${+(S.settings.lockMin||10)}"></label></div>
+ <label>القفل التلقائي بعد (دقائق)<input id="p3" type="number" min="0" value="${+(S.settings.autoLock?(S.settings.lockMin||10):0)}"></label></div>
  <div class="bar" style="margin-top:14px"><button class="p" id="ps">حفظ</button>${cur?'<button class="d" id="pr">إلغاء الرقم السري</button>':''}<button id="pc">إغلاق</button></div>`);
  const g=i=>ov.querySelector('#'+i);g('pc').onclick=()=>ov.remove();
  const okCur=async()=>!cur||await sha(cur.s+g('p0').value)===cur.h;
@@ -983,7 +986,7 @@ function pickExcel(){const i=document.createElement('input');i.type='file';i.acc
 document.addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t)return;const k=t.dataset.x;if(k==='pro'){e.preventDefault();exportPro()}if(k==='imx'){e.preventDefault();pickExcel()}if(k==='tpl'){e.preventDefault();importTemplate()}});
 
 
-function secCard(){const p=S.settings.pin,cl=typeof CL!=='undefined';return `<div class="card"><h3>الحماية</h3><p>${p?`<span class="tag ok">الرقم السري مفعّل</span> يقفل البرنامج تلقائياً بعد ${+(S.settings.lockMin||10)} دقيقة بدون استخدام.`:'<span class="tag w">لا يوجد رقم سري</span> أي شخص يفتح الجهاز يقدر يدخل على الدفاتر.'}</p>
+function secCard(){const p=S.settings.pin,cl=typeof CL!=='undefined';return `<div class="card"><h3>الحماية</h3><p>${p?`<span class="tag ok">الرقم السري مفعّل</span> يقفل البرنامج تلقائياً بعد ${+(S.settings.autoLock?(S.settings.lockMin||10):0)} دقيقة بدون استخدام.`:'<span class="tag w">لا يوجد رقم سري</span> أي شخص يفتح الجهاز يقدر يدخل على الدفاتر.'}</p>
  ${cl?'<p class="st">السحابة: الدخول بحسابات محددة فقط، والتسجيل الجديد مقفل، والحذف النهائي ممنوع، وكل تعديل يُسجَّل باسم من عدّله مع نسخته القديمة.</p>':''}
  <div class="bar" style="margin:0"><button class="p" data-setpin>${p?'تغيير الرقم السري':'تعيين رقم سري'}</button>${p?'<button data-lock>قفل الآن</button>':''}${cl?'<button id="audB">سجل التعديلات</button>':''}</div></div>`}
 async function showAudit(){if(!ICL())return toast('سجّل الدخول للسحابة أولاً');const {data,error}=await CL.client.from('lj_audit').select('at,by_email,tbl,key,action').order('id',{ascending:false}).limit(200);
@@ -1482,14 +1485,14 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.8.6';
+const LJ_VER='1.8.7';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
 if(window.__ljUpd)window.ljUpdateReady(window.__ljUpd);
 if(window.LJ_CLOUD){
  const chk=async()=>{try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==LJ_VER)updBanner('نسخة جديدة متاحة ('+v+')',async()=>{try{const g=await navigator.serviceWorker?.getRegistration();await g?.update();const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('lj-app')).map(k=>caches.delete(k)))}catch(e){}location.reload()})}catch(e){}};
- setTimeout(chk,3000);setInterval(chk,15*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+ setTimeout(chk,3000);setInterval(chk,2*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 }
 /* lj-invbc: تهيئة باركود الأصناف + طباعة الملصقات */
 const JSBB=window.LJ_CLOUD?new URL('jsbarcode.min.js',location.href).href:'https://waelhefnawy34-crypto.github.io/lajoya/jsbarcode.min.js';
@@ -1549,7 +1552,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-dbsave]')){e.pr
 function route(){const h=location.hash.slice(1)||'dash',v=V[h]||V.dash;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(V[h]?h:'dash')));
  if(!S.ready){return}
- const y=scrollY;$('#main').innerHTML=(S.live?'':`<div class="banner">${S.note||'قاعدة البيانات غير متصلة. أي تعديل لن يُحفظ.'}</div>`)+v();v.bind&&v.bind();addTools();abFill();if(S.settings.pin&&!LK.started){LK.started=1;lockNow()}
+ const y=scrollY;$('#main').innerHTML=(S.live?'':`<div class="banner">${S.note||'قاعدة البيانات غير متصلة. أي تعديل لن يُحفظ.'}</div>`)+v();v.bind&&v.bind();addTools();abFill();if(!LK.started){LK.started=1}
  const mn=$('#mn');if(mn)mn.onclick=()=>$('#nav').classList.toggle('open');
  if(route.last===h)scrollTo(0,y);else scrollTo(0,0);route.last=h}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-no],[data-led]');if(!t||t.closest('.dlg'))return;
@@ -1814,6 +1817,14 @@ window.ljCalc=ljCalc;
  const br=nav.querySelector('.brand');(br||nav).append(b);const apply=v=>{document.body.classList.toggle('navmini',v);try{localStorage.setItem('lj-navmini',v?'1':'')}catch(e){}};apply(localStorage.getItem('lj-navmini')==='1');
  b.onclick=e=>{e.preventDefault();e.stopPropagation();apply(!document.body.classList.contains('navmini'))};
  nav.querySelectorAll('a,.navinv').forEach(a=>{if(!a.title)a.title=a.textContent.trim()})}}
+
+/* lj-live: مفتوح دايماً + مزامنة وتحديث مستمر + مؤشر شغال */
+{const cs=clSync;clSync=async function(){const r=await cs.apply(this,arguments);if(CL.user&&CL.status==='on'){CL.okAt=Date.now()}liveTick();return r}}
+function liveTick(){const t=CL?.okAt?new Date(CL.okAt):null,on=CL?.user&&CL.status==='on'&&navigator.onLine;const txt=!navigator.onLine?'بدون إنترنت · شغال على الجهاز':on?('متصل · آخر تحديث '+(t?t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'الآن')):CL?.client?'غير متصل بالسحابة':'شغال على الجهاز';
+ document.querySelectorAll('header.top').forEach(h=>{let s=h.querySelector('.live');if(!s){s=document.createElement('span');s.className='live';(h.firstElementChild||h).append(s)}s.className='live '+(on?'on':navigator.onLine?'mid':'off');s.textContent=txt})}
+setInterval(()=>{if(!document.hidden&&CL?.user)clSync()},15000);setInterval(liveTick,10000);addEventListener('online',liveTick);addEventListener('offline',liveTick);
+{const r2_=route;route=function(){r2_();liveTick()}}
+if(window.lj&&lj.checkUpdate){setTimeout(()=>lj.checkUpdate().catch(()=>{}),20000);setInterval(()=>lj.checkUpdate().catch(()=>{}),5*60000)}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
