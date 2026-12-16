@@ -1492,8 +1492,8 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.0.0';
-function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
+const LJ_VER='2.0.1';
+function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
 if(window.__ljUpd)window.ljUpdateReady(window.__ljUpd);
@@ -2054,6 +2054,19 @@ document.addEventListener('change',ev=>{const t=ev.target;if(!t.matches||!t.matc
   const put=tr.querySelector(df>0?'.lc':'.ld'),oth=tr.querySelector(df>0?'.ld':'.lc');if(autoIn&&autoIn!==put){autoIn.value='';delete autoIn.dataset.auto}
   oth.value='';put.value=String(Math.abs(df));put.dataset.auto='1';const lm=tr.querySelector('.lm'),mm=me.querySelector('.lm');if(lm&&mm&&!lm.value&&mm.value)lm.value=mm.value;fire(put);fire(oth)},30)},true);
 document.addEventListener('input',ev=>{const t=ev.target;if(ev.isTrusted&&t.dataset&&t.dataset.auto)delete t.dataset.auto},true);
+
+/* lj-stay2: نسخة احتياطية من الجلسة، ترجعها بدل ما يطلب تسجيل دخول */
+{let out=0;document.addEventListener('click',e=>{if(e.target.closest('[data-logout],#sbo'))out=Date.now()},true);
+ let hk=false;const hook=()=>{if(hk||typeof CL==='undefined'||!CL.client)return;hk=true;CL.client.auth.onAuthStateChange((ev,ses)=>{try{
+  if(ses&&ses.refresh_token)localStorage.setItem('lj-sbk',JSON.stringify({r:ses.refresh_token,t:Date.now()}));
+  else if(ev==='SIGNED_OUT'&&Date.now()-out<120000)localStorage.removeItem('lj-sbk')}catch(_){}})};
+ const iv=setInterval(()=>{hook();if(hk)clearInterval(iv)},400);
+ window.ljRestore=async()=>{try{const b=JSON.parse(localStorage.getItem('lj-sbk')||'null');if(!b||!b.r||!CL.client)return false;
+  const r=await CL.client.auth.refreshSession({refresh_token:b.r});if(r.error||!r.data||!r.data.session)return false;
+  CL.user=r.data.session.user;CL.status='on';try{clBadge()}catch(_){}document.querySelectorAll('.ov').forEach(o=>{if(o.querySelector('#lgp,#lge,[type=password]'))o.remove()});try{loadMe()}catch(_){}clSync();route();return true}catch(_){return false}};
+ const _l=clLogin;clLogin=function(){const a=arguments,t=this;window.ljRestore().then(ok=>{if(!ok)_l.apply(t,a)})};
+ try{const p=JSON.parse(sessionStorage.getItem('lj-pos')||'null');if(p){sessionStorage.removeItem('lj-pos');if(p.h&&location.hash!==p.h)location.hash=p.h;setTimeout(()=>scrollTo(0,p.y||0),600)}}catch(_){}}
+
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
