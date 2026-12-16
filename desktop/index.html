@@ -254,7 +254,7 @@ body[data-pg=shifts] #sb input[type=date]{width:140px}
 .shab{white-space:nowrap}.shab .cnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#a8551b;color:#fff;font-size:11px;margin-inline-start:4px}
 @media(min-width:901px){body[data-pg=shifts] .card.scroll{overflow-x:auto}}
 .shfld{display:flex;align-items:center;gap:4px}.shfld .shab{padding:4px 7px!important;min-height:36px}
-</style>
+.shq input{min-width:220px}@media(max-width:700px){.shq,.shq input{width:100%;min-width:0}}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
 <body>
@@ -630,11 +630,11 @@ function ppRun(){const ov=modal(`<h3>ترحيل استحقاق المصروفا�
 const SH={m:''};
 const shCalc=s=>{const dc=s.cashAct==null||s.cashAct===''?null:r2(num(s.cashAct)-s.cash),dn=s.netAct==null||s.netAct===''?null:r2(num(s.netAct)-s.net);
  const fee=s.bank==null||s.bank===''||s.netAct==null||s.netAct===''?null:r2(num(s.bank)-num(s.netAct));return {dc,dn,fee}};
-V.shifts=()=>{let rows=S.shifts.slice().sort((a,b)=>a.date<b.date?-1:1);if(SH.m)rows=rows.filter(s=>ym(s.date)===SH.m);const _need=s=>s.cashAct==null||s.cashAct===''||s.netAct==null||s.netAct===''||((+s.net||0)>0&&(s.bank==null||s.bank===''))||!s.je,_dif=s=>{const c=shCalc(s);return !!((c.dc||c.dn)&&!s.diffJe)};const _base=rows,nNeed=_base.filter(_need).length,nDif=_base.filter(_dif).length;if(SH.f==='need')rows=rows.filter(_need);else if(SH.f==='diff')rows=rows.filter(_dif);
+V.shifts=()=>{let rows=S.shifts.slice().sort((a,b)=>a.date<b.date?-1:1);if(SH.m)rows=rows.filter(s=>ym(s.date)===SH.m);if(SH.from)rows=rows.filter(s=>s.date>=SH.from);if(SH.to)rows=rows.filter(s=>s.date<=SH.to);if(SH.q){const q=shAr(SH.q).replace(/[,،٬]/g,'').trim().toLowerCase();rows=rows.filter(s=>[s.date,s.cashier,s.branch,s.type,s.ref,s.cash,s.net,s.cashAct,s.netAct,s.bank,s.je,s.diffJe].join(' ').toLowerCase().includes(q))}const _need=s=>s.cashAct==null||s.cashAct===''||s.netAct==null||s.netAct===''||((+s.net||0)>0&&(s.bank==null||s.bank===''))||!s.je,_dif=s=>{const c=shCalc(s);return !!((c.dc||c.dn)&&!s.diffJe)};const _base=rows,nNeed=_base.filter(_need).length,nDif=_base.filter(_dif).length;if(SH.f==='need')rows=rows.filter(_need);else if(SH.f==='diff')rows=rows.filter(_dif);
  let sh=0,ov=0,sales=0;rows.forEach(s=>{const c=shCalc(s);[c.dc,c.dn].forEach(v=>{if(v<0)sh-=v;if(v>0)ov+=v});sales+=s.cash+s.net});
  const months=[...new Set(S.shifts.map(s=>ym(s.date)))].sort();
  return head('مطابقة إقفال الشيفت',`${rows.length} شيفت · المبيعات ${fmt(sales)} · عجز ${fmt(sh)} · فائض ${fmt(ov)}`,`<button data-foodics title="فتح فودكس كونسول"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M14 3h7v7M10 14L21 3M19 14v6H4V5h6"/></svg> فودكس</button><button class="p" id="addS">+ شيفت جديد</button>`)+
- `<div class="bar"><label>الشهر<select id="sm"><option value="">الكل</option>${months.map(m=>`<option ${SH.m===m?'selected':''}>${m}</option>`).join('')}</select></label><div class="shf"><button data-shf="" class="${!SH.f?'on':''}">كل الأيام</button><button data-shf="need" class="${SH.f==='need'?'on':''}">✏️ محتاجة إدخال بيانات${nNeed?`<span class="cnt">${nNeed}</span>`:''}</button><button data-shf="diff" class="${SH.f==='diff'?'on':''}">⚠️ فروق لم تُرحّل${nDif?`<span class="cnt">${nDif}</span>`:''}</button></div></div>
+ `<div class="bar"><label>الشهر<select id="sm"><option value="">الكل</option>${months.map(m=>`<option ${SH.m===m?'selected':''}>${m}</option>`).join('')}</select></label><label>من<input type="date" id="shFrom" value="${SH.from||''}"></label><label>إلى<input type="date" id="shTo" value="${SH.to||''}"></label><label class="shq">🔍<input type="search" id="shQ" placeholder="بحث: تاريخ، كاشير، مبلغ، رقم قيد" value="${esc(SH.q||'')}"></label>${SH.from||SH.to||SH.q?'<button id="shClr" class="sm">✕ مسح الفلتر</button>':''}<div class="shf"><button data-shf="" class="${!SH.f?'on':''}">كل الأيام</button><button data-shf="need" class="${SH.f==='need'?'on':''}">✏️ محتاجة إدخال بيانات${nNeed?`<span class="cnt">${nNeed}</span>`:''}</button><button data-shf="diff" class="${SH.f==='diff'?'on':''}">⚠️ فروق لم تُرحّل${nDif?`<span class="cnt">${nDif}</span>`:''}</button></div></div>
  <div class="kpis"><div class="kpi"><span>إجمالي المبيعات (Foodics)</span><b>${fmt(sales)}</b></div><div class="kpi"><span>إجمالي العجز</span><b class="neg">${fmt(sh)}</b></div><div class="kpi"><span>إجمالي الفائض</span><b>${fmt(ov)}</b></div><div class="kpi"><span>صافي الفرق</span><b>${fmtS(ov-sh)}</b></div></div>
  <div class="card scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الكاشير</th><th class="n">كاش Foodics</th><th class="n">شبكة Foodics</th><th>الكاش المعدود</th><th>موازين الشبكة</th><th class="n">فرق الكاش</th><th class="n">فرق الشبكة</th><th>المحول للبنك</th><th>تاريخ البنك</th><th class="n">عمولة البنك</th><th>القيود</th><th></th></tr></thead><tbody id="sb">
  ${rows.map(s=>{const c=shCalc(s),i=S.shifts.indexOf(s);const cl=v=>v==null?'—':v<0?`<span class="neg">${fmt(v)} عجز</span>`:v>0?`<span class="good">${fmt(v)} فائض</span>`:'<span class="good">مطابق</span>';
@@ -1492,7 +1492,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.9.1';
+const LJ_VER='1.9.2';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1882,6 +1882,12 @@ function shCash(i,M,quiet){const s=S.shifts[i],g=(M||shCashMap())[s.date];
  const bar=document.querySelector('.shf');if(bar&&!document.getElementById('shCsAll')){const x=document.createElement('button');x.id='shCsAll';x.textContent='💵 جلب الكاش المعدود + المرفق';x.title='يعبّي الكاش المعدود ويرفق السندات لكل الأيام الظاهرة اللي ناقصة';bar.appendChild(x);
   x.onclick=async()=>{const M=shCashMap();const ids=[...document.querySelectorAll('#sb tr[data-i]')].map(t=>+t.dataset.i).filter(i=>{const s=S.shifts[i];return s.cashAct==null||s.cashAct===''});let k=0;ids.forEach(i=>k+=shCash(i,M,true));
    if(k){await saveCfg('shifts');route()}toast(k?'تم تعبئة الكاش المعدود في '+k+' يوم':'ما لقيت قيود إيراد كاش للأيام الناقصة')}}}}
+
+/* lj-shflt */
+{const _b=V.shifts.bind;V.shifts.bind=()=>{_b();const f=$('#shFrom'),t=$('#shTo'),q=$('#shQ'),c=$('#shClr');
+ if(f)f.onchange=e=>{SH.from=e.target.value;SH.m='';route()};if(t)t.onchange=e=>{SH.to=e.target.value;SH.m='';route()};
+ if(c)c.onclick=()=>{SH.from=SH.to=SH.q='';route()};
+ if(q){let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{SH.q=q.value;const p=q.selectionStart;route();const n=$('#shQ');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}},350)}}}}
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
