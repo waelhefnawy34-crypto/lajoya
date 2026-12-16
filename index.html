@@ -1500,7 +1500,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.9.4';
+const LJ_VER='1.9.5';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1962,6 +1962,9 @@ function actHide(root){let r;try{r=myRole()}catch(_){return}if(!r||r==='owner'||
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.classList&&n.classList.contains('ov'))setTimeout(()=>actHide(n),0)}).observe(document.body,{childList:true});
 {const _d=delEntry;delEntry=async function(){if(!myAct('del')){toast('ما عندك صلاحية الحذف');return}return _d.apply(this,arguments)}}
 {const _s=saveEntry;saveEntry=async function(e){try{const ex=e&&S.ent.has(e.no);if(ex&&!myAct('edit')&&e.src!=='bank'){toast('ما عندك صلاحية التعديل');return}if(!ex&&!myAct('add')&&!myAct('post')){toast('ما عندك صلاحية الإضافة');return}}catch(_){}return _s.apply(this,arguments)}}
+
+/* lj-swupd */
+try{if(navigator.serviceWorker){const u=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>0);setInterval(u,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)u()})}}catch(_){}
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
