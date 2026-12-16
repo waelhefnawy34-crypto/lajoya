@@ -647,7 +647,7 @@ V.shifts=()=>{let rows=S.shifts.slice().sort((a,b)=>a.date<b.date?-1:1);if(SH.m)
  <div class="card scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الكاشير</th><th class="n">كاش Foodics</th><th class="n">شبكة Foodics</th><th>الكاش المعدود</th><th>موازين الشبكة</th><th class="n">فرق الكاش</th><th class="n">فرق الشبكة</th><th>المحول للبنك</th><th>تاريخ البنك</th><th class="n">عمولة البنك</th><th>القيود</th><th></th></tr></thead><tbody id="sb">
  ${rows.map(s=>{const c=shCalc(s),i=S.shifts.indexOf(s);const cl=v=>v==null?'—':v<0?`<span class="neg">${fmt(v)} عجز</span>`:v>0?`<span class="good">${fmt(v)} فائض</span>`:'<span class="good">مطابق</span>';
  return `<tr data-i="${i}" class="${_dif(s)?'shdiff':_need(s)?'shneed':''}"><td>${esc(s.date)}</td><td>${esc(s.cashier||'')}</td><td class="n">${fmt(s.cash)}</td><td class="n">${fmt(s.net)}</td>
- <td><div class="shfld"><input class="ci" data-f="cashAct" inputmode="decimal" value="${s.cashAct==null?'':r2(s.cashAct)}" style="width:95px"><button class="sm shab" data-shatt="${i}" data-k="cash" title="مرفق سند الكاش">📎${(s.att||[]).filter(a=>a.k==='cash').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='cash').length}</span>`:''}</button></div></td><td><div class="shfld"><input class="ci" data-f="netAct" inputmode="decimal" value="${s.netAct==null?'':r2(s.netAct)}" style="width:95px"><button class="sm shab" data-shatt="${i}" data-k="net" title="مرفق الموازنة">📎${(s.att||[]).filter(a=>a.k==='net').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='net').length}</span>`:''}</button></div></td>
+ <td><div class="shfld"><input class="ci" data-f="cashAct" inputmode="decimal" value="${s.cashAct==null?'':r2(s.cashAct)}" style="width:95px"><button class="sm shab" data-shcs="${i}" title="جلب الكاش المعدود ومرفقاته من قيود إيراد الكاش">💵</button><button class="sm shab" data-shatt="${i}" data-k="cash" title="مرفق سند الكاش">📎${(s.att||[]).filter(a=>a.k==='cash').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='cash').length}</span>`:''}</button></div></td><td><div class="shfld"><input class="ci" data-f="netAct" inputmode="decimal" value="${s.netAct==null?'':r2(s.netAct)}" style="width:95px"><button class="sm shab" data-shatt="${i}" data-k="net" title="مرفق الموازنة">📎${(s.att||[]).filter(a=>a.k==='net').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='net').length}</span>`:''}</button></div></td>
  <td class="n">${cl(c.dc)}</td><td class="n">${cl(c.dn)}</td><td><div class="shfld"><input class="ci" data-f="bank" inputmode="decimal" value="${s.bank==null?'':r2(s.bank)}" style="width:95px"><button class="sm shab" data-shbk="${i}" title="جمع تحويلات الشبكة اللي نزلت البنك (تاريخ البنك = اليوم التالي)">🏦</button></div></td><td><input class="ci" data-f="bankDate" type="date" value="${esc(s.bankDate||'')}"></td>
  <td class="n">${c.fee==null?'—':fmtS(c.fee)}</td><td>${s.je?`<a href="#journal" data-no="${s.je}">مبيعات ${s.je}</a>`:`<button class="sm" data-sale="${i}">قيد المبيعات</button>`}
  ${s.diffJe?` · <a href="#journal" data-no="${s.diffJe}">فروق ${s.diffJe}</a>`:(c.dc||c.dn)?` <button class="sm" data-dif="${i}">ترحيل الفروق</button>`:''}</td><td><button class="sm" data-es="${i}">تعديل</button></td></tr>`}).join('')}</tbody></table></div>
@@ -1500,7 +1500,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='1.8.9';
+const LJ_VER='1.9.0';
 function ljAutoApply(fn){const busy=()=>document.querySelector('.ov')||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));let n=0;const tk=()=>{if(!busy()){toast('جاري التحديث تلقائيًا…');setTimeout(fn,800)}else if(++n<240)setTimeout(tk,15000)};setTimeout(tk,4000)}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1865,6 +1865,31 @@ async function shBank(i,quiet){const s=S.shifts[i],r=shBankSum(s);
  const bar=document.querySelector('.shf');if(bar&&!document.getElementById('shBkAll')){const x=document.createElement('button');x.id='shBkAll';x.textContent='🏦 جلب تحويلات البنك';x.title='يعبّي خانة المحول للبنك لكل الأيام الظاهرة اللي ناقصة';bar.appendChild(x);
   x.onclick=async()=>{const ids=[...document.querySelectorAll('#sb tr[data-i]')].map(t=>+t.dataset.i).filter(i=>{const s=S.shifts[i];return (s.bank==null||s.bank==='')&&(+s.net||0)>0});let k=0;for(const i of ids)k+=await shBank(i,true);
    if(k){await saveCfg('shifts');route()}toast(k?('تم تعبئة المحول للبنك في '+k+' يوم'+(ids.length-k?' · '+(ids.length-k)+' يوم ما لقيت له تحويل بالبنك':'')):'ما لقيت تحويلات جديدة. استورد كشف البنك أولاً')}}}}
+
+/* lj-shcash */
+const shAr=t=>String(t||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function shDayOf(m,ref){m=shAr(m);const p2=n=>String(n).padStart(2,'0');let r=m.match(/(\d{1,2})\s*[-\/]\s*(\d{1,2})(?:\s*[-\/]\s*(\d{4}))?/);
+ if(r&&+r[2]>=1&&+r[2]<=12&&+r[1]>=1&&+r[1]<=31){let y=r[3]||ref.slice(0,4);let d=y+'-'+p2(r[2])+'-'+p2(r[1]);if(!r[3]&&dnum(d)>dnum(ref)+40)d=(+y-1)+d.slice(4);return d}
+ r=m.match(/يوم\s*-?\s*(\d{1,2})(?!\d)/);if(r){let d=ref.slice(0,8)+p2(r[1]);if(dnum(d)>dnum(ref)+10){const t=new Date(Date.UTC(+ref.slice(0,4),+ref.slice(5,7)-2,+r[1]));d=t.toISOString().slice(0,10)}return d}return null}
+const shIsCashRev=t=>/[اإأ]يراد/.test(t||'')&&/كاش/.test(t||'')&&!/عجز|فائض/.test(t||'');
+function shCashMap(){const st=set(),M={};
+ for(const e of S.ent.values()){if(e.del)continue;const ls=e.lines||[],cl=ls.filter(l=>l.a===st.cash&&+l.cr>0);if(!cl.length)continue;
+  const ed=e.date;let items;const okE=shIsCashRev(e.memo);
+  if(cl.length===1&&!shDayOf(cl[0].m||'',ed)){if(!(okE||shIsCashRev(cl[0].m)))continue;items=ls.filter(l=>l.a!==st.cash&&+l.dr>0).map(l=>({v:+l.dr,day:shDayOf(l.m||'',ed)||l.d||ed}))}
+  else items=cl.filter(l=>shIsCashRev(l.m)||okE).map(l=>({v:+l.cr,day:shDayOf(l.m||'',ed)||l.d||ed}));
+  if(!items.length)continue;const att=e.att||[],byIdx=att.length===items.length;
+  items.forEach((x,j)=>{const g=M[x.day]=M[x.day]||{sum:0,nos:new Set(),att:[]};g.sum=r2(g.sum+x.v);g.nos.add(e.no);
+   (byIdx?[att[j]]:att).forEach(a=>{if(a&&!g.att.some(b=>b.id===a.id))g.att.push(a)})})}
+ return M}
+function shCash(i,M,quiet){const s=S.shifts[i],g=(M||shCashMap())[s.date];
+ if(!g){if(!quiet)toast('ما لقيت قيد إيراد كاش ليوم '+s.date);return 0}
+ s.cashAct=g.sum;s.att=s.att||[];let na=0;g.att.forEach(a=>{if(!s.att.some(b=>b.id===a.id)){s.att.push({...a,k:'cash'});na++}});
+ if(!quiet){saveCfg('shifts').then(route);toast('الكاش المعدود '+fmt(g.sum)+' من قيد '+[...g.nos].join('، ')+(na?' · أرفقت '+na+' سند':''))}return 1}
+{const _b=V.shifts.bind;V.shifts.bind=()=>{_b();
+ document.querySelectorAll('[data-shcs]').forEach(b=>b.onclick=()=>shCash(+b.dataset.shcs));
+ const bar=document.querySelector('.shf');if(bar&&!document.getElementById('shCsAll')){const x=document.createElement('button');x.id='shCsAll';x.textContent='💵 جلب الكاش من القيود';x.title='يعبّي الكاش المعدود ويرفق السندات لكل الأيام الظاهرة اللي ناقصة';bar.appendChild(x);
+  x.onclick=async()=>{const M=shCashMap();const ids=[...document.querySelectorAll('#sb tr[data-i]')].map(t=>+t.dataset.i).filter(i=>{const s=S.shifts[i];return s.cashAct==null||s.cashAct===''});let k=0;ids.forEach(i=>k+=shCash(i,M,true));
+   if(k){await saveCfg('shifts');route()}toast(k?'تم تعبئة الكاش المعدود في '+k+' يوم':'ما لقيت قيود إيراد كاش للأيام الناقصة')}}}}
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
  if(!cl&&!pin){toast('مفيش حساب مسجل دخول. لو عايز تقفل البرنامج بباسورد حط رقم سري من الإعدادات');return}
