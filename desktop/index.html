@@ -1190,11 +1190,11 @@ async function bankImport(file,pre){toast('جاري قراءة كشف الحسا
   dlg.querySelectorAll('[data-bi]').forEach(c=>c.onchange=()=>{rows[+c.dataset.bi].on=c.checked;draw()});
   dlg.querySelectorAll('[data-ba]').forEach(c=>c.onchange=()=>{const r=rows[+c.dataset.ba];r.a=parseAcc(c.value);const sp=bkGuess(r,bank);r.split=r.a&&r.a===sp.a?sp.split:0;if(r.a){for(const o of rows)if(o!==r&&!o.a&&o.on&&vnorm(o.desc+o.note)===vnorm(r.desc+r.note))o.a=r.a}draw()});
   dlg.querySelector('#bk_ok').onclick=async()=>{dlg.querySelector('#bk_ok').disabled=true;const by=new Map();for(const r of rows.filter(r=>r.on&&r.a)){if(!by.has(r.date))by.set(r.date,[]);by.get(r.date).push(r)}
-   let n=0;for(const [d,rs] of by){const lines=[];for(const r of rs){const m=(r.desc+(r.note?' - '+r.note.slice(0,60):'')).trim();
+   let n=0;let bkAtt=[];try{if(file&&file.name&&file.size){toast('جاري إرفاق كشف البنك…');bkAtt=[await attPut(file)]}}catch(_){toast('تعذر إرفاق الكشف، القيود هتتسجل من غير مرفق')};for(const [d,rs] of by){const lines=[];for(const r of rs){const m=(r.desc+(r.note?' - '+r.note.slice(0,60):'')).trim();
      if(r.cr){lines.push({a:bank,dr:r.cr,cr:0,m,d},{a:r.a,dr:0,cr:r.cr,m,d})}
      else if(r.split){const net=r2(r.dr/(1+s.vat/100)),vat=r2(r.dr-net);lines.push({a:r.a,dr:net,cr:0,m,d},{a:s.vatAcc,dr:vat,cr:0,m,d},{a:bank,dr:0,cr:r.dr,m,d})}
      else lines.push({a:r.a,dr:r.dr,cr:0,m,d},{a:bank,dr:0,cr:r.dr,m,d})}
-    await saveEntry({no:nextNo(),date:d,doc:'بنك '+(+d.slice(8)),memo:'كشف حساب البنك '+d,src:'bank',ts:Date.now(),lines});n++}
+    await saveEntry({no:nextNo(),date:d,doc:'بنك '+(+d.slice(8)),memo:'كشف حساب البنك '+d,src:'bank',ts:Date.now(),lines,att:bkAtt.map(x=>Object.assign({},x))});n++}
    ov.remove();route();vSay('تم ترحيل '+rows.filter(r=>r.on&&r.a).length+' عملية في '+n+' قيد')}};
  draw()}
 function pickBank(){const i=document.createElement('input');i.type='file';i.accept='.pdf,.xlsx,.xls,.csv,application/pdf';i.onchange=()=>i.files[0]&&bankImport(i.files[0]);i.click()}
@@ -1500,7 +1500,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.2.0';
+const LJ_VER='2.3.0';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2220,6 +2220,14 @@ V.audit.bind=()=>{const r=$('#auR');if(r)r.onclick=()=>{AU.rows=null;AU.err='';r
 document.addEventListener('click',async e=>{const b=e.target.closest('#ehist');if(!b)return;e.preventDefault();const no=+b.dataset.no;const ov=modal(`<h3>سجل تعديلات القيد ${no}</h3><div id="ehl"><p class="st">جاري التحميل…</p></div>`);
  try{const rows=await auLoad(no);ov.querySelector('#ehl').innerHTML=rows.length?`<div class="scroll"><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>السجل</th><th>التغيير</th></tr></thead><tbody>${rows.map(auRow).join('')}</tbody></table></div>`:'<p class="st">مفيش تعديلات مسجلة على السحابة للقيد ده.</p>'}catch(x){ov.querySelector('#ehl').innerHTML='<p class="neg">'+esc(x.message)+'</p>'}});
 new MutationObserver(()=>{const sv=document.querySelector('.ov #sv');const no=document.querySelector('.ov #eno');if(sv&&no&&no.readOnly&&!document.querySelector('.ov #ehist')){sv.parentElement.insertAdjacentHTML('beforeend',`<button id="ehist" data-no="${no.value}">🕘 سجل التعديلات</button>`)}}).observe(document.body,{childList:true,subtree:true});
+
+
+/* lj-bksplit: توزيع تحويلات الشبكة حسب فترة التسوية المكتوبة في الكشف */
+function shBday(m,y){const x=/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*-\s*\d{1,2}\/\d{1,2}/.exec(m||'');if(!x)return null;let d=y+'-'+String(+x[1]).padStart(2,'0')+'-'+String(+x[2]).padStart(2,'0');if(+x[3]<3){const t=new Date(d+'T12:00:00');t.setDate(t.getDate()-1);d=t.toISOString().slice(0,10)}return d}
+shBankSum=function(s){const st=set(),bd=s.bankDate||shNext(s.date),y=s.date.slice(0,4);const t0=dnum(s.date),used=new Set();let sum=0,n=0,np=0;
+ for(const l of LINES){if(l.a!==st.net||!(l.cr>0))continue;const dl=dnum(l.d);if(dl<t0||dl>t0+3)continue;const e=S.ent.get(l.no);if(!e||!e.lines.some(x=>x.a===st.bank&&+x.dr>0&&(x.d||e.date)===l.d))continue;
+  const b=shBday(l.m,y);if(b?b===s.date:l.d===bd){sum+=l.cr;n++;used.add(l.no);if(b)np++}}
+ return {bd,sum:r2(sum),n,np,nos:[...used]}};
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
