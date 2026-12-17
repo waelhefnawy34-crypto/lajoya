@@ -356,7 +356,7 @@ function ask(msg,okText='تأكيد'){return new Promise(res=>{const ov=modal(`<
 function openEntry(no,preset){const ex=no!=null?S.ent.get(no):null;
  const e=ex?JSON.parse(JSON.stringify(ex)):Object.assign({no:nextNo(),date:today(),doc:'',memo:'',src:'manual',lines:[{a:null,dr:0,cr:0,m:''},{a:null,dr:0,cr:0,m:''}]},preset||{});
  const ov=modal(`<h3>${ex?'تعديل القيد رقم '+e.no+(e.ref?' · '+e.ref:''):'قيد يومية جديد'}</h3>
- <div class="grid"><label>رقم القيد<input id="eno" type="number" value="${e.no}"></label><label>التاريخ<input id="edate" type="date" value="${esc(e.date)}"></label>
+ <div class="grid"><label>رقم القيد<input id="eno" type="number" value="${e.no}"${ex?' readonly title="رقم القيد ثابت ولا يتغير بالتعديل" style="opacity:.75"':''}></label><label>التاريخ<input id="edate" type="date" value="${esc(e.date)}"></label>
  <label>رقم المستند<input id="edoc" value="${esc(e.doc)}"></label><label>البيان العام<input id="ememo" value="${esc(e.memo||'')}"></label></div>
  <div class="scroll" style="margin-top:12px"><table class="lines"><thead><tr><th style="width:34%">الحساب</th><th>البيان</th><th style="width:120px">مدين</th><th style="width:120px">دائن</th><th style="width:130px">تاريخ السطر</th><th></th></tr></thead><tbody id="lb"></tbody>
  <tfoot><tr class="tot"><td><button class="sm" id="addl">+ سطر</button></td><td id="diff"></td><td class="n" id="tdr"></td><td class="n" id="tcr"></td><td></td><td></td></tr></tfoot></table></div>
@@ -383,6 +383,7 @@ function openEntry(no,preset){const ex=no!=null?S.ent.get(no):null;
   const date=ov.querySelector('#edate').value;if(!date){toast('أدخل التاريخ');return}
   const out={no,date,doc:ov.querySelector('#edoc').value.trim(),memo:ov.querySelector('#ememo').value.trim(),src:e.src||'manual',
    lines:e.lines.filter(l=>l.a&&(l.dr||l.cr)).map(l=>({a:l.a,dr:l.dr,cr:l.cr,m:l.m||ov.querySelector('#ememo').value.trim(),d:l.d||date})),ts:Date.now(),att:e.att||[]};
+  /* lj-fixno */if(ex){for(const k of Object.keys(ex))if(!(k in out))out[k]=ex[k];out.no=ex.no}
   if(ex&&!ex.lines.some(l=>l.d&&l.d!==ex.date))out.lines.forEach(l=>{if(l.d===ex.date)l.d=date});
   if(ex&&no!==ex.no)await delEntry(ex.no);
   await saveEntry(out);ov.remove();route();toast('تم حفظ القيد رقم '+no)};
@@ -1507,7 +1508,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.0.3';
+const LJ_VER='2.0.4';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
