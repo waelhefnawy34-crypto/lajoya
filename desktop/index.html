@@ -1500,7 +1500,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.0.5';
+const LJ_VER='2.1.0';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2130,6 +2130,32 @@ async function renumSeq(auto){const es=[...S.ent.values()].sort((a,b)=>a.date<b.
  try{await clSync()}catch(e){}rebuild();route();toast('تم ترقيم '+ne.length+' قيد من 1 إلى '+ne.length);return {n:ne.length,changed:ch}}
 window.renumSeq=renumSeq;
 document.addEventListener('click',e=>{if(e.target.closest('[data-renseq]')){e.preventDefault();renumSeq()}});
+
+
+/* lj-coapprove: اعتماد نموذج التحصيل وترحيل الفروق لوسيط عجز وفائض */
+const COACC={cash:()=>set().cash,mada:()=>set().net};
+function coAcc(m){if(COACC[m])return COACC[m]();const RX={hunger:/هنقر/,keeta:/كيتا/,ninja:/نينجا/,chefz:/شيفز/,jahez:/جاهز/,marsool:/مرسول/,toyou:/تويو|to ?you/i}[m];const a=RX&&S.acc.find(x=>RX.test(x.name)&&/وسيط/.test(x.name))||RX&&S.acc.find(x=>RX.test(x.name));return a?a.code:null}
+async function coApprove(){const s=coRow(CO.d,false);if(!s||!s.col)return toast('مفيش نموذج لهذا اليوم');const ks=['m','e'].filter(k=>s.col[k]&&Object.keys(s.col[k].lines||{}).length);
+ if(!ks.length)return toast('النموذج فاضي');const uns=ks.filter(k=>!s.col[k].sc);if(uns.length)return toast('لازم المحصل يوقّع على '+uns.map(k=>k==='m'?'الصباحي':'المسائي').join(' و')+' الأول');
+ const st=set(),L=[],miss=[];const nm=Object.fromEntries(COLM.map(([k,ar])=>[k,ar]));
+ for(const k of ks){const sh=k==='m'?'صباحي':'مسائي';const c=coCalc(s.col[k]);for(const [m] of COLM){const v=r2(c[m]||0);if(!v)continue;const a=coAcc(m);if(!a){miss.push(nm[m]);continue}
+  const t=(v<0?'عجز ':'فائض ')+nm[m]+' - شفت '+sh+' '+CO.d;if(v<0)L.push({a:st.diff,dr:-v,cr:0,m:t},{a,dr:0,cr:-v,m:t});else L.push({a,dr:v,cr:0,m:t},{a:st.diff,dr:0,cr:v,m:t})}}
+ const tot=r2(L.reduce((x,l)=>x+l.dr,0));
+ if(!await ask((L.length?'هيتم ترحيل فروق نموذج التحصيل يوم '+CO.d+' ('+L.length/2+' فرق بإجمالي '+fmt(tot)+') على حساب '+aname(st.diff)+'.':'مفيش فروق، هيتم اعتماد النموذج بس.')+(miss.length?' ملاحظة: مفيش حساب وسيط لـ '+miss.join('، ')+' فمش هيترحل.':'')+(s.col.je?' القيد رقم '+s.col.je+' هيتحدث بنفس الرقم.':''),'اعتماد'))return;
+ const who=(ME.email||(CL.user&&CL.user.email)||'')||'',at=new Date().toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'});
+ if(L.length){const meta={date:CO.d,doc:'COL-'+CO.d,memo:'فروق نموذج التحصيل '+CO.d,src:'col:'+CO.d};
+  if(s.col.je&&S.ent.get(s.col.je)){const ex=S.ent.get(s.col.je);await saveEntry(Object.assign({},ex,meta,{ts:Date.now(),lines:L.map(l=>({a:l.a,dr:r2(l.dr),cr:r2(l.cr),m:l.m,d:CO.d}))}))}
+  else s.col.je=await postEntry(L,meta)}
+ else if(s.col.je&&S.ent.get(s.col.je)){await delEntry(s.col.je);delete s.col.je}
+ ks.forEach(k=>{s.col[k].ok=true;s.col[k].okBy=who;s.col[k].okAt=at});s.col.okAt=at;await coSave();route();toast(L.length?'تم الاعتماد وترحيل الفروق في القيد '+s.col.je:'تم اعتماد النموذج')}
+window.coApprove=coApprove;
+{const _v=V.collect,_b=V.collect.bind;V.collect=function(){let h=_v.apply(this,arguments);const s=coRow(CO.d,false);
+ if(coAdmin()&&s&&s.col&&(s.col.m||s.col.e)){const je=s.col.je;const ok=s.col.okAt;const btn=`<div class="card coap"><h3 style="margin:0 0 6px">اعتماد النموذج</h3><p class="st">بعد توقيع المحصل، الاعتماد بيرحّل فرق كل طريقة دفع لحساب ${esc(aname(set().diff))} (العجز مدين والفائض دائن) بقيد واحد لليوم. لو عدلت وأعدت الاعتماد، نفس القيد بيتحدث بنفس رقمه.</p>
+  ${ok?`<p><span class="tag ok">معتمد ${esc(ok)}</span>${je?` · <a href="#journal" data-no="${je}">قيد الفروق ${je}</a>`:' · بدون فروق'}</p>`:''}<div class="bar"><button class="p" id="coAp">✅ ${ok?'إعادة الاعتماد وتحديث القيد':'اعتماد وترحيل الفروق'}</button></div></div>`;
+  h=h.replace('<div class="card"><h3 style="margin:0 0 8px">ملخص اليوم',btn+'<div class="card"><h3 style="margin:0 0 8px">ملخص اليوم')}return h};
+ V.collect.bind=function(){_b&&_b.apply(this,arguments);const b=document.getElementById('coAp');if(b)b.onclick=coApprove;
+  const to=document.getElementById('coTo');if(to){const s=coRow(CO.d,false);if(s&&s.col&&s.col.je){to.onclick=async()=>{const t=w=>['m','e'].reduce((x,k)=>{const v=coN(s.col?.[k]?.lines?.[w]?.a);return v==null?x:r2((x||0)+v)},null);const c=t('cash'),m=t('mada');
+   if(c!=null)s.cashAct=c;if(m!=null)s.netAct=m;await coSave();toast('تم نقل المبالغ الفعلية (لأن فروق المحصل اترحلت بالاعتماد): كاش '+(c==null?'—':fmt(c))+' · شبكة '+(m==null?'—':fmt(m)));route()}}}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
