@@ -261,6 +261,7 @@ body[data-pg=shifts] #sb input[type=date]{width:140px}
 .copr .cosg{text-align:center;font-size:12.5px}.copr .cosg span{color:#7b6857}.copr .cosgi{height:70px;border-bottom:1px solid #2b1d13;display:flex;align-items:flex-end;justify-content:center;margin:4px 0}
 .copr .cosgi img{max-height:66px;max-width:100%}.copr .cosg b{display:block;font-size:13px}.copr .cosg small{color:#7b6857;font-size:11px}
 .pdfpage .ph{width:auto;height:auto;min-height:0!important;padding:0 0 10px!important;border-radius:0;overflow:visible;border:0;border-bottom:3px solid #a8551b;background:none;color:inherit;display:flex;place-items:normal}
+.vdd{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}.vdd:hover{color:var(--acc,#a8551b)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1500,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.0';
+const LJ_VER='2.4.1';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2170,7 +2171,7 @@ function vatData(from,to){const st=set(),rate=(+st.vat||15)/100,R={sales:{o:0,i:
   for(const l of vl){const d=l.d||e.date,o=+l.cr||0,i=+l.dr||0;R[c].o+=o;R[c].i+=i;R[c].n++;const m=d.slice(0,7);M[m]=M[m]||{o:0,i:0};if(c!=='pay'){M[m].o+=o;M[m].i+=i}rows.push({no:e.no,d,c,o,i,m:l.m||e.memo||''})}}
  const out=r2(R.sales.o-R.sales.i),inp=r2(R.purch.i-R.purch.o+R.exp.i-R.exp.o+R.asset.i-R.asset.o);return {R,M,rows,rate,out,inp,net:r2(out-inp),paid:r2(R.pay.i-R.pay.o)}}
 const VCL={sales:'مبيعات',purch:'مشتريات',exp:'مصروفات',asset:'أصول ثابتة',pay:'سداد للهيئة'};
-V.vat=()=>{const qs=[1,2,3,4],q=VT.q,y=VT.y;const from=VT.from||(y+'-'+String((q-1)*3+1).padStart(2,'0')+'-01'),to=VT.to||monthEnd(y+'-'+String(q*3).padStart(2,'0'));const D=vatData(from,to),b=v=>r2(v/D.rate);
+V.vat=()=>{const qs=[1,2,3,4],q=VT.q,y=VT.y;const from=VT.from||(y+'-'+String((q-1)*3+1).padStart(2,'0')+'-01'),to=VT.to||monthEnd(y+'-'+String(q*3).padStart(2,'0'));const D=vatData(from,to),b=v=>r2(v/D.rate);VT.cur={from,to};
  const ys=[...new Set([...S.ent.values()].map(e=>e.date.slice(0,4)).concat([today().slice(0,4)]))].sort();
  return head('الإقرار الضريبي','ضريبة القيمة المضافة '+(D.rate*100)+'% · من '+from+' إلى '+to,'')+
  `<div class="bar"><label>السنة<select id="vy">${ys.map(x=>`<option ${x===y?'selected':''}>${x}</option>`).join('')}</select></label>${qs.map(x=>`<button class="${!VT.from&&x===q?'p':''}" data-vq="${x}">الربع ${x}</button>`).join('')}<label>من<input type="date" id="vf" value="${from}"></label><label>إلى<input type="date" id="vt" value="${to}"></label></div>
@@ -2264,6 +2265,29 @@ V.recur.bind=()=>{$('#rnew').onclick=()=>recEdit();const all=$('#rall');if(all)a
 new MutationObserver(()=>{const sv=document.querySelector('.ov #sv'),no=document.querySelector('.ov #eno');if(sv&&no&&no.readOnly&&!document.querySelector('.ov #erec'))sv.parentElement.insertAdjacentHTML('beforeend',`<button id="erec" data-no="${no.value}">🔁 تكرار شهري</button>`)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('#erec');if(!b)return;e.preventDefault();const x=S.ent.get(+b.dataset.no);if(!x)return;b.closest('.ov').remove();recEdit({id:Date.now().toString(36),name:x.memo||('قيد '+x.no),day:+x.date.slice(8),from:ymAdd(ym(x.date),1),to:'',lines:x.lines.map(l=>({a:l.a,m:l.m||'',dr:r2(l.dr),cr:r2(l.cr)}))})});
 {const _d=V.dash;V.dash=function(){let h=_d.apply(this,arguments);try{const n=recL().reduce((s,t)=>s+recDue(t).length,0);if(n&&(()=>{try{return myPages().has('recur')}catch(_){return true}})())h=h.replace('</header>','</header><div class="banner">🔁 فيه '+n+' قيد متكرر مستحق الترحيل. <a href="#recur">افتح القيود المتكررة</a></div>')}catch(_){}return h};V.dash.bind=_d.bind}
+
+
+/* lj-vatdd: الضغط على أي رقم في الإقرار يفتح تفاصيله */
+function vatDrill(key){const {from,to}=VT.cur||{};if(!from)return;const D=vatData(from,to),st=set();const IN=['purch','exp','asset'];
+ const [g,x,y]=key.split(':');let rows=D.rows,ti='';
+ if(g==='sales'){rows=rows.filter(r=>r.c==='sales');ti='المبيعات'}else if(g==='in'){rows=rows.filter(r=>IN.includes(r.c));ti='المشتريات والمصروفات والأصول'}else if(g==='net'){rows=rows.filter(r=>r.c!=='pay');ti='كل الحركات (الصافي)'}else if(g==='pay'){rows=rows.filter(r=>r.c==='pay');ti='السداد للهيئة'}
+ else if(g==='m'){rows=rows.filter(r=>r.c!=='pay'&&r.d.slice(0,7)===x);ti='شهر '+x}else if(g==='c'){rows=rows.filter(r=>r.c===x);ti=VCL[x]}
+ const side=g==='m'?y:x;if(side==='o'){rows=rows.filter(r=>r.o);ti+=' · ضريبة دائنة (مخرجات)'}else if(side==='i'){rows=rows.filter(r=>r.i);ti+=' · ضريبة مدينة (مدخلات)'}
+ rows=rows.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.no-b.no);const to2=rows.reduce((s,r)=>s+r.o,0),ti2=rows.reduce((s,r)=>s+r.i,0);
+ const cp=no=>{const e=S.ent.get(no);if(!e)return '';const ls=e.lines.filter(l=>l.a!==st.vatAcc).sort((a,b)=>(b.dr+b.cr)-(a.dr+a.cr));return [...new Set(ls.map(l=>aname(l.a)))].slice(0,2).join('، ')};
+ const ov=modal(`<h3>تفاصيل: ${esc(ti)}</h3><p class="st">من ${from} إلى ${to} · ${rows.length} حركة · اضغط رقم القيد لفتحه</p>
+ <div class="kpis"><div class="kpi"><span>ضريبة دائنة</span><b>${fmt(to2)}</b></div><div class="kpi"><span>ضريبة مدينة</span><b>${fmt(ti2)}</b></div><div class="kpi"><span>الصافي</span><b>${fmtS(to2-ti2)}</b></div><div class="kpi"><span>المبلغ بدون ضريبة (محسوب)</span><b>${fmt(Math.abs(to2-ti2)/D.rate)}</b></div></div>
+ <div class="scroll" style="max-height:58vh"><table id="vddt"><thead><tr><th>القيد</th><th>التاريخ</th><th>النوع</th><th>البيان</th><th>الحساب المقابل</th><th class="n">دائن</th><th class="n">مدين</th><th class="n">بدون ضريبة</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td><button class="sm" data-vno="${r.no}">${r.no}</button></td><td style="white-space:nowrap">${r.d}</td><td>${VCL[r.c]}</td><td>${esc(r.m.slice(0,70))}</td><td class="st">${esc(cp(r.no))}</td><td class="n">${fmt(r.o)}</td><td class="n">${fmt(r.i)}</td><td class="n">${fmt((r.o||r.i)/D.rate)}</td></tr>`).join('')||'<tr><td colspan="8" class="st">لا يوجد</td></tr>'}
+ <tr class="tot"><td colspan="5">الإجمالي</td><td class="n">${fmt(to2)}</td><td class="n">${fmt(ti2)}</td><td class="n">${fmt((to2+ti2)/D.rate)}</td></tr></tbody></table></div>
+ <div class="bar" style="margin-top:10px"><button id="vdxl">📊 Excel</button></div>`,true);
+ ov.querySelectorAll('[data-vno]').forEach(b=>b.onclick=()=>openEntry(+b.dataset.vno));
+ ov.querySelector('#vdxl').onclick=async()=>{try{if(!window.XLSX)return toast('مكتبة Excel لم تُحمّل');const aoa=[['القيد','التاريخ','النوع','البيان','الحساب المقابل','دائن','مدين','بدون ضريبة']].concat(rows.map(r=>[r.no,r.d,VCL[r.c],r.m,cp(r.no),r.o||'',r.i||'',r2((r.o||r.i)/D.rate)]));const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:7},{wch:11},{wch:12},{wch:50},{wch:30},{wch:12},{wch:12},{wch:13}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'تفاصيل');XLSX.writeFile(wb,'تفاصيل الإقرار '+from+' '+to+'.xlsx')}catch(e){toast('تعذر التصدير')}}}
+{const _b=V.vat.bind;V.vat.bind=()=>{_b&&_b();const mk=(el,k)=>{if(!el||!k||!el.textContent.trim()||el.textContent.trim()==='—')return;el.classList.add('vdd');el.title='اضغط لعرض التفاصيل';el.onclick=()=>vatDrill(k)};
+ const cards=[...document.querySelectorAll('main .card')];const ret=cards[0],mon=cards[1];
+ if(ret){const M=[['sales:o','sales:i','sales:o'],['sales',null,'sales'],['in:i','in:o','in:i'],['in',null,'in'],[null,null,'net']];[...ret.querySelectorAll('tbody tr')].forEach((tr,i)=>{const m=M[i];if(!m)return;[1,2,3].forEach((c,j)=>mk(tr.cells[c],m[j]))})}
+ if(mon)[...mon.querySelectorAll('tbody tr')].forEach(tr=>{const m=tr.cells[0]?.textContent.trim();if(!/^\d{4}-\d{2}$/.test(m||''))return;mk(tr.cells[1],'m:'+m+':o');mk(tr.cells[2],'m:'+m+':i');mk(tr.cells[3],'m:'+m)});
+ const K=['sales','in','net','pay'];[...document.querySelectorAll('main .kpis .kpi b')].slice(0,4).forEach((b,i)=>mk(b,K[i]))}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
