@@ -1501,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.6';
+const LJ_VER='2.4.7';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2344,7 +2344,7 @@ const SHSEL=new Set();
  const all=document.querySelector('.shckall');if(all)all.onchange=()=>{document.querySelectorAll('.shck').forEach(c=>{c.checked=all.checked;const s=S.shifts[+c.dataset.i];all.checked?SHSEL.add(s):SHSEL.delete(s)});upd()};
  const db=document.getElementById('shDel');if(db)db.onclick=async()=>{const list=S.shifts.filter(s=>SHSEL.has(s));if(!list.length)return;const lk=list.filter(s=>s.je||s.diffJe||(s.col&&s.col.je));
   if(!await ask('حذف '+list.length+' سطر من مطابقة الشفتات ('+list.map(s=>s.date).join('، ')+')؟'+(lk.length?' تنبيه: '+lk.length+' منهم مربوط بقيود ('+lk.map(s=>[s.je,s.diffJe,s.col&&s.col.je].filter(Boolean).join('/')).join('، ')+'). القيود نفسها مش هتتمسح، امسحها من اليومية لو محتاج.':'')+' نموذج التحصيل والمرفقات بتوع الأيام دي هيتمسحوا كمان.','حذف'))return;
-  S.shifts=S.shifts.filter(s=>!SHSEL.has(s));SHSEL.clear();await saveCfg('shifts');route();toast('تم حذف '+list.length+' سطر')}}}
+  S.settings.shSkip=[...new Set((S.settings.shSkip||[]).concat(list.map(s=>s.date)))];await saveSettings();S.shifts=S.shifts.filter(s=>!SHSEL.has(s));SHSEL.clear();await saveCfg('shifts');route();toast('تم حذف '+list.length+' سطر')}}}
 
 
 /* lj-shsales: مزامنة مبيعات الكاش والشبكة من قيود المبيعات إلى مطابقة الشفتات تلقائياً */
@@ -2355,7 +2355,7 @@ function shSalesMap(){const st=set(),M=new Map();
  return M}
 function shSalesSync(){try{if(typeof canWrite==='function'&&!canWrite('shifts'))return 0}catch(_){}const M=shSalesMap();let ch=0;
  for(const [d,x] of M){const cash=r2(x.cash),net=r2(x.net),nos=[...x.nos].sort((a,b)=>a-b);let s=S.shifts.find(r=>r.date===d);
-  if(!s){if(!cash&&!net)continue;s={id:Date.now()+Math.floor(Math.random()*1000),date:d,branch:'لاجويا',type:'صباحي',cashier:'',cash:0,net:0,cashAct:null,netAct:null,bank:null,bankDate:null,status:'مسودة',je:null};S.shifts.push(s);ch++}
+  if(!s){if((!cash&&!net)||(S.settings.shSkip||[]).includes(d))continue;s={id:Date.now()+Math.floor(Math.random()*1000),date:d,branch:'لاجويا',type:'صباحي',cashier:'',cash:0,net:0,cashAct:null,netAct:null,bank:null,bankDate:null,status:'مسودة',je:null};S.shifts.push(s);ch++}
   if(r2(s.cash)!==cash||r2(s.net)!==net){s.cash=cash;s.net=net;ch++}
   if(!s.je||!S.ent.has(s.je)||!nos.includes(s.je)){s.je=nos[0];s.ref=x.doc;ch++}}
  if(ch){S.shifts.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);saveCfg('shifts')}return ch}
