@@ -1509,7 +1509,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.7';
+const LJ_VER='2.4.8';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2380,6 +2380,17 @@ window.shSalesSync=shSalesSync;
 {const _b=V.shifts.bind;V.shifts.bind=function(){_b&&_b.apply(this,arguments);const bar=document.querySelector('.shf');if(!bar||bar.querySelector('#shSl'))return;
  bar.insertAdjacentHTML('afterbegin','<button id="shSl" class="p">🔄 تحديث المبيعات من القيود</button>');
  bar.querySelector('#shSl').onclick=async()=>{const M=shSalesMap();const n=shSalesSync();route();toast(n?'تم تحديث كاش وشبكة Foodics من '+M.size+' يوم في قيود المبيعات':'كل الأيام متطابقة مع قيود المبيعات ('+M.size+' يوم)')}}}
+
+
+/* lj-shrest: استرجاع سطور مطابقة الشفتات ونماذج التحصيل من نسخة سابقة */
+window.ljShRestore=async function(list){if(!coAdmin())return 'not admin';let n=0;const ds=list.map(x=>x.date);
+ S.settings.shSkip=(S.settings.shSkip||[]).filter(d=>!ds.includes(d));
+ for(const o of list){const t=coRow(o.date,true);
+  for(const k of Object.keys(o)){if(['id','date','cash','net','je','ref'].includes(k)&&t[k]!=null&&t[k]!==0&&t[k]!=='')continue;
+   if(k==='att'){const have=new Set((t.att||[]).map(a=>a.id));t.att=(t.att||[]).concat((o.att||[]).filter(a=>!have.has(a.id)));continue}
+   t[k]=o[k]}
+  n++}
+ await saveSettings();await coSave();try{route()}catch(_){}return n};
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
