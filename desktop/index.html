@@ -1501,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.4';
+const LJ_VER='2.4.5';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2329,6 +2329,22 @@ window.coMove=coMove;window.coShiftDays=coShiftDays;
  if(!['2026-12-16','2026-12-17','2026-12-18','2026-12-19'].every(has)||has('2026-12-15')){S.settings.colMig1='skip';await saveSettings();return true}
  const r=await coShiftDays('2026-12-16','2026-12-19',-1);S.settings.colMig1=new Date().toISOString();await saveSettings();try{await clSync()}catch(_){}toast('تم تأخير '+r.n+' نماذج تحصيل يوم واحد (16-19 ← 15-18) مع قيود فروقها');return true}catch(e){return false}};
  const iv=setInterval(async()=>{if(++tries>60||await run())clearInterval(iv)},5000)}
+
+
+/* lj-shdel: تحديد وحذف سطر أو أكثر في مطابقة الشفتات */
+const SHSEL=new Set();
+{const _b=V.shifts.bind;V.shifts.bind=function(){_b&&_b.apply(this,arguments);try{if(typeof myAct==='function'&&!myAct('del'))return}catch(_){}
+ const rows=[...document.querySelectorAll('main tr')].filter(tr=>tr.querySelector('[data-es]'));if(!rows.length)return;
+ rows.forEach(tr=>{const i=+tr.querySelector('[data-es]').dataset.es,s=S.shifts[i];if(!s||tr.querySelector('.shck'))return;const td=tr.cells[0];td.insertAdjacentHTML('afterbegin',`<input type="checkbox" class="shck" data-i="${i}" ${SHSEL.has(s)?'checked':''} style="min-height:auto;width:18px;height:18px;margin-inline-end:6px;vertical-align:middle">`)});
+ const head=rows[0].closest('table').querySelector('thead tr');if(head&&!head.querySelector('.shckall'))head.cells[0].insertAdjacentHTML('afterbegin','<input type="checkbox" class="shckall" title="تحديد الكل" style="min-height:auto;width:18px;height:18px;margin-inline-end:6px;vertical-align:middle">');
+ const bar=document.querySelector('.shf');if(bar&&!bar.querySelector('#shDel'))bar.insertAdjacentHTML('beforeend','<button id="shDel" class="d" style="display:none">🗑 حذف المحدد</button>');
+ for(const s of [...SHSEL])if(!S.shifts.includes(s))SHSEL.delete(s);
+ const upd=()=>{const b=document.getElementById('shDel');if(b){b.style.display=SHSEL.size?'':'none';b.textContent='🗑 حذف المحدد ('+SHSEL.size+')'}};upd();
+ document.querySelectorAll('.shck').forEach(c=>c.onchange=()=>{const s=S.shifts[+c.dataset.i];c.checked?SHSEL.add(s):SHSEL.delete(s);upd()});
+ const all=document.querySelector('.shckall');if(all)all.onchange=()=>{document.querySelectorAll('.shck').forEach(c=>{c.checked=all.checked;const s=S.shifts[+c.dataset.i];all.checked?SHSEL.add(s):SHSEL.delete(s)});upd()};
+ const db=document.getElementById('shDel');if(db)db.onclick=async()=>{const list=S.shifts.filter(s=>SHSEL.has(s));if(!list.length)return;const lk=list.filter(s=>s.je||s.diffJe||(s.col&&s.col.je));
+  if(!await ask('حذف '+list.length+' سطر من مطابقة الشفتات ('+list.map(s=>s.date).join('، ')+')؟'+(lk.length?' تنبيه: '+lk.length+' منهم مربوط بقيود ('+lk.map(s=>[s.je,s.diffJe,s.col&&s.col.je].filter(Boolean).join('/')).join('، ')+'). القيود نفسها مش هتتمسح، امسحها من اليومية لو محتاج.':'')+' نموذج التحصيل والمرفقات بتوع الأيام دي هيتمسحوا كمان.','حذف'))return;
+  S.shifts=S.shifts.filter(s=>!SHSEL.has(s));SHSEL.clear();await saveCfg('shifts');route();toast('تم حذف '+list.length+' سطر')}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
