@@ -1501,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.3';
+const LJ_VER='2.4.4';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2321,6 +2321,14 @@ window.coMove=coMove;window.coShiftDays=coShiftDays;
  bar.insertAdjacentHTML('beforeend','<button id="coMv">📅 تغيير تاريخ النموذج</button>');
  bar.querySelector('#coMv').onclick=()=>{const ov=modal(`<h3>تغيير تاريخ نموذج التحصيل</h3><p class="st">النموذج المسجل على يوم ${CO.d} هيتنقل باللي فيه (الأرقام والتوقيعات والمرفقات)${s.col.je?'، وقيد الفروق رقم '+s.col.je+' هيتعدل تاريخه بنفس رقمه':''}.</p><div class="grid"><label>التاريخ الجديد<input type="date" id="cmT" value="${CO.d}"></label></div><div class="bar" style="margin-top:12px"><button class="p" id="cmGo">نقل</button><button id="cmX">إلغاء</button></div>`);
   ov.querySelector('#cmX').onclick=()=>ov.remove();ov.querySelector('#cmGo').onclick=async()=>{const to=ov.querySelector('#cmT').value;if(!to||to===CO.d)return toast('اختار تاريخ مختلف');ov.remove();await coMove(CO.d,to)}}}}
+
+
+/* lj-colmig1: نقل نماذج التحصيل 16-19 ديسمبر يوم لورا (طلب المالك 2026-12-20)، مرة واحدة */
+{let tries=0;const run=async()=>{try{if(S.settings.colMig1)return true;if(!CL.client||!CL.user||CL.status!=='on'||!CL.lastAt)return false;if(!coAdmin())return true;
+ const has=d=>{const s=S.shifts.find(x=>x.date===d);return !!(s&&s.col&&(s.col.m||s.col.e))};
+ if(!['2026-12-16','2026-12-17','2026-12-18','2026-12-19'].every(has)||has('2026-12-15')){S.settings.colMig1='skip';await saveSettings();return true}
+ const r=await coShiftDays('2026-12-16','2026-12-19',-1);S.settings.colMig1=new Date().toISOString();await saveSettings();try{await clSync()}catch(_){}toast('تم تأخير '+r.n+' نماذج تحصيل يوم واحد (16-19 ← 15-18) مع قيود فروقها');return true}catch(e){return false}};
+ const iv=setInterval(async()=>{if(++tries>60||await run())clearInterval(iv)},5000)}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
