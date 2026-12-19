@@ -1509,7 +1509,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.1';
+const LJ_VER='2.4.2';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2296,6 +2296,20 @@ function vatDrill(key){const {from,to}=VT.cur||{};if(!from)return;const D=vatDat
  if(ret){const M=[['sales:o','sales:i','sales:o'],['sales',null,'sales'],['in:i','in:o','in:i'],['in',null,'in'],[null,null,'net']];[...ret.querySelectorAll('tbody tr')].forEach((tr,i)=>{const m=M[i];if(!m)return;[1,2,3].forEach((c,j)=>mk(tr.cells[c],m[j]))})}
  if(mon)[...mon.querySelectorAll('tbody tr')].forEach(tr=>{const m=tr.cells[0]?.textContent.trim();if(!/^\d{4}-\d{2}$/.test(m||''))return;mk(tr.cells[1],'m:'+m+':o');mk(tr.cells[2],'m:'+m+':i');mk(tr.cells[3],'m:'+m)});
  const K=['sales','in','net','pay'];[...document.querySelectorAll('main .kpis .kpi b')].slice(0,4).forEach((b,i)=>mk(b,K[i]))}}
+
+
+/* lj-coreset: فتح شفت للتعديل أو إعادته من الأول (المالك والأدمن) */
+async function coReset(k,full){const s=coRow(CO.d,false);const f=s&&s.col&&s.col[k];if(!f)return;const nm=k==='m'?'الصباحي':'المسائي';
+ if(!await ask(full?'إعادة نموذج الشفت '+nm+' يوم '+CO.d+' من الأول؟ هيتمسح كل الأرقام والأسماء والتوقيعات للشفت ده بس.':'فتح الشفت '+nm+' يوم '+CO.d+' للتعديل؟ هيتشال توقيع الكاشير والمحصل والاعتماد، والأرقام والأسماء تفضل زي ما هي.',full?'إعادة من الأول':'فتح للتعديل'))return;
+ const who=(ME.email||(CL.user&&CL.user.email)||'')||'',at=new Date().toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'});
+ s.col.log=(s.col.log||[]).concat([{k,act:full?'reset':'reopen',by:who,at}]);
+ if(full)s.col[k]={lines:{}};else ['se','seAt','seBy','sc','scAt','scBy','ok','okBy','okAt'].forEach(x=>delete f[x]);
+ delete s.col.okAt;await coSave();route();toast(full?'تمت إعادة الشفت '+nm+' من الأول':'الشفت '+nm+' مفتوح للتعديل')+(s.col.je?toast('بعد التعديل اعتمد تاني عشان قيد الفروق '+s.col.je+' يتحدث'):0)}
+{const _b=V.collect.bind;V.collect.bind=function(){_b&&_b.apply(this,arguments);if(!coAdmin())return;const s=coRow(CO.d,false);
+ document.querySelectorAll('.cocard[data-ck]').forEach(c=>{const k=c.dataset.ck,f=s&&s.col&&s.col[k];if(!f||c.querySelector('.coRs'))return;const has=Object.keys(f.lines||{}).length||f.en||f.cn||f.se||f.sc;if(!has)return;
+  const bars=c.querySelectorAll('.bar'),bar=bars[bars.length-1];if(!bar)return;
+  bar.insertAdjacentHTML('beforeend',`${f.se||f.sc||f.ok?`<button class="coRs" data-cor="${k}">✏️ فتح للتعديل</button>`:''}<button class="coRs d" data-cof="${k}">↺ إعادة النموذج من الأول</button>`)});
+ document.querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>coReset(b.dataset.cor,false));document.querySelectorAll('[data-cof]').forEach(b=>b.onclick=()=>coReset(b.dataset.cof,true))}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
