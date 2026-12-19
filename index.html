@@ -1509,7 +1509,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.2';
+const LJ_VER='2.4.3';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2310,6 +2310,25 @@ async function coReset(k,full){const s=coRow(CO.d,false);const f=s&&s.col&&s.col
   const bars=c.querySelectorAll('.bar'),bar=bars[bars.length-1];if(!bar)return;
   bar.insertAdjacentHTML('beforeend',`${f.se||f.sc||f.ok?`<button class="coRs" data-cor="${k}">✏️ فتح للتعديل</button>`:''}<button class="coRs d" data-cof="${k}">↺ إعادة النموذج من الأول</button>`)});
  document.querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>coReset(b.dataset.cor,false));document.querySelectorAll('[data-cof]').forEach(b=>b.onclick=()=>coReset(b.dataset.cof,true))}}
+
+
+/* lj-comove: تغيير تاريخ نموذج التحصيل (وقيد فروقه) */
+async function coMove(from,to,quiet){if(!from||!to||from===to)return false;const s=coRow(from,false);if(!s||!s.col||!(s.col.m||s.col.e)){if(!quiet)toast('مفيش نموذج يوم '+from);return false}
+ if(s.col.je&&!coAdmin()){if(!quiet)toast('النموذج ده معتمد، تغيير تاريخه للمالك أو الأدمن بس');return false}
+ const t=coRow(to,true);if(t.col&&(t.col.m||t.col.e)&&['m','e'].some(k=>t.col[k]&&(Object.keys(t.col[k].lines||{}).length||t.col[k].se||t.col[k].sc))){if(!quiet)toast('يوم '+to+' فيه نموذج تحصيل بالفعل. انقله أو امسحه الأول');return false}
+ const who=(ME.email||(CL.user&&CL.user.email)||'')||'',at=new Date().toLocaleString('ar-SA-u-nu-latn',{dateStyle:'short',timeStyle:'short'});
+ t.col=Object.assign({},s.col,{log:(s.col.log||[]).concat([{act:'move',from,to,by:who,at}])});delete s.col;
+ const keep=[],mv=[];(s.att||[]).forEach(a=>(/^col/.test(a.k)?mv:keep).push(a));s.att=keep;t.att=(t.att||[]).concat(mv);
+ if(t.col.je){const e=S.ent.get(t.col.je);if(e){const ne=Object.assign({},e,{date:to,doc:String(e.doc||'').replace(from,to),memo:String(e.memo||'').replace(from,to),ts:Date.now(),lines:e.lines.map(l=>Object.assign({},l,{d:l.d===from?to:l.d,m:String(l.m||'').replace(from,to)}))});await saveEntry(ne)}}
+ const empty=x=>!x.je&&!x.diffJe&&x.cashAct==null&&x.netAct==null&&x.bank==null&&!(x.att||[]).length&&!x.col&&!+x.cash&&!+x.net;
+ if(empty(s))S.shifts.splice(S.shifts.indexOf(s),1);await coSave();if(!quiet){CO.d=to;route();toast('تم نقل النموذج من '+from+' إلى '+to+(t.col.je?' وتعديل تاريخ قيد الفروق '+t.col.je:''))}return true}
+async function coShiftDays(from,to,delta){const ds=S.shifts.filter(x=>x.col&&(x.col.m||x.col.e)&&x.date>=from&&x.date<=to).map(x=>x.date).sort();if(delta>0)ds.reverse();let n=0;
+ for(const d of ds){const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+delta);if(await coMove(d,t.toISOString().slice(0,10),true))n++}route();return {n,of:ds.length}}
+window.coMove=coMove;window.coShiftDays=coShiftDays;
+{const _b=V.collect.bind;V.collect.bind=function(){_b&&_b.apply(this,arguments);const s=coRow(CO.d,false);if(!s||!s.col||!(s.col.m||s.col.e))return;const bar=document.querySelector('#coD')?.closest('.bar');if(!bar||bar.querySelector('#coMv'))return;
+ bar.insertAdjacentHTML('beforeend','<button id="coMv">📅 تغيير تاريخ النموذج</button>');
+ bar.querySelector('#coMv').onclick=()=>{const ov=modal(`<h3>تغيير تاريخ نموذج التحصيل</h3><p class="st">النموذج المسجل على يوم ${CO.d} هيتنقل باللي فيه (الأرقام والتوقيعات والمرفقات)${s.col.je?'، وقيد الفروق رقم '+s.col.je+' هيتعدل تاريخه بنفس رقمه':''}.</p><div class="grid"><label>التاريخ الجديد<input type="date" id="cmT" value="${CO.d}"></label></div><div class="bar" style="margin-top:12px"><button class="p" id="cmGo">نقل</button><button id="cmX">إلغاء</button></div>`);
+  ov.querySelector('#cmX').onclick=()=>ov.remove();ov.querySelector('#cmGo').onclick=async()=>{const to=ov.querySelector('#cmT').value;if(!to||to===CO.d)return toast('اختار تاريخ مختلف');ov.remove();await coMove(CO.d,to)}}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
