@@ -1501,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.5';
+const LJ_VER='2.4.6';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2345,6 +2345,33 @@ const SHSEL=new Set();
  const db=document.getElementById('shDel');if(db)db.onclick=async()=>{const list=S.shifts.filter(s=>SHSEL.has(s));if(!list.length)return;const lk=list.filter(s=>s.je||s.diffJe||(s.col&&s.col.je));
   if(!await ask('حذف '+list.length+' سطر من مطابقة الشفتات ('+list.map(s=>s.date).join('، ')+')؟'+(lk.length?' تنبيه: '+lk.length+' منهم مربوط بقيود ('+lk.map(s=>[s.je,s.diffJe,s.col&&s.col.je].filter(Boolean).join('/')).join('، ')+'). القيود نفسها مش هتتمسح، امسحها من اليومية لو محتاج.':'')+' نموذج التحصيل والمرفقات بتوع الأيام دي هيتمسحوا كمان.','حذف'))return;
   S.shifts=S.shifts.filter(s=>!SHSEL.has(s));SHSEL.clear();await saveCfg('shifts');route();toast('تم حذف '+list.length+' سطر')}}}
+
+
+/* lj-shsales: مزامنة مبيعات الكاش والشبكة من قيود المبيعات إلى مطابقة الشفتات تلقائياً */
+function shSalesMap(){const st=set(),M=new Map();
+ for(const e of S.ent.values()){if(e.deleted||!e.lines.some(l=>l.a===st.sales&&+l.cr>0))continue;
+  for(const l of e.lines){if(l.a!==st.cash&&l.a!==st.net)continue;const d=l.d||e.date;const x=M.get(d)||{cash:0,net:0,nos:new Set(),doc:''};
+   const v=(+l.dr||0)-(+l.cr||0);if(l.a===st.cash)x.cash+=v;else x.net+=v;x.nos.add(e.no);if(!x.doc)x.doc=e.doc||e.memo||'';M.set(d,x)}}
+ return M}
+function shSalesSync(){try{if(typeof canWrite==='function'&&!canWrite('shifts'))return 0}catch(_){}const M=shSalesMap();let ch=0;
+ for(const [d,x] of M){const cash=r2(x.cash),net=r2(x.net),nos=[...x.nos].sort((a,b)=>a-b);let s=S.shifts.find(r=>r.date===d);
+  if(!s){if(!cash&&!net)continue;s={id:Date.now()+Math.floor(Math.random()*1000),date:d,branch:'لاجويا',type:'صباحي',cashier:'',cash:0,net:0,cashAct:null,netAct:null,bank:null,bankDate:null,status:'مسودة',je:null};S.shifts.push(s);ch++}
+  if(r2(s.cash)!==cash||r2(s.net)!==net){s.cash=cash;s.net=net;ch++}
+  if(!s.je||!S.ent.has(s.je)||!nos.includes(s.je)){s.je=nos[0];s.ref=x.doc;ch++}}
+ if(ch){S.shifts.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);saveCfg('shifts')}return ch}
+window.shSalesSync=shSalesSync;
+{let t=null;const kick=()=>{clearTimeout(t);t=setTimeout(()=>{if(shSalesSync()&&location.hash==='#shifts'&&!document.querySelector('.ov'))route()},1500)};
+ const _se=saveEntry;saveEntry=function(){const r=_se.apply(this,arguments);kick();return r};
+ const _de=delEntry;delEntry=function(){const r=_de.apply(this,arguments);kick();return r};
+ const _cs=clSync;clSync=async function(){const r=await _cs.apply(this,arguments);kick();return r};
+ const _v=V.shifts,_vb=V.shifts.bind;V.shifts=function(){shSalesSync();return _v.apply(this,arguments)};V.shifts.bind=_vb;
+ setTimeout(kick,4000)}
+
+
+/* lj-shsalesbtn: زر تحديث المبيعات من القيود */
+{const _b=V.shifts.bind;V.shifts.bind=function(){_b&&_b.apply(this,arguments);const bar=document.querySelector('.shf');if(!bar||bar.querySelector('#shSl'))return;
+ bar.insertAdjacentHTML('afterbegin','<button id="shSl" class="p">🔄 تحديث المبيعات من القيود</button>');
+ bar.querySelector('#shSl').onclick=async()=>{const M=shSalesMap();const n=shSalesSync();route();toast(n?'تم تحديث كاش وشبكة Foodics من '+M.size+' يوم في قيود المبيعات':'كل الأيام متطابقة مع قيود المبيعات ('+M.size+' يوم)')}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
