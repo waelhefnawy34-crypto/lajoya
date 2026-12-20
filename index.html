@@ -263,6 +263,25 @@ body[data-pg=shifts] #sb input[type=date]{width:140px}
 .copr .cosgi img{max-height:66px;max-width:100%}.copr .cosg b{display:block;font-size:13px}.copr .cosg small{color:#7b6857;font-size:11px}
 .pdfpage .ph{width:auto;height:auto;min-height:0!important;padding:0 0 10px!important;border-radius:0;overflow:visible;border:0;border-bottom:3px solid #a8551b;background:none;color:inherit;display:flex;place-items:normal}
 .vdd{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}.vdd:hover{color:var(--acc,#a8551b)}
+
+/* lj-coprint2 */
+.dcpage{width:794px;background:#fff;color:#1e2a3a;padding:18px 18px 24px;font-family:"DejaVu Sans",Tahoma,Arial,sans-serif;box-sizing:border-box}
+.dcpage *{box-sizing:border-box}
+.dch{background:#1f3a5f;color:#fff;border-radius:6px;text-align:center;padding:8px 10px 6px}
+.dch b{display:block;font-size:17px}.dch span{display:block;font-size:10.5px;opacity:.9;margin-top:2px}
+.dcs{border:1px solid #cfd8e3;border-radius:6px;padding:8px;margin-top:9px}
+.dct{background:#e6ebf1;border-inline-start:4px solid #1f3a5f;border-radius:4px;padding:7px 10px;font-weight:700;font-size:13.5px}
+.dcr{display:grid;grid-template-columns:1fr 1fr;border:1px solid #cfd8e3;margin-top:8px}
+.dcr>div{padding:7px 10px;font-size:12px;min-height:32px}.dcr>div+div{border-inline-start:1px solid #cfd8e3}.dcr b{color:#3b4a5c}
+.dctb{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}
+.dcpage .dctb tr,.dcpage .dctb tr:nth-child(even) td{background:#fff}.dctb th{background:#1f3a5f!important;color:#fff!important;text-align:center!important;vertical-align:middle!important;font-size:11.5px;padding:5px 4px;border:1px solid #cfd8e3;line-height:1.25}
+.dctb th:first-child{width:27%}
+.dctb td{border:1px solid #cfd8e3!important;height:35px;padding:0 6px!important;vertical-align:middle!important;text-align:center!important;font-size:13px;font-variant-numeric:tabular-nums}
+.dcpage .dctb td.pm{background:#eef2f6!important;text-align:start!important;padding:0 10px!important;font-weight:700;font-size:11.5px;white-space:nowrap}
+.dcf{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #cfd8e3;margin-top:6px}
+.dcf>div{padding:5px 10px;font-size:11.5px;min-height:44px}.dcf>div+div{border-inline-start:1px solid #cfd8e3}.dcf b{color:#3b4a5c;display:block}
+.dcf img{height:34px;max-width:100%;display:block;margin-top:2px}.dcf small{display:block;font-size:10px;color:#5b6b7d}
+@media print{.dcpage{width:auto;padding:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1509,7 +1528,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.5.0';
+const LJ_VER='2.5.1';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2419,6 +2438,29 @@ const shHasCol=s=>!!(s&&((s.col&&(s.col.m||s.col.e))||(s.att||[]).some(a=>/^col/
   S.settings.shSkip=[...new Set((S.settings.shSkip||[]).concat(list.map(s=>s.date)))];await saveSettings();
   for(const s of keep){s.cashAct=null;s.netAct=null;s.bank=null;s.bankDate=null;s.cashier='';s.status='مسودة';delete s.diffJe;s.att=(s.att||[]).filter(a=>/^col/.test(a.k));s.shHide=true}
   S.shifts=S.shifts.filter(s=>!gone.includes(s));await saveCfg('shifts');route();toast('تم حذف '+list.length+' سطر'+(keep.length?'، ونماذج التحصيل محفوظة':''))}}}
+
+
+/* lj-coprint2: طباعة نموذج التحصيل بنفس شكل Daily Collection Form */
+async function coPrint2(mode){const s=coRow(CO.d,false);if(!s||!s.col||!(s.col.m||s.col.e)){toast('مفيش بيانات تحصيل لتاريخ '+CO.d);return}
+ toast('جاري تجهيز النموذج…');try{await loadJs(LIB.h2c);await loadJs(LIB.jspdf)}catch(x){return toast(x.message)}
+ const br=s.col.br||'لاجويا';const F={m:s.col.m||{lines:{}},e:s.col.e||{lines:{}}};
+ const EN={cash:'cash',mada:'mada',hunger:'hungerstation',keeta:'keeta',ninja:'ninja',chefz:'the chefz',jahez:'jahez',marsool:'marsool',toyou:'toyou'};
+ const v=x=>x==null||x===''?'':fmt(+x);
+ const sec=(k,ti,en)=>{const f=F[k];const rows=COLM.map(([m,ar])=>{const a=coN(f.lines?.[m]?.a),c=coN(f.lines?.[m]?.c);const d=a==null&&c==null?null:r2((c||0)-(a||0));
+   return `<tr><td class="pm">${esc(ar)} / ${esc(EN[m]||m)}</td><td>${v(a)}</td><td>${v(c)}</td><td><span dir="ltr"${d<0?' style="color:#b42318"':d>0?' style="color:#1a7f37"':''}>${d==null?'':d===0?'0.00':(d>0?'+':'−')+fmt(Math.abs(d))}</span></td><td></td></tr>`}).join('');
+  const im=x=>x?`<img src="${x}">`:'';
+  return `<div class="dcs"><div class="dct">جدول التحصيل — ${ti} | ${en} Shift Collection</div>
+  <div class="dcr"><div><b>الفرع | Branch:</b> ${esc(br)}</div><div><b>التاريخ | Date:</b> ${esc(CO.d)}</div></div>
+  <table class="dctb"><thead><tr><th>طريقة الدفع | Payment<br>Method</th><th>المبلغ الفعلي<br>Actual Amount</th><th>المحصل<br>Collector</th><th>الفرق<br>Difference</th><th>توقيع المحصل<br>Collector Sign</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="dcf"><div><b>اسم الموظف | Employee Name:</b> ${esc(f.en||'')}</div><div><b>توقيع الموظف | Employee Sign:</b>${im(f.se)}</div><div><b>توقيع المحصل | Collector Sign:</b>${im(f.sc)}${f.cn?`<small>${esc(f.cn)}</small>`:''}</div></div></div>`};
+ const box=document.createElement('div');box.className='pdfwrap';document.body.append(box);const pg=document.createElement('div');pg.className='dcpage';pg.dir='rtl';
+ pg.innerHTML=`<div class="dch"><b>نموذج جدول التحصيل اليومي | Daily Collection Form</b><span>إقرار ومطابقة طرق الدفع حسب الشفت | Payment Method Reconciliation by Shift</span></div>${sec('m','الشفت الصباحي','Morning')}${sec('e','الشفت المسائي','Evening')}`;
+ box.append(pg);try{await Promise.all([...pg.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'p',unit:'mm',format:'a4'});const c=await html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false});
+  let w=196,h=c.height*w/c.width;if(h>285){w=w*285/h;h=285}doc.addImage(c.toDataURL('image/jpeg',.93),'JPEG',(210-w)/2,6,w,h);
+  await outPdf('نموذج التحصيل '+CO.d+'.pdf',doc.output('blob'),[pg],mode)}catch(x){toast('تعذر إنشاء النموذج')}finally{box.remove()}}
+window.coPrint2=coPrint2;
+{const _b=V.collect.bind;V.collect.bind=()=>{_b&&_b();const p=document.getElementById('coPr'),d=document.getElementById('coPdf');if(p)p.onclick=()=>coPrint2('print');if(d)d.onclick=()=>coPrint2()}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
