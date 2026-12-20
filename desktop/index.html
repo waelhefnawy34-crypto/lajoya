@@ -1501,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.8';
+const LJ_VER='2.4.9';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2383,6 +2383,18 @@ window.ljShRestore=async function(list){if(!coAdmin())return 'not admin';let n=0
    t[k]=o[k]}
   n++}
  await saveSettings();await coSave();try{route()}catch(_){}return n};
+
+
+/* lj-shdelbar: شريط ثابت فوق يظهر أول ما تختار سطور */
+{const _b=V.shifts.bind;V.shifts.bind=function(){_b&&_b.apply(this,arguments);
+ const db=document.getElementById('shDel');if(!db)return;const tb=document.querySelector('main tr [data-es]');const tbl=tb&&tb.closest('table');if(!tbl)return;
+ let bar=document.getElementById('shSelBar');if(!bar){const p=tbl.parentElement,w=(p&&p.tagName!=='MAIN'&&p.children.length===1)?p:tbl;w.insertAdjacentHTML('beforebegin','<div id="shSelBar" style="display:none;position:sticky;top:0;z-index:40;background:#b42318;color:#fff;padding:10px 14px;border-radius:12px;margin:8px 0;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(0,0,0,.18)"><b id="shSelN"></b><span id="shSelW" style="font-size:.85em;opacity:.95"></span><span style="flex:1"></span><button id="shSelDel" style="background:#fff;color:#b42318;font-weight:700">🗑 حذف المحدد</button><button id="shSelClr" style="background:transparent;color:#fff;border:1px solid #fff">إلغاء التحديد</button></div>');bar=document.getElementById('shSelBar')}
+ const sync=()=>{const n=document.querySelectorAll('.shck:checked').length;bar.style.display=n?'flex':'none';document.getElementById('shSelN').textContent='محدد '+n+' سطر';
+  const f=[...document.querySelectorAll('.shck:checked')].map(c=>S.shifts[+c.dataset.i]).filter(s=>s&&s.col&&(s.col.m||s.col.e)).map(s=>s.date.slice(5));
+  document.getElementById('shSelW').textContent=f.length?'⚠ فيهم نموذج تحصيل ('+f.join('، ')+') هيتمسح':''};
+ sync();document.querySelectorAll('.shck,.shckall').forEach(c=>c.addEventListener('change',()=>setTimeout(sync,0)));
+ document.getElementById('shSelDel').onclick=()=>db.click();
+ document.getElementById('shSelClr').onclick=()=>{document.querySelectorAll('.shck:checked,.shckall:checked').forEach(c=>{c.checked=false;c.dispatchEvent(new Event('change'))});setTimeout(sync,0)}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
