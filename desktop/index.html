@@ -1501,7 +1501,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.4.9';
+const LJ_VER='2.5.0';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2395,6 +2395,22 @@ window.ljShRestore=async function(list){if(!coAdmin())return 'not admin';let n=0
  sync();document.querySelectorAll('.shck,.shckall').forEach(c=>c.addEventListener('change',()=>setTimeout(sync,0)));
  document.getElementById('shSelDel').onclick=()=>db.click();
  document.getElementById('shSelClr').onclick=()=>{document.querySelectorAll('.shck:checked,.shckall:checked').forEach(c=>{c.checked=false;c.dispatchEvent(new Event('change'))});setTimeout(sync,0)}}}
+
+
+/* lj-shkeepcol: حذف سطر الشفت لا يمس نموذج التحصيل */
+const shHasCol=s=>!!(s&&((s.col&&(s.col.m||s.col.e))||(s.att||[]).some(a=>/^col/.test(a.k))));
+{const _b=V.shifts.bind;V.shifts.bind=function(){
+ for(const s of S.shifts)if(s.shHide&&(s.cashAct!=null||s.netAct!=null))delete s.shHide;
+ _b&&_b.apply(this,arguments);
+ document.querySelectorAll('main tr').forEach(tr=>{const b=tr.querySelector('[data-es]');if(!b)return;const s=S.shifts[+b.dataset.es];if(s&&s.shHide)tr.style.display='none'});
+ const w=document.getElementById('shSelW');if(w){const o=new MutationObserver(()=>{if(/هيتمسح/.test(w.textContent))w.textContent=w.textContent.replace('هيتمسح','هيفضل محفوظ')});o.observe(w,{childList:true,characterData:true,subtree:true})}
+ const db=document.getElementById('shDel');if(!db)return;
+ db.onclick=async()=>{const list=[...document.querySelectorAll('.shck:checked')].map(c=>S.shifts[+c.dataset.i]).filter(Boolean);if(!list.length)return;
+  const keep=list.filter(shHasCol),gone=list.filter(s=>!shHasCol(s));
+  if(!await ask('حذف '+list.length+' سطر من مطابقة الشفتات ('+list.map(s=>s.date).join('، ')+')؟ القيود مش هتتمسح.'+(keep.length?' نماذج التحصيل بتاعة ('+keep.map(s=>s.date).join('، ')+') هتفضل زي ما هي بتوقيعاتها ومرفقاتها.':''),'حذف'))return;
+  S.settings.shSkip=[...new Set((S.settings.shSkip||[]).concat(list.map(s=>s.date)))];await saveSettings();
+  for(const s of keep){s.cashAct=null;s.netAct=null;s.bank=null;s.bankDate=null;s.cashier='';s.status='مسودة';delete s.diffJe;s.att=(s.att||[]).filter(a=>/^col/.test(a.k));s.shHide=true}
+  S.shifts=S.shifts.filter(s=>!gone.includes(s));await saveCfg('shifts');route();toast('تم حذف '+list.length+' سطر'+(keep.length?'، ونماذج التحصيل محفوظة':''))}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
