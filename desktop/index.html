@@ -734,7 +734,7 @@ function editEmp(i){const e=i!=null?S.employees[i]:{id:Math.max(1000,...S.employ
 
 /* ============ المخزون والإقفال ============ */
 V.inventory=()=>{const it=S.inventory;const tot=it.reduce((s,x)=>s+(x.qty||0)*(x.cost||0),0);const st=set();const cats=[...new Set(it.map(x=>x.cat))];
- return head('المخزون وإقفال المتاجرة',`${it.length} صنف · قيمة الجرد الحالي ${fmt(tot)} · رصيد بضاعة آخر المدة في الدفاتر ${fmt(bal(st.stock,null,today()))}`,`<button class="p" id="invCam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg> جرد بالكاميرا</button><button id="invBc">▮▮ باركود الأصناف</button><button id="addI">+ صنف</button><button class="p" id="close">إقفال شهر (تكلفة المبيعات)</button>`)+
+ return head('المخزون وإقفال المتاجرة',`${it.length} صنف · قيمة الجرد الحالي ${fmt(tot)} · رصيد بضاعة آخر المدة في الدفاتر ${fmt(bal(st.stock,null,today()))}`,`<button class="p" id="invCam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg> جرد بالباركود</button><button id="invBc">▮▮ باركود الأصناف</button><button id="addI">+ صنف</button><button class="p" id="close">إقفال شهر (تكلفة المبيعات)</button>`)+
  `<div class="kpis">${cats.map(c=>`<div class="kpi"><span>${esc(c)}</span><b>${fmt(it.filter(x=>x.cat===c).reduce((s,x)=>s+(x.qty||0)*(x.cost||0),0))}</b></div>`).join('')}</div>
  <div class="card scroll"><table class="stack"><thead><tr><th>#</th><th>التصنيف</th><th>كود</th><th>صورة</th><th>الصنف</th><th>الوحدة</th><th>الكمية المعدودة</th><th>تكلفة الوحدة</th><th class="n">القيمة</th><th></th></tr></thead><tbody>
  ${it.map((x,i)=>`<tr data-i="${i}"><td>${esc(x.id)}</td><td>${esc(x.cat)}</td><td>${esc(x.code)}</td>${phCell(x,'inv',i)}<td>${esc(x.name)}</td><td>${esc(x.unit)}</td><td><input class="ii" data-f="qty" inputmode="decimal" value="${x.qty||''}" style="width:90px"></td><td><input class="ii" data-f="cost" inputmode="decimal" value="${x.cost||''}" style="width:90px"></td><td class="n">${fmt((x.qty||0)*(x.cost||0))}</td><td><button class="sm d" data-di="${i}">حذف</button></td></tr>`).join('')}
@@ -1102,7 +1102,7 @@ async function vRun(raw){const n=vnorm(raw);if(!n)return;VC.last=raw;
  if(has('ليلي','الوضع الداكن','غامق')){document.documentElement.dataset.theme='dark';localStorage.setItem('lj-theme','dark');document.querySelector('[data-thm]')?.click();document.querySelector('[data-thm]')?.click();return vSay('تم تفعيل الوضع الليلي')}
  if(has('نهاري','فاتح')){document.documentElement.dataset.theme='light';localStorage.setItem('lj-theme','light');return vSay('تم تفعيل الوضع النهاري')}
  if(has('قفل','اقفل','قفّل')&&!has('قيد')){return lockNow()}
- if(has('جرد','مخزون')&&has('كاميرا','كامره','صور','تصوير')){await vGo('inventory');invCam();return vSay('وجّه الكاميرا على اسم الصنف')}
+ if(has('جرد','مخزون')&&has('كاميرا','كامره','صور','تصوير')){await vGo('inventory');invCam();return vSay('وجّه الكاميرا على باركود الصنف')}
  if(has('صور','كاميرا','كامره','تصوير')){camScan();return vSay('وجّه الكاميرا على الفاتورة')}
  if(has('فاتوره','فاتورة')){const ov=modal(`<h3>قيد من فاتورة</h3><p class="st">اختر صورة أو PDF الفاتورة، والبرنامج يقرأها ويجهز القيد.</p><div class="bar"><button class="p" id="vpick">اختيار الفاتورة / تصوير</button><button id="vx">إلغاء</button></div>`);
   ov.querySelector('#vpick').onclick=()=>{ov.remove();pickInvoice()};ov.querySelector('#vx').onclick=()=>ov.remove();return vSay('اختر الفاتورة')}
@@ -1366,52 +1366,39 @@ function visVec(src,sx,sy,sw,sh){const N=32,c=document.createElement('canvas');c
  return [...nz(hue).map(v=>v*1.2),...nz(val).map(v=>v*.5),...lum.map(v=>(v-m)/sd/8),...nz(eo)].map(v=>Math.round(v*1000)/1000)}
 const vcos=(a,b)=>{let s=0,p=0,q=0;for(let i=0;i<a.length;i++){s+=a[i]*b[i];p+=a[i]*a[i];q+=b[i]*b[i]}return s/Math.sqrt(p*q||1)};
 function visMatch(v,k=5){return S.inventory.map((x,i)=>({i,x,s:Math.max(0,...(x.vis||[]).map(w=>w.length===v.length?vcos(v,w):0))})).filter(r=>r.s>.80).sort((a,b)=>b.s-a.s).slice(0,k)}
-async function invCam(){const ov=modal(`<h3>جرد بالكاميرا</h3><div class="camv" style="aspect-ratio:4/3"><video id="ic_v" playsinline autoplay muted></video><div class="camf" style="inset:18% 12%"></div><p id="ic_s">وجّه الكاميرا على الصنف: باركود، أو الاسم، أو شكل المنتج…</p></div>
- <div class="icmodes"><span id="ic_m1">▮▮ باركود</span><span id="ic_m2">أ اسم</span><span id="ic_m3">◉ شكل</span></div>
- <div style="display:flex;gap:8px;margin-top:8px"><input id="ic_q" placeholder="أو اكتب جزء من اسم الصنف" style="flex:1"><button class="p" id="ic_r">تعرّف الآن</button></div>
- <div id="ic_l" class="aplist" style="margin-top:8px;max-height:30vh"></div><div class="bar" style="margin-top:10px"><label style="flex-direction:row;display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="ic_a" checked style="min-height:auto"> تلقائي</label><button id="ic_x">إغلاق</button></div>`);
- const v=ov.querySelector('#ic_v'),st=ov.querySelector('#ic_s'),l=ov.querySelector('#ic_l'),q=ov.querySelector('#ic_q'),auto=ov.querySelector('#ic_a');let stream=null,alive=true,busy=false,bbusy=false,lastTxt='',lastBc='',lastVis=null,t=null,bt=null,hold=false;
- const lit=(id,on)=>ov.querySelector(id).classList.toggle('on',!!on);
- const stop=()=>{alive=false;clearTimeout(t);clearTimeout(bt);stream?.getTracks().forEach(k=>k.stop())};ov.querySelector('#ic_x').onclick=()=>{stop();ov.remove();route()};
+async function invCam(){/* lj-invbc: جرد بالباركود فقط */
+ const ov=modal(`<h3>جرد بالباركود</h3><div class="camv" style="aspect-ratio:4/3"><video id="ic_v" playsinline autoplay muted></video><div class="camf" style="inset:30% 8%"></div><p id="ic_s">وجّه الكاميرا على باركود الصنف…</p></div>
+ <div style="display:flex;gap:8px;margin-top:8px"><input id="ic_q" inputmode="numeric" dir="ltr" placeholder="أو اكتب رقم الباركود" style="flex:1"><button class="p" id="ic_r">بحث</button></div>
+ <div id="ic_l" style="margin-top:8px"></div><div class="bar" style="margin-top:10px"><button id="ic_x">إغلاق</button></div>`);
+ const v=ov.querySelector('#ic_v'),st=ov.querySelector('#ic_s'),l=ov.querySelector('#ic_l'),q=ov.querySelector('#ic_q');let stream=null,alive=true,bbusy=false,bt=null,hold=false,cool='',coolT=0;
+ const stop=()=>{alive=false;clearTimeout(bt);stream?.getTracks().forEach(k=>k.stop())};ov.querySelector('#ic_x').onclick=()=>{stop();ov.remove();route()};
  new MutationObserver((m,o)=>{if(!ov.isConnected){stop();o.disconnect()}}).observe(document.getElementById('layer'),{childList:true});
  const fmtQ=n=>+n%1?(+n).toFixed(2):String(+n);
- const tag={bc:'باركود',name:'بالاسم',vis:'بالشكل'};
- const show=(rs,txt)=>{l.innerHTML=rs.length?rs.map(r=>`<button class="apit" data-ii="${r.i}">${r.x.img?`<img class="apimg" src="${r.x.img}">`:''}<b>${esc(r.x.code??'')}</b><span>${esc(r.x.name)}${r.by?` <small class="ictag">${tag[r.by]}${r.by==='vis'?' '+Math.round(r.s*100)+'%':''}</small>`:''}</span><em>${r.x.qty?fmtQ(r.x.qty)+' '+esc(r.x.unit||''):'—'}</em></button>`).join(''):`<p class="st">ما لقيت صنف شبيه${txt?' لـ "'+esc(txt.slice(0,40))+'"':''}. قرّب الكاميرا أو اكتب الاسم، وأول ما تختار الصنف هحفظ شكله وباركوده للمرة الجاية.</p>`};
- const merge=(...lists)=>{const m=new Map();for(const [by,w,rs] of lists)for(const r of rs){const sc=r.s*w,o=m.get(r.i);if(!o||sc>o.sc)m.set(r.i,{...r,by,sc:(o?o.sc*.3:0)+sc})}return [...m.values()].sort((a,b)=>b.sc-a.sc).slice(0,6)};
- q.oninput=()=>{hold=!!q.value.trim();show(q.value.trim()?invMatch(q.value).map(r=>({...r,by:'name'})):[],q.value)};
- l.onclick=e=>{const b=e.target.closest('[data-ii]');if(b)askQty(+b.dataset.ii)};
- const crop=()=>{const W=v.videoWidth,H=v.videoHeight;return [W*.12,H*.18,W*.76,H*.64]};
- const askQty=i=>{hold=true;const x=S.inventory[i];const learnBc=lastBc&&x.bc!==lastBc,vis=lastVis;const o2=modal(`${x.img?`<img src="${x.img}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 6px">`:''}<h3>${esc(x.name)}</h3><p class="st">${esc(x.cat||'')} · الكمية الحالية: <b>${fmtQ(x.qty||0)} ${esc(x.unit||'')}</b>${learnBc?`<br>سيتم ربط الباركود <b dir="ltr">${esc(lastBc)}</b> بهذا الصنف`:''}</p>
+ const find=code=>S.inventory.findIndex(x=>String(x.bc||'')===code||String(x.code)===code);
+ const askQty=(i,code)=>{hold=true;const x=S.inventory[i];const o2=modal(`${x.img?`<img src="${x.img}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 6px">`:''}<h3>${esc(x.name)}</h3><p class="st"><span dir="ltr">${esc(code)}</span> · الكمية الحالية: <b>${fmtQ(x.qty||0)} ${esc(x.unit||'')}</b></p>
   <input id="qq" inputmode="decimal" placeholder="الكمية" style="width:100%;font-size:26px;text-align:center;min-height:56px"><div class="bar" style="margin-top:12px"><button class="p" id="q_set">تسجيل الكمية</button><button id="q_add">إضافة على الموجود</button><button id="q_x">رجوع</button></div>`);
   const qq=o2.querySelector('#qq');setTimeout(()=>qq.focus(),100);
+  const fin=()=>{o2.remove();l.innerHTML='';q.value='';cool=code;coolT=Date.now();hold=false;st.textContent='وجّه الكاميرا على باركود الصنف التالي…'};
   const done=async add=>{const n=num(qq.value);if(qq.value.trim()===''){toast('اكتب الكمية');return}x.qty=r2((add?(+x.qty||0):0)+n);
-   if(lastTxt){const AL=Object.assign({},S.settings.invAlias);for(const w of vtok(lastTxt).filter(w=>w.length>2).slice(0,6))AL[w]=x.code;S.settings.invAlias=AL;saveSettings()}
-   if(learnBc){S.inventory.forEach(y=>{if(y!==x&&y.bc===lastBc)delete y.bc});x.bc=lastBc}
-   if(vis){const V=(x.vis||[]).filter(w=>w.length===vis.length);if(!V.some(w=>vcos(w,vis)>.985))V.push(vis);x.vis=V.slice(-6)}
-   await saveCfg('inventory');o2.remove();toast('تم: '+x.name+' = '+fmtQ(x.qty)+' '+(x.unit||''));q.value='';l.innerHTML='';lastTxt='';lastBc='';lastVis=null;hold=false;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}};
-  o2.querySelector('#q_set').onclick=()=>done(false);o2.querySelector('#q_add').onclick=()=>done(true);qq.onkeydown=e=>{if(e.key==='Enter')done(false)};o2.querySelector('#q_x').onclick=()=>{o2.remove();hold=false}};
- const frame=()=>{const W=v.videoWidth,H=v.videoHeight;const c=document.createElement('canvas');const sx=W*.08,sy=H*.28,sw=W*.84,sh=H*.44,k=Math.min(1.6,1400/sw);c.width=sw*k|0;c.height=sh*k|0;const cx=c.getContext('2d');cx.filter='grayscale(1) contrast(1.5)';cx.drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return c};
- /* 1) باركود: سريع ومستمر */
+   await saveCfg('inventory');toast('تم: '+x.name+' = '+fmtQ(x.qty)+' '+(x.unit||''));if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}fin()};
+  o2.querySelector('#q_set').onclick=()=>done(false);o2.querySelector('#q_add').onclick=()=>done(true);qq.onkeydown=e=>{if(e.key==='Enter')done(false)};o2.querySelector('#q_x').onclick=fin};
+ const unknown=code=>{hold=true;st.textContent='باركود غير مسجل: '+code;
+  l.innerHTML=`<p class="st">الباركود <b dir="ltr">${esc(code)}</b> مش مربوط بأي صنف. سجّله من زر "باركود الأصناف" أو اربطه الآن.</p><div class="bar"><button class="p" id="ic_lk">ربط بصنف</button><button id="ic_go">تجاهل</button></div>`;
+  l.querySelector('#ic_go').onclick=()=>{l.innerHTML='';cool=code;coolT=Date.now();hold=false;st.textContent='وجّه الكاميرا على باركود الصنف…'};
+  l.querySelector('#ic_lk').onclick=()=>{const o3=modal(`<h3>ربط الباركود <span dir="ltr">${esc(code)}</span></h3><input id="lk_q" placeholder="ابحث عن الصنف" style="width:100%"><div id="lk_l" class="aplist" style="margin-top:8px;max-height:45vh"></div><div class="bar" style="margin-top:10px"><button id="lk_x">رجوع</button></div>`);
+   const lq=o3.querySelector('#lk_q'),ll=o3.querySelector('#lk_l');
+   const ren=()=>{const t=vnorm(lq.value||'');ll.innerHTML=S.inventory.map((x,i)=>({x,i})).filter(r=>!t||vnorm(r.x.name+' '+(r.x.code||'')).includes(t)).slice(0,40).map(r=>`<button class="apit" data-ii="${r.i}"><b>${esc(r.x.code??'')}</b><span>${esc(r.x.name)}</span><em>${r.x.bc?'<small dir="ltr">'+esc(r.x.bc)+'</small>':''}</em></button>`).join('')};
+   lq.oninput=ren;ren();o3.querySelector('#lk_x').onclick=()=>o3.remove();
+   ll.onclick=async e=>{const b=e.target.closest('[data-ii]');if(!b)return;const x=S.inventory[+b.dataset.ii];S.inventory.forEach(y=>{if(y!==x&&String(y.bc||'')===code)delete y.bc});x.bc=code;await saveCfg('inventory');o3.remove();l.innerHTML='';askQty(+b.dataset.ii,code)}}};
+ const got=code=>{code=String(code||'').trim();if(!code)return;const i=find(code);if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+  if(i>=0){st.textContent=code+' ← '+S.inventory[i].name;askQty(i,code)}else unknown(code)};
+ q.onkeydown=e=>{if(e.key==='Enter')got(q.value)};ov.querySelector('#ic_r').onclick=()=>got(q.value);
  const bloop=async()=>{if(!alive)return;if(!bbusy&&!hold&&v.videoWidth&&!document.querySelector('#qq')){bbusy=true;try{const rd=await bcReader();const c=document.createElement('canvas'),W=v.videoWidth,H=v.videoHeight,k=Math.min(1,1280/W);c.width=W*k|0;c.height=H*k|0;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-   const code=(await rd(c)||'').trim();if(code){lit('#ic_m1',1);lastBc=code;const i=S.inventory.findIndex(x=>x.bc===code||String(x.code)===code);
-    if(i>=0){st.textContent='باركود: '+code+' ← '+S.inventory[i].name;lastVis=visVec(v,...crop());if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}askQty(i)}
-    else{st.textContent='باركود جديد '+code+': اختار الصنف من القائمة وهحفظه له';hold=true;readAll(true)}}}catch(e){}finally{bbusy=false}}
-  bt=setTimeout(bloop,450)};
- /* 2) الاسم + 3) الشكل */
- const readAll=async manual=>{if(busy||!alive||!v.videoWidth)return;if(hold&&!manual)return;busy=true;try{
-   const vv=visVec(v,...crop());lastVis=vv;const vr=visMatch(vv);lit('#ic_m3',vr.length);
-   if(vr.length&&!manual&&vr[0].s>.95&&(!vr[1]||vr[0].s-vr[1].s>.02))show(vr.map(r=>({...r,by:'vis'})));
-   const w=await ocrWorker(s=>st.textContent=s);const {data}=await w.recognize(frame());
-   const txt=(data.text||'').replace(/\s+/g,' ').trim();let nr=[];if(txt.length>2){lastTxt=txt;nr=invMatch(txt)}lit('#ic_m2',nr.length);
-   const rs=merge(['name',1,nr],['vis',1.6,vr.map(r=>({...r,s:(r.s-.8)*5}))]);
-   st.textContent=txt.length>2?'قريت: '+txt.slice(0,50):vr.length?'لقيت أصناف شكلها قريب':'وجّه الكاميرا على الصنف…';
-   if(rs.length||manual)show(rs,txt)}
-  catch(e){st.textContent='تعذر التعرّف: '+(e.message||e)}finally{busy=false}};
- ov.querySelector('#ic_r').onclick=()=>{hold=false;q.value='';readAll(true)};
+   const code=(await rd(c)||'').trim();if(code&&!(code===cool&&Date.now()-coolT<2500))got(code)}catch(e){}finally{bbusy=false}}
+  bt=setTimeout(bloop,300)};
  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});v.srcObject=stream;await v.play().catch(()=>{})}
- catch(e){st.textContent=e.name==='NotAllowedError'?'اسمح للبرنامج باستخدام الكاميرا من إعدادات المتصفح.':'الكاميرا غير متاحة هنا. اكتب اسم الصنف في الخانة.';return}
- bcReader().catch(()=>{});bloop();
- const loop=()=>{if(!alive)return;if(auto.checked&&!document.querySelector('#qq'))readAll(false);t=setTimeout(loop,2200)};ocrWorker(s=>st.textContent=s).then(()=>{st.textContent='وجّه الكاميرا على الصنف: باركود، أو الاسم، أو شكل المنتج…';loop()}).catch(e=>{st.textContent='قارئ الأسماء ما اشتغل، الباركود والشكل شغالين.';loop()})}
+ catch(e){st.textContent=e.name==='NotAllowedError'?'اسمح للبرنامج باستخدام الكاميرا من إعدادات المتصفح.':'الكاميرا غير متاحة هنا. اكتب رقم الباركود في الخانة.';return}
+ bcReader().then(()=>{if(alive)st.textContent='وجّه الكاميرا على باركود الصنف…'}).catch(()=>{st.textContent='قارئ الباركود ما اشتغل. اكتب الرقم في الخانة.'});bloop()}
 document.addEventListener('click',e=>{if(e.target.closest('#invCam')){e.preventDefault();invCam()}});
 window.invCam=invCam;window.invMatch=invMatch;
 /* ============ دليل الحسابات المعياري وترقيم القيود ============ */
@@ -1520,7 +1507,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.5.1';
+const LJ_VER='2.5.2';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
