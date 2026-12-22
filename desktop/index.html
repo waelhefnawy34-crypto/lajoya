@@ -1609,7 +1609,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.8.4';
+const LJ_VER='2.8.5';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -2890,6 +2890,14 @@ window.ljFoodicsPost=async function(sum,opt){opt=opt||{};const st=set(),d=sum&&s
 window.ljAttachShot=async function(no,dataUrl,name){const e=S.ent.get(+no);if(!e)return {ok:0,err:'no entry'};const m=/^data:([^;]+);base64,(.*)$/.exec(dataUrl||'');if(!m)return {ok:0,err:'bad image'};
  const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const f=new File([u],name||('foodics-'+e.date+'.jpg'),{type:m[1]});
  const it=await attPut(f);const n=Object.assign({},e,{att:[...(e.att||[]),it]});await saveEntry(n);return {ok:1,no:e.no,att:(n.att||[]).length}};
+
+
+/* lj-fxmsg: استقبال مبيعات فودكس + صورة الإثبات من تبويب فودكس كونسول (postMessage) */
+addEventListener('message',async ev=>{if(ev.origin!=='https://console.foodics.com'||!ev.data||!ev.data.ljFx)return;const src=ev.source,reply=x=>{try{src.postMessage(Object.assign({ljFxAck:1},x),ev.origin)}catch(_){}};
+ if(ev.data.ping){const ready=typeof CL!=='undefined'&&CL.user&&S.ent.size>0;return reply({ready:!!ready})}
+ try{const t0=Date.now();while(!(typeof CL!=='undefined'&&CL.user&&S.ent.size>0)){if(Date.now()-t0>90000)throw new Error('lajoya not ready');await new Promise(r=>setTimeout(r,1000))}
+  const out=[];for(const it of (ev.data.items||[])){let r=await ljFoodicsPost(it.sum,{force:!!it.force});if(r.no&&it.shot&&!r.conflict){const e=S.ent.get(r.no);const nm='foodics-payments-'+it.sum.day+'.jpg';if(!(e.att||[]).some(a=>a.n===nm)){const a=await ljAttachShot(r.no,it.shot,nm);r.att=a.ok?1:a.err}else r.att='exists'}out.push(r)}
+  await new Promise(r=>setTimeout(r,4000));try{await clSync()}catch(_){}reply({ok:1,out})}catch(e){reply({ok:0,error:String(e.message||e)})}});
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
