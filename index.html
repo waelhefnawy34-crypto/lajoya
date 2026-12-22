@@ -296,6 +296,46 @@ body[data-pg=shifts] #sb input[type=date]{width:140px}
 .srx .n{margin-inline-start:auto;font-variant-numeric:tabular-nums}.srx:hover{background:var(--ld6)}
 .fcsvg text{font-family:inherit}#fcr{accent-color:var(--ld8)}.fcsvg{direction:ltr;width:100%;height:auto;background:var(--ld9);border-radius:12px;margin:10px 0}
 @media(max-width:700px){.aig{grid-template-columns:1fr}.srb{padding:4px 8px}}
+
+/* lj-theme2: شكل أهدى ومريح للعين */
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/plex-arabic-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/plex-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/plex-arabic-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/plex-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/plex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root[data-theme=light]{--g1:#fbf8f4;--g2:#f4ede5;--ld5:#ece2d7;--ld16:#fffdfb;--ld6:#fbf7f2;--ld3:#2e241d;--ld4:#7d6d60}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--g1:#fbf8f4;--g2:#f4ede5;--ld5:#ece2d7;--ld16:#fffdfb;--ld6:#fbf7f2;--ld3:#2e241d;--ld4:#7d6d60}}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:15px;line-height:1.7;letter-spacing:0}
+h2,h3,h4,b,strong{font-weight:600}
+.card,.kpi{border-radius:16px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 20px rgba(60,40,20,.05)}
+button{border-radius:11px;font-family:inherit}
+input,select,textarea{font-family:inherit;border-radius:10px}
+td{padding:10px 12px}
+tbody tr:hover td{background:var(--ld6)}
+td.dt{white-space:nowrap}
+th{font-weight:600;letter-spacing:.1px}
+.kpi b{font-weight:600;letter-spacing:-.2px}
+.hero{border-radius:20px}
+nav a{border-radius:11px}
+@media(max-width:700px){
+ header.top{padding-left:0!important}
+ header.top>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+ header.top>div:first-child>h2,header.top>div:first-child>.st{flex-basis:100%}
+ header.top .sm[data-back],header.top .sm[data-thm],header.top .srb,header.top .lgout,header.top .lockb{position:static!important;min-height:36px;padding:5px 10px;font-size:13px}
+ header.top .lockb,header.top .lgout,header.top .srb{font-size:0!important;width:40px;padding:0!important;justify-content:center}
+ header.top .lockb::after{content:'🔒';font-size:16px}
+ header.top .lgout::after{content:'⏻';font-size:17px}
+ header.top .srb::after{content:'🔍';font-size:16px}
+ header.top .lockb{order:5}header.top .lgout{order:4}header.top .srb{order:3}
+ header.top>div:first-child>h2{order:9;margin-top:4px}header.top>div:first-child>.st{order:10}
+ header.top>.bar{gap:6px}
+ .aibox{padding:14px}.aii{font-size:13.5px;padding:9px 10px}
+ td{padding:9px 10px}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -462,7 +502,7 @@ V.dash=()=>{const s=set(),t=today(),m=ym(t),mf=m+'-01',ICN={"dash": "<svg viewBo
  <div class="two"><div class="card"><h3>أكبر المصروفات منذ ${esc(F.from)}</h3><div class="bars">${top.length?top.map(([c,v])=>`<div><span>${nm(c)}</span><i style="width:${v/tmx*100}%"></i><span class="n">${fmt(v)}</span></div>`).join(''):'<p class="empty">لا توجد مصروفات في الفترة</p>'}</div></div>
  <div class="card"><h3>أرصدة النقدية والبنوك</h3><div class="bars">${cash.length?cash.map(([c,v])=>`<div><a href="#" data-led="${c}">${nm(c)}</a><i style="width:${Math.abs(v)/cmx*100}%;${v<0?'background:var(--bad)':''}"></i><span class="n">${fmtS(v)}</span></div>`).join(''):'<p class="empty">لا توجد أرصدة</p>'}</div></div></div>
  <div class="card"><h3>آخر القيود</h3><div class="scroll"><table class="stack"><thead><tr><th>رقم</th><th>التاريخ</th><th>المستند</th><th>البيان</th><th class="n">المبلغ</th></tr></thead><tbody>
- ${[...S.ent.values()].sort((a,b)=>b.no-a.no).slice(0,10).map(e=>`<tr class="click" data-no="${e.no}"><td>${e.no}</td><td>${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${esc(e.memo||e.lines[0]?.m)}</td><td class="n">${fmt(e.lines.reduce((s,l)=>s+l.dr,0))}</td></tr>`).join('')}</tbody></table></div></div>`};
+ ${[...S.ent.values()].sort((a,b)=>b.no-a.no).slice(0,10).map(e=>`<tr class="click" data-no="${e.no}"><td>${e.no}</td><td class="dt">${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${esc(e.memo||e.lines[0]?.m)}</td><td class="n">${fmt(e.lines.reduce((s,l)=>s+l.dr,0))}</td></tr>`).join('')}</tbody></table></div></div>`};
 V.dash.bind=()=>{$('#newE').onclick=()=>openEntry()};
 
 /* شجرة الحسابات */
@@ -500,7 +540,7 @@ V.journal=()=>{let list=[...S.ent.values()].filter(e=>(!F.from||e.lines.some(l=>
  `<div class="bar">${period()}<label>بحث<input id="jq" value="${esc(J.q)}" placeholder="رقم، مستند، بيان"></label><label>حساب<input id="ja" list="acclist" value="${esc(J.acc)}" style="width:240px"></label><label>الترتيب<select id="jso">${[["last","آخر قيد مُدخل أولاً"],["new","الأحدث تاريخاً أولاً"],["old","الأقدم أولاً"]].map(([k,t])=>`<option value="${k}" ${(J.sort||localStorage.getItem("lj-jsort")||"last")===k?"selected":""}>${t}</option>`).join("")}</select></label></div>
  <div class="card scroll"><table><thead><tr><th>رقم</th><th>التاريخ</th><th>المستند</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th>الحالة</th><th></th></tr></thead><tbody>
  ${pg.map(e=>{const d=e.lines.reduce((s,l)=>s+l.dr,0),c=e.lines.reduce((s,l)=>s+l.cr,0),ok=Math.abs(d-c)<0.01,op=J.open.has(e.no);
- return `<tr class="click" data-tg="${e.no}"><td style="white-space:nowrap"><b>${e.ref||e.no}</b>${e.ref?`<div class="st">#${e.no}</div>`:''}</td><td>${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${e.att?.length?'<span class="clip">'+ICON_CLIP+'</span> ':''}${esc(e.memo||e.lines[0]?.m||'')}</td><td class="n">${fmt(d)}</td><td class="n">${fmt(c)}</td><td>${ok?'<span class="tag ok">متوازن</span>':`<span class="tag bad">فرق ${fmt(d-c)}</span>`}</td><td><button class="sm" data-no="${e.no}">تعديل</button></td></tr>`+
+ return `<tr class="click" data-tg="${e.no}"><td style="white-space:nowrap"><b>${e.ref||e.no}</b>${e.ref?`<div class="st">#${e.no}</div>`:''}</td><td class="dt">${esc(e.date)}</td><td>${esc(e.doc)}</td><td>${e.att?.length?'<span class="clip">'+ICON_CLIP+'</span> ':''}${esc(e.memo||e.lines[0]?.m||'')}</td><td class="n">${fmt(d)}</td><td class="n">${fmt(c)}</td><td>${ok?'<span class="tag ok">متوازن</span>':`<span class="tag bad">فرق ${fmt(d-c)}</span>`}</td><td><button class="sm" data-no="${e.no}">تعديل</button></td></tr>`+
  (op?e.lines.map(l=>`<tr><td></td><td class="st">${esc(l.d||'')}</td><td colspan="2">${esc(aname(l.a))}<div class="st">${esc(l.m)}</div></td><td class="n">${fmt(l.dr)}</td><td class="n">${fmt(l.cr)}</td><td colspan="2"></td></tr>`).join(''):'')}).join('')}
  </tbody></table></div><div class="bar"><button id="pv" ${J.page?'':'disabled'}>السابق</button><span class="st">صفحة ${J.page+1} من ${pages||1}</span><button id="nx" ${J.page<pages-1?'':'disabled'}>التالي</button></div>`};
 V.journal.bind=()=>{$('#newE').onclick=()=>openEntry();bindPeriod(route);
@@ -516,7 +556,7 @@ V.ledger=()=>{const c=L.acc;const a=A.get(c);const ob=a?bal(c,null,dstr(dnum(F.f
  `<div class="bar"><label>الحساب<input id="la" readonly value="${esc(c?accVal(c):'')}" placeholder="اضغط لاختيار الحساب" style="width:300px"></label>${period()}<button id="lvoice" class="p" title="قول اسم الحساب والمدة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> بالصوت</button></div>
  <div class="card scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>القيد</th><th>المستند</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead><tbody>
  <tr class="sec"><td colspan="6">رصيد أول المدة</td><td class="n">${fmtS(ob)}</td></tr>
- ${rows.map(l=>{run+=l.dr-l.cr;td+=l.dr;tc+=l.cr;return `<tr class="click" data-no="${l.no}"><td>${esc(l.d)}</td><td>${l.ref||l.no}</td><td>${esc(l.doc)}</td><td>${esc(l.m)}</td><td class="n">${fmt(l.dr)}</td><td class="n">${fmt(l.cr)}</td><td class="n">${fmtS(run)}</td></tr>`}).join('')}
+ ${rows.map(l=>{run+=l.dr-l.cr;td+=l.dr;tc+=l.cr;return `<tr class="click" data-no="${l.no}"><td class="dt">${esc(l.d)}</td><td>${l.ref||l.no}</td><td>${esc(l.doc)}</td><td>${esc(l.m)}</td><td class="n">${fmt(l.dr)}</td><td class="n">${fmt(l.cr)}</td><td class="n">${fmtS(run)}</td></tr>`}).join('')}
  <tr class="tot"><td colspan="4">الإجمالي (${rows.length} حركة)</td><td class="n">${fmt(td)}</td><td class="n">${fmt(tc)}</td><td class="n">${fmtS(run)}</td></tr></tbody></table></div>
  <p class="st">الرصيد الموجب مدين والرصيد بين قوسين دائن.</p>`};
 V.ledger.bind=()=>{bindPeriod(route);$('#la').onchange=e=>{const c=parseAcc(e.target.value);if(c){L.acc=c;route()}};
@@ -688,7 +728,7 @@ V.shifts=()=>{let rows=S.shifts.slice().sort((a,b)=>a.date<b.date?-1:1);if(SH.m)
  <div class="kpis"><div class="kpi"><span>إجمالي المبيعات (Foodics)</span><b>${fmt(sales)}</b></div><div class="kpi"><span>إجمالي العجز</span><b class="neg">${fmt(sh)}</b></div><div class="kpi"><span>إجمالي الفائض</span><b>${fmt(ov)}</b></div><div class="kpi"><span>صافي الفرق</span><b>${fmtS(ov-sh)}</b></div></div>
  <div class="card scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الكاشير</th><th class="n">كاش Foodics</th><th class="n">شبكة Foodics</th><th>الكاش المعدود</th><th>موازين الشبكة</th><th class="n">فرق الكاش</th><th class="n">فرق الشبكة</th><th>المحول للبنك</th><th>تاريخ البنك</th><th class="n">عمولة البنك</th><th>القيود</th><th></th></tr></thead><tbody id="sb">
  ${rows.map(s=>{const c=shCalc(s),i=S.shifts.indexOf(s);const cl=v=>v==null?'—':v<0?`<span class="neg">${fmt(v)} عجز</span>`:v>0?`<span class="good">${fmt(v)} فائض</span>`:'<span class="good">مطابق</span>';
- return `<tr data-i="${i}" class="${_dif(s)?'shdiff':_need(s)?'shneed':''}"><td>${esc(s.date)}</td><td>${esc(s.cashier||'')}</td><td class="n">${fmt(s.cash)}</td><td class="n">${fmt(s.net)}</td>
+ return `<tr data-i="${i}" class="${_dif(s)?'shdiff':_need(s)?'shneed':''}"><td class="dt">${esc(s.date)}</td><td>${esc(s.cashier||'')}</td><td class="n">${fmt(s.cash)}</td><td class="n">${fmt(s.net)}</td>
  <td><div class="shfld"><input class="ci" data-f="cashAct" inputmode="decimal" value="${s.cashAct==null?'':r2(s.cashAct)}" style="width:95px"><button class="sm shab" data-shcs="${i}" title="جلب الكاش المعدود ومرفقاته من قيود إيراد الكاش">💵</button><button class="sm shab" data-shatt="${i}" data-k="cash" title="مرفق سند الكاش">📎${(s.att||[]).filter(a=>a.k==='cash').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='cash').length}</span>`:''}</button></div></td><td><div class="shfld"><input class="ci" data-f="netAct" inputmode="decimal" value="${s.netAct==null?'':r2(s.netAct)}" style="width:95px"><button class="sm shab" data-shatt="${i}" data-k="net" title="مرفق الموازنة">📎${(s.att||[]).filter(a=>a.k==='net').length?`<span class="cnt">${(s.att||[]).filter(a=>a.k==='net').length}</span>`:''}</button></div></td>
  <td class="n">${cl(c.dc)}</td><td class="n">${cl(c.dn)}</td><td><div class="shfld"><input class="ci" data-f="bank" inputmode="decimal" value="${s.bank==null?'':r2(s.bank)}" style="width:95px"><button class="sm shab" data-shbk="${i}" title="جمع تحويلات الشبكة اللي نزلت البنك (تاريخ البنك = اليوم التالي)">🏦</button></div></td><td><input class="ci" data-f="bankDate" type="date" value="${esc(s.bankDate||'')}"></td>
  <td class="n">${c.fee==null?'—':fmtS(c.fee)}</td><td>${s.je?`<a href="#journal" data-no="${s.je}">مبيعات ${s.je}</a>`:`<button class="sm" data-sale="${i}">قيد المبيعات</button>`}
@@ -1529,7 +1569,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.6.0';
+const LJ_VER='2.6.1';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -1957,7 +1997,7 @@ V.collect=()=>{if(!CO.d)CO.d=today();const s=coRow(CO.d,false);const br=(s&&s.co
  <div class="card"><h3 style="margin:0 0 8px">ملخص اليوم ${CO.d}</h3><div class="kpis"><div class="kpi"><span>الكاش المحصل</span><b>${tc==null?'—':fmt(tc)}</b></div><div class="kpi"><span>الشبكة المحصلة (مدى)</span><b>${tm==null?'—':fmt(tm)}</b></div>${s?`<div class="kpi"><span>في مطابقة الشفت</span><b>كاش ${s.cashAct==null?'—':fmt(s.cashAct)} · شبكة ${s.netAct==null?'—':fmt(s.netAct)}</b></div>`:''}</div>
  ${coAdmin()?`<div class="bar"><button class="p" id="coTo" ${tc==null&&tm==null?'disabled':''}>⇦ نقل الكاش والشبكة إلى مطابقة الشفتات</button></div>`:''}
  <p class="st">الكاشير يعبّي "المبلغ الفعلي" ويوقع، بعدها المحصل يعبّي المبلغ اللي استلمه ويوقع. الفرق = المحصل − الفعلي. ترحيل الفروق لحساب وسيط عجز وفائض يكون بعد الاعتماد.</p></div>
- ${recent.length?`<div class="card"><h3 style="margin:0 0 8px">آخر النماذج</h3><div class="scroll"><table><thead><tr><th>التاريخ</th><th>الصباحي</th><th>المسائي</th><th></th></tr></thead><tbody>${recent.map(x=>`<tr><td>${x.date}</td><td>${x.col.m?coSt(x.col.m):'—'}</td><td>${x.col.e?coSt(x.col.e):'—'}</td><td><button class="sm" data-cod="${x.date}">فتح</button></td></tr>`).join('')}</tbody></table></div></div>`:''}`};
+ ${recent.length?`<div class="card"><h3 style="margin:0 0 8px">آخر النماذج</h3><div class="scroll"><table><thead><tr><th>التاريخ</th><th>الصباحي</th><th>المسائي</th><th></th></tr></thead><tbody>${recent.map(x=>`<tr><td class="dt">${x.date}</td><td>${x.col.m?coSt(x.col.m):'—'}</td><td>${x.col.e?coSt(x.col.e):'—'}</td><td><button class="sm" data-cod="${x.date}">فتح</button></td></tr>`).join('')}</tbody></table></div></div>`:''}`};
 async function coSave(){await saveCfg('shifts')}
 function coSign(cb){const ov=modal(`<h3>التوقيع الإلكتروني</h3><p class="st">وقّع بإصبعك أو بالماوس داخل المربع</p><canvas id="sgc" width="640" height="240" style="width:100%;max-width:640px;height:auto;aspect-ratio:8/3;background:#fff;border:1px dashed var(--line,#ccc);border-radius:12px;touch-action:none"></canvas><div class="bar" style="margin-top:10px"><button class="p" id="sgo">اعتماد التوقيع</button><button id="sgx">مسح</button></div>`);
  const c=ov.querySelector('#sgc'),g=c.getContext('2d');g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1b1b3a';let dn=false,any=false;const P=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
@@ -2039,7 +2079,7 @@ async function ledPdf(mode){const D=ledData();if(!D)return toast('اختر ال�
   ${pi===0?`<div class="ldk"><div><small>رصيد أول المدة</small><b>${sgn(D.ob)}</b></div><div><small>إجمالي المدين</small><b>${fmt(D.td)}</b></div><div><small>إجمالي الدائن</small><b>${fmt(D.tc)}</b></div><div class="hl"><small>رصيد آخر المدة</small><b>${sgn(D.cb)}</b></div><div><small>عدد الحركات</small><b>${D.n}</b></div></div>`:''}
   <table><thead><tr><th style="width:74px">التاريخ</th><th style="width:70px">القيد</th><th style="width:80px">المستند</th><th>البيان</th><th style="width:84px">مدين</th><th style="width:84px">دائن</th><th style="width:96px">الرصيد</th></tr></thead><tbody>
   ${pi===0?`<tr class="sec"><td colspan="6">رصيد أول المدة</td><td class="n">${fmtS(D.ob)}</td></tr>`:''}
-  ${ch.map(l=>`<tr><td>${esc(l.d)}</td><td>${esc(String(l.ref||l.no))}</td><td>${esc(l.doc||'')}</td><td class="lm">${esc((l.m||'').slice(0,90))}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td><td class="n">${fmtS(l.run)}</td></tr>`).join('')}
+  ${ch.map(l=>`<tr><td class="dt">${esc(l.d)}</td><td>${esc(String(l.ref||l.no))}</td><td>${esc(l.doc||'')}</td><td class="lm">${esc((l.m||'').slice(0,90))}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td><td class="n">${fmtS(l.run)}</td></tr>`).join('')}
   ${last?`<tr class="tot"><td colspan="4">الإجمالي (${D.n} حركة)</td><td class="n">${fmt(D.td)}</td><td class="n">${fmt(D.tc)}</td><td class="n">${fmtS(D.cb)}</td></tr>`:''}</tbody></table>
   ${last?`<p class="ldn">الرصيد الموجب مدين، والرصيد بين قوسين دائن.</p><div class="sig"><div>المحاسب<i></i></div><div>المراجع<i></i></div><div>المدير المالي<i></i></div></div>`:''}
   <div class="ldf"><span>${esc(co)} · نظام حسابات لاجويا</span><span>صفحة ${pi+1} من ${N}</span></div>`;box.append(pg);pages.push(pg)});
@@ -2212,7 +2252,7 @@ V.vat=()=>{const qs=[1,2,3,4],q=VT.q,y=VT.y;const from=VT.from||(y+'-'+String((q
  <tr class="tot"><td>14. صافي الضريبة المستحقة</td><td></td><td></td><td class="n">${fmtS(D.net)}</td></tr></tbody></table></div>
  <p class="st">المبالغ بدون ضريبة محسوبة من الضريبة ÷ ${D.rate*100}%. التصنيف تلقائي من الحساب المقابل في القيد. راجع الأرقام مع بوابة الهيئة قبل التقديم.</p></div>
  <div class="card"><h3 style="margin:0 0 8px">حسب الشهر</h3><div class="scroll"><table><thead><tr><th>الشهر</th><th class="n">مخرجات</th><th class="n">مدخلات</th><th class="n">الصافي</th></tr></thead><tbody>${Object.keys(D.M).sort().map(m=>{const x=D.M[m];return `<tr><td>${m}</td><td class="n">${fmt(x.o)}</td><td class="n">${fmt(x.i)}</td><td class="n">${fmtS(x.o-x.i)}</td></tr>`}).join('')||'<tr><td colspan="4" class="st">لا توجد حركات ضريبة في الفترة</td></tr>'}</tbody></table></div></div>
- <div class="card"><h3 style="margin:0 0 8px">تفاصيل الحركات (${D.rows.length})</h3><div class="scroll"><table><thead><tr><th>القيد</th><th>التاريخ</th><th>النوع</th><th>البيان</th><th class="n">مخرجات</th><th class="n">مدخلات</th></tr></thead><tbody>${D.rows.sort((a,b)=>a.d<b.d?-1:1).map(r=>`<tr class="click" data-no="${r.no}"><td>${r.no}</td><td>${r.d}</td><td>${VCL[r.c]}</td><td>${esc(r.m.slice(0,70))}</td><td class="n">${fmt(r.o)}</td><td class="n">${fmt(r.i)}</td></tr>`).join('')}</tbody></table></div></div>`};
+ <div class="card"><h3 style="margin:0 0 8px">تفاصيل الحركات (${D.rows.length})</h3><div class="scroll"><table><thead><tr><th>القيد</th><th>التاريخ</th><th>النوع</th><th>البيان</th><th class="n">مخرجات</th><th class="n">مدخلات</th></tr></thead><tbody>${D.rows.sort((a,b)=>a.d<b.d?-1:1).map(r=>`<tr class="click" data-no="${r.no}"><td>${r.no}</td><td class="dt">${r.d}</td><td>${VCL[r.c]}</td><td>${esc(r.m.slice(0,70))}</td><td class="n">${fmt(r.o)}</td><td class="n">${fmt(r.i)}</td></tr>`).join('')}</tbody></table></div></div>`};
 V.vat.bind=()=>{$('#vy').onchange=e=>{VT.y=e.target.value;VT.from=VT.to=null;route()};document.querySelectorAll('[data-vq]').forEach(b=>b.onclick=()=>{VT.q=+b.dataset.vq;VT.from=VT.to=null;route()});
  $('#vf').onchange=$('#vt').onchange=()=>{VT.from=$('#vf').value;VT.to=$('#vt').value;route()}};
 
@@ -2557,7 +2597,7 @@ V.fc=()=>{const D=fcData();const W=760,Hh=220,vs=[D.start,...D.days.map(x=>x.b)]
  `<div class="kpis"><div class="kpi"><span>الكاش والبنوك دلوقتي</span><b>${fmtS(D.start)}</b></div><div class="kpi"><span>متوسط الداخل يومياً</span><b>${fmtS(D.ai)}</b></div><div class="kpi"><span>متوسط الخارج يومياً</span><b>${fmtS(D.ao)}</b></div><div class="kpi"><span>المتوقع بعد 30 يوم</span><b>${fmtS(D.end)}</b></div><div class="kpi"><span>أقل رصيد متوقع</span><b>${fmtS(D.lo)}</b><small class="st">${D.loD}</small></div></div>
  <div class="card"><div class="bar" style="align-items:center"><b>ماذا لو؟</b><label style="flex:1;min-width:220px">تغيّر المبيعات <b id="fcp">${AIX.pct>0?'+':''}${AIX.pct}%</b><input type="range" id="fcr" min="-50" max="50" step="5" value="${AIX.pct}" style="width:100%"></label></div>
  <svg viewBox="0 0 ${W} ${Hh}" class="fcsvg">${mn<0&&mx>0?`<line x1="20" x2="${W-20}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ld11)" stroke-dasharray="4 4"/>`:''}<text x="${X(0)}" y="${Y(D.start)+24}" text-anchor="end" font-size="13" fill="var(--ld4)">اليوم ${fmt(D.start)}</text><text x="${X(30)}" y="${Y(D.end)-10}" text-anchor="start" font-size="13" font-weight="700" fill="var(--ld8)">بعد 30 يوم ${fmt(D.end)}</text><polyline points="${pts}" fill="none" stroke="var(--ld8)" stroke-width="3" stroke-linejoin="round"/>${D.days.map((x,i)=>x.note?`<circle cx="${X(i+1)}" cy="${Y(x.b)}" r="5" fill="var(--ld11)"><title>${x.note}</title></circle>`:'').join('')}</svg>
- <table><thead><tr><th>بعد</th><th>التاريخ</th><th>الرصيد المتوقع</th></tr></thead><tbody>${wk.map((x,i)=>`<tr><td>${[7,14,21,30][i]} يوم</td><td>${x.d}</td><td class="n">${fmtS(x.b)}</td></tr>`).join('')}</tbody></table>
+ <table><thead><tr><th>بعد</th><th>التاريخ</th><th>الرصيد المتوقع</th></tr></thead><tbody>${wk.map((x,i)=>`<tr><td>${[7,14,21,30][i]} يوم</td><td class="dt">${x.d}</td><td class="n">${fmtS(x.b)}</td></tr>`).join('')}</tbody></table>
  <p class="st">الحساب: الرصيد الحالي لحسابات النقدية والبنوك + (متوسط المقبوضات − متوسط المدفوعات) لكل يوم. تحويلات المالك (${fmt(D.own)}) والتحويلات بين الصناديق مش داخلة في المتوسط.${D.vb<0?' سداد الضريبة '+fmt(-D.vb)+' محسوب يوم '+D.due+' لو جوه الفترة.':''}</p></div>`};
 V.fc.bind=()=>{const r=document.getElementById('fcr');if(r)r.onchange=r.oninput=()=>{AIX.pct=+r.value;route()}};
 
