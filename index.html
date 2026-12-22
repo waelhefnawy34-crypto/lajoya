@@ -401,6 +401,16 @@ nav a{border-radius:11px}
 .qe .qtile span{font-size:26px}.qe .qtile b{font-size:15px}.qe .qtile small{display:none}.qe .qtile:hover,.qe .qtile.on{border-color:#1f6b47;background:#e7f4ec}
 .qefoot{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;text-align:start}.qefoot .lnk{background:none;border:0;box-shadow:none;color:#1f6b47;font-weight:700;padding:4px 0}
 @media(max-width:700px){.qe .qein{flex-wrap:wrap;flex-direction:row}.qe .qein textarea{flex-basis:100%}.qe .qein .qemic{flex:0 0 64px;width:64px;height:52px}.qe .qein .qego{flex:1 1 0;width:auto;min-width:0;height:52px}.qe .qein textarea{min-height:64px}.qe .qetiles{grid-template-columns:repeat(2,1fr)}.qe .qechips{flex-wrap:nowrap;overflow-x:auto}.qe .chip{flex:none}}
+
+/* lj-qe3 */
+.qe .qemic.on{background:#d93025!important;color:#fff!important;border-color:#d93025!important;font-size:22px}
+.qe .qetip.rec{color:#b3261e;font-weight:600}
+.qe .qetipr{display:flex;justify-content:flex-start;margin:6px 0 -4px}.qe .qeclr{font-size:13px;color:#8a5a00}
+.qe .qeitems{border:1px solid var(--ld8,#cfe7da);border-radius:12px;padding:10px;background:rgba(31,107,71,.04)}.qe .qeil{display:block;margin-bottom:6px}
+.qe .qeitems table{width:100%;border-collapse:collapse}.qe .qeitems th{font-size:12px;text-align:start;color:#5c6f66;padding:2px 4px}
+.qe .qeitems td{padding:3px}.qe .qeitems input{width:100%;padding:8px;border-radius:9px}.qe .qeitems td:nth-child(3){width:110px}.qe .qeitems td:nth-child(4){width:34px}
+.qe .qidel{border:0;background:none;color:#c0392b;font-size:16px;cursor:pointer}
+@media(max-width:700px){.qe .qeitems thead{display:none}.qe .qeitems tr{display:grid;grid-template-columns:1fr 90px 30px;gap:4px;margin-bottom:8px}.qe .qeitems td:nth-child(2){grid-column:1/-1;grid-row:2}.qe .qeitems td:nth-child(3),.qe .qeitems td:nth-child(4){width:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1634,7 +1644,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.8.6';
+const LJ_VER='2.8.7';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -2783,7 +2793,7 @@ function qeParse(txt){const s=set(),w=vnorm(txt).replace(/[٠-٩]/g,d=>'٠١٢٣
  const src=qeSrc(w.replace(/.*\s(من|ب|عن طريق)\s/,' '))||qeSrc(w);
  const stop=/^(دفعت|صرفت|سددت|دفع|صرف|سداد|اشتريت|شراء|مشتريات|ورد|وردت|توريد|ايداع|اودعت|حولت|تحويل|سلفه|عهده|المالك|ضخ|بعت|بيع|مبيعات|ايراد|كاش|نقدي|نقدا|البنك|بنك|الراجحي|الصندوق|شامل|ضريبه|بدون|القيمه|المضافه|امبارح|امس|يوم|الف|ريال|لل|ل|من|الي|علي|في|ب|عن|طريق|حق|فاتوره|مع|و|اجل|الحساب|اللي|ده|دي)$/;
  const amtS=m?m[1].replace(/,/g,''):'';const words=[];for(const x of vtok(w)){if(stop.test(x))continue;if(/^\d/.test(x)){if(x!==amtS)words.push(x);continue}words.push(x);const y=x.replace(/^[لبو](?=...)/,'');if(y!==x&&!stop.test(y))words.push(y)}
- if(/ورد|توريد|ايداع كاش|اودعت/.test(w)&&!/المالك/.test(w)){r.k='dep';r.dr=s.bank;r.cr=qeAcc(/صندوق الرئيسي|الصندوق/)||s.cash}
+ if(/(?:^|\s)(?:وردت|ورت|توريد|ايداع|اودعت)(?:\s|$)|(?:^|\s)ورد\s+(?:\S+\s+){0,3}(?:للبنك|البنك|بالبنك)/.test(w)&&!/المالك/.test(w)){r.k='dep';r.dr=s.bank;r.cr=qeAcc(/صندوق الرئيسي|الصندوق/)||s.cash}
  else if(/المالك|ضخ/.test(w)){r.k='own';r.dr=src||s.bank;r.cr=qeAcc(/جاري المالك|جارى المالك/,['حقوق'])}
  else if(/حولت|تحويل من/.test(w)&&/\sالي\s|\sل/.test(w)){r.k='trf';const p=w.split(/\sالي\s/);r.cr=qeGuessAcc(vtok(p[0]).filter(x=>!stop.test(x)))||src;r.dr=p[1]?qeGuessAcc(vtok(p[1]).filter(x=>!stop.test(x))):null}
  else if(/سلفه|عهده/.test(w)){r.k='adv';r.dr=qeGuessAcc(words,['أصول'])||qeAcc(/سلفه|عهده/);r.cr=src||s.cash}
@@ -2791,7 +2801,11 @@ function qeParse(txt){const s=set(),w=vnorm(txt).replace(/[٠-٩]/g,d=>'٠١٢٣
  else if(/اشتريت|شراء|مشتريات/.test(w)){r.k='pur';r.dr=qeAcc(/^المشتريات$/,['مشتريات'])||qeGuessAcc(['مشتريات']);const sup=qeGuessAcc(words,['التزامات']);r.cr=/اجل|علي الحساب/.test(w)?(sup&&A.get(sup).type==='التزامات متداولة'?sup:qeAcc(/^الموردين$/)):(src||s.cash);if(r.vat==null)r.vat=1}
  else{const g=qeGuessAcc(words,['مصروف','مشتريات']);if(g&&A.get(g).type==='التزامات متداولة'){r.k='pay';r.dr=g}else{r.k='exp';r.dr=g}r.cr=src||s.cash}
  if(r.vat==null)r.vat=0;return r}
-function qeLines(r){const s=set(),a=r2(r.amt);if(!a||!r.dr||!r.cr)return null;const L=[];const vatOn=r.vat&&['exp','pur','inc'].includes(r.k)&&s.vatAcc;
+function qeLines(r){const s=set(),a=r2(r.amt);
+ if(r.items&&r.items.length&&['exp','pur'].includes(r.k)){if(!r.cr||!r.items.length||r.items.some(i=>!i.a||!(i.amt>0)))return null;const vatOn=r.vat&&s.vatAcc;const L=[];let tot=0,vt=0;
+  for(const i of r.items){const x=r2(i.amt),n=vatOn?r2(x/1.15):x;L.push({a:i.a,dr:n,cr:0,m:i.t||r.memo});vt+=x-n;tot+=x}
+  if(vatOn&&r2(vt))L.push({a:s.vatAcc,dr:r2(vt),cr:0,m:'ضريبة القيمة المضافة 15%'});L.push({a:r.cr,dr:0,cr:r2(tot),m:r.memo});return L.map(l=>Object.assign(l,{d:r.date}))}
+ if(!a||!r.dr||!r.cr)return null;const L=[];const vatOn=r.vat&&['exp','pur','inc'].includes(r.k)&&s.vatAcc;
  const net=vatOn?r2(a/1.15):a,v=r2(a-net);
  if(r.k==='inc'){L.push({a:r.dr,dr:a,cr:0,m:r.memo});L.push({a:r.cr,dr:0,cr:net,m:r.memo});if(vatOn)L.push({a:s.vatAcc,dr:0,cr:v,m:'ضريبة القيمة المضافة'})}
  else{L.push({a:r.dr,dr:net,cr:0,m:r.memo});if(vatOn)L.push({a:s.vatAcc,dr:v,cr:0,m:'ضريبة القيمة المضافة 15%'});L.push({a:r.cr,dr:0,cr:a,m:r.memo})}
@@ -2799,20 +2813,30 @@ function qeLines(r){const s=set(),a=r2(r.amt);if(!a||!r.dr||!r.cr)return null;co
 function qeOpen(pre){const ov=modal(`<div class="qe"><h3 class="qeh3"><i></i>✨ إدخال ذكي</h3>
  <p class="qesub">اكتب العملية زي ما بتتكلم، وأنا هجهز القيد وتراجعه قبل الحفظ.</p>
  <div class="qein"><textarea id="qet" rows="2" placeholder="اكتب أو دوس 🎙 واتكلم: اشتريت حليب بـ 450 من البنك شامل الضريبة"></textarea><button type="button" class="qemic" id="qemic" title="اتكلم">🎙</button><button class="p qego" id="qego">جهّز القيد</button></div>
- <p class="qetip" id="qetip">💡 ${(window.chrome&&window.chrome.webview)?'على Windows تقدر تدوس <b>Win + H</b> وإنت واقف في الخانة، وأي كلام تقوله يتكتب لوحده.':'دوس 🎙 واتكلم بالعربي، ولما تسكت هيتحول الكلام لقيد لوحده.'}</p>
+ <div class="qetipr"><button type="button" class="lnk qeclr" id="qeclr">↺ امسح وابدأ من الأول</button></div><p class="qetip" id="qetip">💡 ${(window.chrome&&window.chrome.webview)?'على Windows تقدر تدوس <b>Win + H</b> وإنت واقف في الخانة، وأي كلام تقوله يتكتب لوحده.':'دوس 🎙 واتكلم براحتك، والمايك هيفضل يسمع لحد ما تدوس ⏹ أو «جهّز القيد». لو عايز تضيف كلام دوس 🎙 تاني.'}</p>
  <div class="qechips">${['اشتريت حليب بـ 450 من البنك شامل الضريبة','دفعت فاتورة الكهرباء 1200 كاش امبارح','سددت للمورد 3000 تحويل بنكي','ورّدت 5000 من الصندوق للبنك'].map(x=>`<button class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <h4 class="qeh4">أو اختار نموذج سريع</h4>
  <div class="qetiles">${QE_T.map(t=>`<button class="qtile" data-k="${t.k}"><span>${t.ic}</span><b>${t.t}</b><small>${t.d}</small></button>`).join('')}</div>
  <div id="qef"></div><div class="qefoot"><button class="lnk" data-qx>إغلاق</button></div></div>`,true);
  ov.querySelector('[data-qx]').onclick=()=>ov.remove();
- {const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mb=ov.querySelector('#qemic'),ta=ov.querySelector('#qet');let rec=null,base='';
-  mb.onclick=()=>{if(!SR){ta.focus();const tp=ov.querySelector('#qetip');tp.classList.add('hl');toast((window.chrome&&window.chrome.webview)?'دوس Win + H واتكلم، الكلام هيتكتب في الخانة':'المتصفح ده مايدعمش الإملاء الصوتي، استخدم مايك الكيبورد');return}
-   if(rec){rec.stop();return}rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;base=ta.value?ta.value.trim()+' ':'';
-   rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;ta.value=base+t};
-   rec.onend=()=>{mb.classList.remove('on');rec=null;if(ta.value.trim())ov.querySelector('#qego').click()};
-   rec.onerror=e=>{mb.classList.remove('on');rec=null;if(e.error!=='no-speech'&&e.error!=='aborted')toast('المايك: '+(e.error==='not-allowed'?'اسمح للبرنامج يستخدم المايك':e.error))};
-   mb.classList.add('on');try{rec.start()}catch(_){mb.classList.remove('on');rec=null}};
-  ov.addEventListener('remove',()=>rec&&rec.abort())}
+ {const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mb=ov.querySelector('#qemic'),ta=ov.querySelector('#qet'),tp=ov.querySelector('#qetip');let rec=null,base='',skip=0,want=false;const tip0=tp.innerHTML;
+  /* lj-qe3: المايك يفضل يسمع لحد ما تدوس تاني أو تقول «جهّز القيد» */
+  const RX_GO=/[\s.،]*(?:ي?جه+ّ?ز|حض+ّ?ر|اعمل)\s+(?:لي\s+)?(?:ال)?قيد[.!؟]*\s*$/,RX_CLR=/(?:^|\s)(?:امسح|إمسح|أمسح)(?:\s+(?:الكلام|الكل|كله|كل حاجه|كل حاجة))?[.!؟]*\s*$|(?:^|\s)(?:عيد|أعد|اعد)(?:\s+(?:الكلام|من الاول|من الأول|تاني))+[.!؟]*\s*$|(?:^|\s)(?:ابدا|ابدأ)\s+من\s+(?:الاول|الأول)[.!؟]*\s*$/;
+  const ui=on=>{mb.classList.toggle('on',on);mb.textContent=on?'⏹':'🎙';mb.title=on?'وقف الاستماع':'اتكلم';tp.classList.toggle('rec',on);tp.innerHTML=on?'🔴 <b>بسمعك…</b> خلّص كلامك براحتك. لما تخلص دوس <b>⏹</b> أو <b>جهّز القيد</b>، أو قول «جهّز القيد». قول «امسح» تبدأ من الأول.':tip0};
+  const stop=()=>{want=false;if(rec){try{rec.stop()}catch(_){}}ui(false)};ov._micStop=stop;
+  const start=()=>{want=true;base=ta.value.trim();skip=0;rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
+   rec.onresult=e=>{let fi='',im='';for(let i=skip;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fi+=r[0].transcript+' ';else im+=r[0].transcript+' '}
+    let t=(fi+im).replace(/\s+/g,' ').trim();
+    if(RX_CLR.test(t)){base='';skip=e.results.length;ta.value='';return}
+    if(RX_GO.test(t)){ta.value=((base?base+' ':'')+t.replace(RX_GO,'')).trim();skip=e.results.length;stop();ov.querySelector('#qego').click();return}
+    ta.value=((base?base+' ':'')+t).trim()};
+   rec.onend=()=>{if(want){base=ta.value.trim();skip=0;try{rec.start();return}catch(_){}}rec=null;ui(false)};
+   rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;want=false;ui(false);toast('المايك: '+(e.error==='not-allowed'||e.error==='service-not-allowed'?'اسمح للبرنامج يستخدم المايك':e.error==='network'?'محتاج إنترنت للإملاء، أو استخدم Win + H':e.error))};
+   ui(true);try{rec.start()}catch(_){want=false;rec=null;ui(false)}};
+  mb.onclick=()=>{if(!SR){ta.focus();tp.classList.add('hl');toast((window.chrome&&window.chrome.webview)?'دوس Win + H واتكلم، الكلام هيتكتب في الخانة':'المتصفح ده مايدعمش الإملاء الصوتي، استخدم مايك الكيبورد');return}
+   if(want){stop();return}start()};
+  ov.querySelector('#qeclr').onclick=()=>{ta.value='';base='';if(rec&&want){skip=1e9;try{rec.abort()}catch(_){}}ta.focus()};
+  ov.addEventListener('remove',()=>{want=false;rec&&rec.abort()})}
  const f=ov.querySelector('#qef');let R=null;
  const form=r=>{R=r;const tt=QE_T.find(t=>t.k===r.k)||QE_T[0];const lab={exp:['حساب المصروف','دفعت من'],pur:['حساب المشتريات','دفعت من / المورد'],pay:['المورد','دفعت من'],dep:['البنك','من الصندوق'],trf:['إلى حساب','من حساب'],adv:['السلفة / العهدة لـ','دفعت من'],own:['استلمت في','جاري المالك'],inc:['استلمت في','حساب الإيراد']}[r.k];
   ov.querySelectorAll('.qtile').forEach(b=>b.classList.toggle('on',b.dataset.k===r.k));
@@ -2822,16 +2846,21 @@ function qeOpen(pre){const ov=modal(`<div class="qe"><h3 class="qeh3"><i></i>✨
   <label>${lab[0]}<input id="qdr" list="acclist" value="${accVal(r.dr)}" placeholder="اختار الحساب"></label>
   <label>${lab[1]}<input id="qcr" list="acclist" value="${accVal(r.cr)}" placeholder="اختار الحساب"></label>
   <label class="qew">البيان<input id="qm" value="${esc(r.memo||'')}"></label>
+  ${r.items&&r.items.length?`<div class="qew qeitems"><b class="qeil">البنود (${r.items.length})</b><table><thead><tr><th>البند</th><th>الحساب</th><th>المبلغ</th><th></th></tr></thead><tbody>${r.items.map(qeItRow).join('')}</tbody></table><button type="button" class="lnk" id="qiadd">+ إضافة بند</button></div>`:''}
   ${['exp','pur','inc'].includes(r.k)?`<label class="qechk"><input type="checkbox" id="qv" ${r.vat?'checked':''}> المبلغ شامل ضريبة 15%</label>`:''}</div>
   <div id="qprev" class="qeprev"></div>
   <div class="bar"><button class="p" id="qsave">✓ حفظ القيد</button><button id="qedit">فتح في محرر القيود (مرفقات وتفاصيل)</button></div></div>`;
-  const rd=()=>{R.amt=num(f.querySelector('#qa').value);R.date=f.querySelector('#qd').value||today();R.dr=parseAcc(f.querySelector('#qdr').value);R.cr=parseAcc(f.querySelector('#qcr').value);R.memo=f.querySelector('#qm').value;const v=f.querySelector('#qv');R.vat=v?(v.checked?1:0):0;
-   const L=qeLines(R);f.querySelector('#qprev').innerHTML=L?`<table><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>${L.map(l=>`<tr><td>${l.a} - ${esc(aname(l.a))}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td></tr>`).join('')}</tbody></table>`:`<p class="st">${!R.amt?'اكتب المبلغ':!R.dr||!R.cr?'اختار الحسابين':''}</p>`;return L};
-  f.querySelectorAll('input').forEach(i=>{i.oninput=rd;i.onchange=rd});rd();
+  const rd=()=>{const its=f.querySelector('.qeitems');if(its){R.items=[...its.querySelectorAll('tbody tr')].map(tr=>({t:tr.querySelector('.qit').value.trim(),a:parseAcc(tr.querySelector('.qia').value),amt:num(tr.querySelector('.qiv').value)}));f.querySelector('#qa').value=r2(R.items.reduce((x,y)=>x+(y.amt||0),0))||''}R.amt=num(f.querySelector('#qa').value);R.date=f.querySelector('#qd').value||today();R.dr=parseAcc(f.querySelector('#qdr').value);R.cr=parseAcc(f.querySelector('#qcr').value);R.memo=f.querySelector('#qm').value;const v=f.querySelector('#qv');R.vat=v?(v.checked?1:0):0;
+   const L=qeLines(R);f.querySelector('#qprev').innerHTML=L?`<table><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>${L.map(l=>`<tr><td>${l.a} - ${esc(aname(l.a))}</td><td class="n">${l.dr?fmt(l.dr):''}</td><td class="n">${l.cr?fmt(l.cr):''}</td></tr>`).join('')}</tbody></table>`:`<p class="st">${!R.amt?'اكتب المبلغ':!R.dr||!R.cr?'اختار الحسابين':R.items?'⚠️ كمّل مبلغ وحساب كل بند (البند اللي من غير مبلغ)':''}</p>`;return L};
+  f.querySelectorAll('input').forEach(i=>{i.oninput=rd;i.onchange=rd});
+  {const its=f.querySelector('.qeitems');if(its){f.querySelector('#qa').readOnly=true;f.querySelector('#qdr').closest('label').style.display='none';
+   const bind=tr=>{tr.querySelectorAll('input').forEach(i=>{i.oninput=rd;i.onchange=rd});tr.querySelector('.qidel').onclick=()=>{tr.remove();rd()}};its.querySelectorAll('tbody tr').forEach(bind);
+   its.querySelector('#qiadd').onclick=()=>{const tb=its.querySelector('tbody');tb.insertAdjacentHTML('beforeend',qeItRow({t:'',a:R.dr,amt:0}));bind(tb.lastElementChild);tb.lastElementChild.querySelector('.qit').focus()}}}
+  rd();
   f.querySelector('#qsave').onclick=async()=>{const L=rd();if(!L)return toast('كمّل البيانات الأول');const e={no:nextNo(),date:R.date,doc:'',memo:R.memo,src:'smart',lines:L};try{await saveEntry(e);ov.remove();route();toast('تم حفظ القيد رقم '+e.no)}catch(x){}};
   f.querySelector('#qedit').onclick=()=>{const L=rd();ov.remove();openEntry(null,{date:R.date,memo:R.memo,src:'smart',lines:L||[{a:R.dr,dr:R.amt,cr:0,m:R.memo},{a:R.cr,dr:0,cr:R.amt,m:R.memo}]})};
   ov.querySelector('.qe').classList.add('parsed');setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),30);const a=f.querySelector('#qa');if(!r.amt)setTimeout(()=>a.focus(),60)};
- const go=()=>{const t=ov.querySelector('#qet').value.trim();if(!t)return;form(qeParse(t))};
+ const go=()=>{ov._micStop&&ov._micStop();const t=ov.querySelector('#qet').value.trim();if(!t)return;form(qeParse(t))};
  ov.querySelector('#qego').onclick=go;ov.querySelector('#qet').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}};
  ov.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ov.querySelector('#qet').value=b.dataset.ex;go()});
  ov.querySelectorAll('.qtile').forEach(b=>b.onclick=()=>{const s=set(),k=b.dataset.k,t=QE_T.find(x=>x.k===k);const r={k,amt:R?R.amt:0,vat:t.vat,date:today(),memo:'',dr:null,cr:null};
@@ -2954,6 +2983,24 @@ function qeWordsToNum(t){const ws=String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥�
  flush();return out.join('').replace(/\s+/g,' ').trim()}
 window.qeWordsToNum=qeWordsToNum;
 {const _qp=qeParse;qeParse=function(t){return _qp(qeWordsToNum(t))};window.qeParse=qeParse}
+
+
+/* lj-qe3: جملة فيها كذا صنف → قيد بكذا بند (ورد 50 + أقلام 30 + طماطم 70) */
+function qeItRow(it){return `<tr><td><input class="qit" value="${esc(it.t||'')}" placeholder="البند"></td><td><input class="qia" list="acclist" value="${it.a?accVal(it.a):''}" placeholder="الحساب"></td><td><input class="qiv" inputmode="decimal" value="${it.amt||''}" placeholder="0.00"></td><td><button type="button" class="qidel" title="حذف">✕</button></td></tr>`}
+function qeSplit(txt){let t=qeWordsToNum(txt).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ t=t.replace(/(\d[\d,.]*\s*(?:ريال|ر\.س|جنيه|رس)?)\s+و(?=\S)/g,'$1 + ');
+ let seg=t.split(/\s*(?:\+|＋|،|؛|\n|\s(?:زائد|وكمان|وكذلك|كمان)\s)\s*/).map(x=>x.trim()).filter(Boolean);
+ seg=seg.filter((x,i)=>!(i<seg.length-1&&!/\d/.test(x)&&seg[i+1].startsWith(x)));
+ return seg}
+function qeItemOf(seg){const m=seg.match(/(?:بـ?|بسعر|بمبلغ|سعره?|حقه?)\s*(\d[\d,]*(?:\.\d+)?)/)||[...seg.matchAll(/(\d[\d,]*(?:\.\d+)?)/g)].pop();const amt=m?num(m[1]):0;
+ let t=seg.replace(/^(?:انا|أنا)\s+/,'').replace(/^(?:اشتريت|إشتريت|شريت|جبت|دفعت|صرفت|سددت)\s+/,'').replace(/(?:بـ?|بسعر|بمبلغ)?\s*\d[\d,]*(?:\.\d+)?\s*(?:ريال|ر\.س|جنيه|رس)?/g,' ')
+  .replace(/\s(?:من|عن طريق)\s+(?:ال)?(?:بنك|راجحي|صندوق|كاش|نقدي?|شبكه|شبكة|مدى|مدي|عهده|عهدة)\S*.*$/,'').replace(/\s(?:كاش|نقدا|نقدي|شامل|بدون|من غير)(?:\s.*)?$/,'').replace(/\s+/g,' ').trim();
+ return {t,amt}}
+{const _qp=qeParse;qeParse=function(txt){const r=_qp(txt);try{const seg=qeSplit(txt);if(seg.length<2)return r;const its=seg.map(qeItemOf).filter(i=>i.t||i.amt);if(its.filter(i=>i.amt>0).length<2&&its.length<2)return r;
+  if(!['exp','pur'].includes(r.k)){if(/اشتريت|شريت|جبت|شراء|مشتريات/.test(vnorm(txt))){r.k='pur';r.dr=qeAcc(/^المشتريات$/,['مشتريات'])||r.dr}else return r}
+  const s=set();if(!r.cr)r.cr=s.cash;const okT=c=>c&&A.get(c)&&/مصروف|مشتريات|تكلف/.test(A.get(c).type||'');
+  r.items=its.map(i=>{const w=vtok(vnorm(i.t)).filter(x=>x.length>=2);const g=qeGuessAcc(w,['مصروف','مشتريات']);return {t:i.t,amt:i.amt,a:okT(g)?g:r.dr}});
+  r.amt=r2(r.items.reduce((x,y)=>x+(y.amt||0),0));if(!/ضريبه|ضريبة|شامل|قيمه مضافه|قيمة مضافة|vat/i.test(txt))r.vat=0}catch(e){console.warn(e)}return r};window.qeParse=qeParse}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
