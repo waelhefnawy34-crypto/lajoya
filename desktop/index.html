@@ -1609,7 +1609,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.8.0';
+const LJ_VER='2.8.1';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2865,6 +2865,24 @@ V.daily.bind=()=>{const g=id=>document.getElementById(id);const mv=k=>{DY.d=dstr
  g('dyShare').onclick=async()=>{const D=dyData(DY.d);const t=`تقرير لاجويا ${DY.d}\nالمبيعات: ${fmt(D.S0)}\nكاش: ${fmt(+D.sh.cash||0)}${D.cdiff!=null?' (فرق '+fmt(D.cdiff)+')':''}\nشبكة: ${fmt(+D.sh.net||0)}${D.ndiff!=null?' (فرق '+fmt(D.ndiff)+')':''}\nمصروفات اليوم: ${fmt(D.exp.reduce((x,e)=>x+e.v,0))}\nرصيد البنك: ${fmt(D.bank)}\nمبيعات الشهر: ${fmt(D.mtd)} (المتوقع ${fmt(D.proj)})`;
   try{if(navigator.share){await navigator.share({title:'تقرير لاجويا '+DY.d,text:t});return}}catch(_){return}
   try{await navigator.clipboard.writeText(t);toast('اتنسخ الملخص، الصقه في واتساب')}catch(_){window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}}};
+
+
+/* lj-fxsales: قيد المبيعات اليومي التلقائي من فودكس */
+// sum = {day, branch, orders, total (شامل الضريبة), pay:{اسم طريقة الدفع: مبلغ}, returns}
+window.ljFoodicsPost=async function(sum,opt){opt=opt||{};const st=set(),d=sum&&sum.day;if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return {ok:0,err:'bad day'};
+ const map=Object.assign({},st.fxMap||{});const accFor=n=>{if(map[n]!=null)return +map[n];const k=String(n).toLowerCase();if(/cash|كاش|نقد/.test(k))return st.cash;return st.net};
+ const byAcc=new Map();let tot=0;for(const[n,v]of Object.entries(sum.pay||{})){const x=r2(v);if(!x)continue;const a=accFor(n);byAcc.set(a,r2((byAcc.get(a)||0)+x));tot=r2(tot+x)}
+ if(!tot)return {ok:1,skip:'no sales',day:d};
+ const vr=(+st.vat||15)/100,net=r2(tot/(1+vr)),vat=r2(tot-net),dm=d.slice(8)+'-'+d.slice(5,7);
+ const L=[{a:st.sales,dr:0,cr:net,m:'صافي المبيعات',d},{a:st.vatAcc,dr:0,cr:vat,m:'ضريبة المبيعات',d}];
+ for(const[a,v]of byAcc){const nm=[...Object.entries(sum.pay)].filter(([n])=>accFor(n)===a).map(([n])=>n).join(' + ');L.push({a,dr:v,cr:0,m:'مدفوعات '+nm,d})}
+ const ex=[...S.ent.values()].find(e=>e.src==='foodics:'+d)||[...S.ent.values()].find(e=>e.date===d&&(e.lines||[]).some(l=>l.a===st.sales&&l.cr>0)&&/مبيعات/.test(e.doc||e.memo||''));
+ const memo=`مبيعات فودكس ${d} · ${sum.orders||0} طلب${sum.branch?' · '+sum.branch:''}`;
+ if(ex){const old=r2((ex.lines||[]).filter(l=>l.dr>0).reduce((x,l)=>x+l.dr,0));
+  if(Math.abs(old-tot)<0.01)return {ok:1,same:1,no:ex.no,day:d,total:tot};
+  if(ex.src!=='foodics:'+d&&!opt.force)return {ok:0,conflict:1,no:ex.no,day:d,old,total:tot};
+  const e=Object.assign({},ex,{lines:L,memo,src:'foodics:'+d,fx:sum});await saveEntry(e);return {ok:1,updated:1,no:e.no,day:d,old,total:tot}}
+ const e={no:nextNo(),date:d,doc:'مبيعات '+dm,memo,src:'foodics:'+d,fx:sum,lines:L};await saveEntry(e);try{route()}catch(_){}return {ok:1,created:1,no:e.no,day:d,total:tot,net,vat}};
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
