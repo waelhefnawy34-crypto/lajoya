@@ -410,6 +410,13 @@ nav a{border-radius:11px}
 .qe .qeitems td{padding:3px}.qe .qeitems input{width:100%;padding:8px;border-radius:9px}.qe .qeitems td:nth-child(3){width:110px}.qe .qeitems td:nth-child(4){width:34px}
 .qe .qidel{border:0;background:none;color:#c0392b;font-size:16px;cursor:pointer}
 @media(max-width:700px){.qe .qeitems thead{display:none}.qe .qeitems tr{display:grid;grid-template-columns:1fr 90px 30px;gap:4px;margin-bottom:8px}.qe .qeitems td:nth-child(2){grid-column:1/-1;grid-row:2}.qe .qeitems td:nth-child(3),.qe .qeitems td:nth-child(4){width:auto}}
+
+/* lj-srch2 */
+.sqrow{display:flex;gap:8px;align-items:stretch}.sqrow #sq{flex:1;min-width:0}
+.sqmic{flex:0 0 54px;width:54px;min-height:46px;border-radius:12px;border:2px solid #9fd8b9;background:#fff;font-size:20px;cursor:pointer}
+.sqmic.on{background:#d93025;border-color:#d93025;color:#fff;animation:qepulse 1.2s infinite}
+p.st.rec{color:#b3261e;font-weight:600}
+@keyframes qepulse{0%{box-shadow:0 0 0 0 rgba(217,48,37,.5)}70%{box-shadow:0 0 0 10px rgba(217,48,37,0)}100%{box-shadow:0 0 0 0 rgba(217,48,37,0)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1636,7 +1643,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.8.7';
+const LJ_VER='2.8.8';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -2993,6 +3000,66 @@ function qeItemOf(seg){const m=seg.match(/(?:بـ?|بسعر|بمبلغ|سعره?
   const s=set();if(!r.cr)r.cr=s.cash;const okT=c=>c&&A.get(c)&&/مصروف|مشتريات|تكلف/.test(A.get(c).type||'');
   r.items=its.map(i=>{const w=vtok(vnorm(i.t)).filter(x=>x.length>=2);const g=qeGuessAcc(w,['مصروف','مشتريات']);return {t:i.t,amt:i.amt,a:okT(g)?g:r.dr}});
   r.amt=r2(r.items.reduce((x,y)=>x+(y.amt||0),0));if(!/ضريبه|ضريبة|شامل|قيمه مضافه|قيمة مضافة|vat/i.test(txt))r.vat=0}catch(e){console.warn(e)}return r};window.qeParse=qeParse}
+
+
+/* lj-srch2: مايك للبحث الذكي + بحث بكل الكلمات (ترتيب حسب عدد الكلمات المطابقة) */
+function ljMic(inp,opt){opt=opt||{};const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,want=false,base='',skip=0;
+ const RX_END=opt.end||/[\s.،]*(?:خلاص|ابحث|دور)[.!؟]*\s*$/,RX_CLR=/(?:^|\s)(?:امسح|إمسح|أمسح)(?:\s+(?:الكلام|الكل|كله))?[.!؟]*\s*$/;
+ const set=v=>{inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}))};
+ const api={on:()=>want,stop(){want=false;if(rec){try{rec.stop()}catch(_){}}opt.ui&&opt.ui(false)},
+  start(){if(!SR){inp.focus();toast((window.chrome&&window.chrome.webview)?'دوس Win + H واتكلم، الكلام هيتكتب في الخانة':'المتصفح ده مايدعمش الإملاء الصوتي، استخدم مايك الكيبورد');return}
+   want=true;base=opt.append===false?'':inp.value.trim();if(opt.append===false)set('');skip=0;rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=true;
+   rec.onresult=e=>{let t='';for(let i=skip;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';t=t.replace(/\s+/g,' ').trim();
+    if(RX_CLR.test(t)){base='';skip=e.results.length;set('');return}
+    if(RX_END.test(t)){set(((base?base+' ':'')+t.replace(RX_END,'')).trim());skip=e.results.length;api.stop();opt.done&&opt.done();return}
+    set(((base?base+' ':'')+t).trim())};
+   rec.onend=()=>{if(want){base=inp.value.trim();skip=0;try{rec.start();return}catch(_){}}rec=null;opt.ui&&opt.ui(false);opt.done&&opt.done()};
+   rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;want=false;opt.ui&&opt.ui(false);toast('المايك: '+(e.error==='not-allowed'||e.error==='service-not-allowed'?'اسمح للبرنامج يستخدم المايك':e.error==='network'?'محتاج إنترنت للإملاء، أو استخدم Win + H':e.error))};
+   opt.ui&&opt.ui(true);try{rec.start()}catch(_){want=false;rec=null;opt.ui&&opt.ui(false)}},
+  toggle(){want?api.stop():api.start()}};return api}
+window.ljMic=ljMic;
+const SR2_STOP=new Set('كام كم قد اد ايه ادايه بكام اجمالي مجموع صرفنا صرفت دفعنا دفعت اشترينا اشتريت جبنا علي على في فى من الي إلى الى عن مع و او أو ال يا ده دي دى هو هي اللي الي اللى كان كانت بتاع بتاعت هات وريني ورينى ابحث ابحثلي دور دورلي عايز عاوز محتاج اعرف شوف لو سمحت قيد قيود رقم ريال ريالات جنيه المبلغ مبلغ حساب'.split(' ').map(vnorm));
+function sr2Var(w){const v=new Set([w]);let x=w;
+ for(const p of ['وبال','فال','بال','كال','لل','وال','ال']){if(x.startsWith(p)&&x.length-p.length>=2){v.add(x.slice(p.length));break}}
+ if(/^[وبلف]/.test(w)&&w.length>3)v.add(w.slice(1));
+ for(const s of ['ات','ين','ون','ه','ة','ي']){for(const y of [...v])if(y.endsWith(s)&&y.length-s.length>=3)v.add(y.slice(0,-s.length))}
+ return [...v]}
+const SR2_SYN={'رواتب':['اجور','مرتبات','راتب','رواتب'],'مرتبات':['رواتب','اجور','راتب'],'اجور':['رواتب','مرتبات','اجر'],'فودكس':['foodics','فودكس','مبيعات'],'كهربا':['كهرباء','كهربا'],'ايجار':['ايجار','اجار','إيجار'],'بنزين':['بنزين','وقود','محروقات'],'فواتير':['فاتوره','فواتير'],'فاتوره':['فاتوره','فواتير'],'موظفين':['موظف','عامل','عمال'],'شبكه':['شبكه','مدي','بطاقه'],'سلفه':['سلفه','سلف','عهده']};
+srchRun=function(q0,_relax){const R={p:[],a:[],e:[]};const q=(typeof qeWordsToNum==='function'?qeWordsToNum(q0||''):q0||'');
+ let qn=vnorm(q).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[?؟!،,؛;:()"«»]/g,' ').replace(/\s+/g,' ').trim();if(!qn)return R;
+ let mon=null,day=null;const dm=qn.match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);if(dm){day=[+dm[1],+dm[2]];qn=qn.replace(dm[0],' ')}
+ let toks=qn.split(/\s+/).filter(Boolean).filter(w=>{for(const [k,v] of Object.entries(MNS))if(vnorm(k)===w||vnorm('شهر '+k)===w){mon=v;return false}return true});
+ if(/النهارده|اليوم/.test(qn)){const t=today();day=[+t.slice(8),+t.slice(5,7)]}else if(/امبارح|امس/.test(qn)){const t=dstr(dnum(today())-1);day=[+t.slice(8),+t.slice(5,7)]}
+ toks=toks.filter(w=>!/^(النهارده|اليوم|امبارح|امس|شهر)$/.test(w));
+ const nums=toks.filter(w=>/^\d+(\.\d+)?$/.test(w)).map(Number);const words=[...new Set(toks.filter(w=>!/^\d+(\.\d+)?$/.test(w)&&!SR2_STOP.has(w)&&w.length>=2))];
+ const V=words.map(w=>{const v=sr2Var(w);for(const x of [...v])if(SR2_SYN[x])v.push(...SR2_SYN[x].map(vnorm));return [...new Set(v)]});const hit=(h,i)=>V[i].some(x=>h.includes(x));const need=_relax?Math.max(1,Math.ceil(words.length/2)):(words.length<=2?words.length:Math.ceil(words.length*0.6));
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>{const tx=a.textContent.trim(),h=vnorm(tx);if(tx&&words.length&&words.every((w,i)=>hit(h,i))&&!R.p.some(x=>x[0]===a.getAttribute('href')))R.p.push([a.getAttribute('href'),tx])});
+ const ac=[];for(const a of S.acc){const h=vnorm(a.code+' '+a.name+' '+(a.type||'')+' '+(a.old||''));let n=0;words.forEach((w,i)=>{if(hit(h,i))n++});if(!words.length&&nums.length===1&&a.code===nums[0])n=1;if(n&&(n>=need||n>=1&&words.length<=2&&n===words.length))ac.push([n,a])}
+ ac.sort((x,y)=>y[0]-x[0]);R.a=ac.slice(0,8).map(x=>x[1]);
+ for(const e of S.ent.values()){const ls=e.lines||[];
+  if(mon&&+String(e.date).slice(5,7)!==mon&&!ls.some(l=>l.d&&+l.d.slice(5,7)===mon))continue;
+  if(day){const ok=d=>d&&+d.slice(8,10)===day[0]&&+d.slice(5,7)===day[1];if(!ok(e.date)&&!ls.some(l=>ok(l.d)))continue}
+  const tot=ls.reduce((x,l)=>x+(+l.dr||0),0);let sc=0,nm=0;
+  for(const n of nums){if(e.no===n)sc+=100;else if(ls.some(l=>Math.abs((+l.dr||+l.cr||0)-n)<0.005)||Math.abs(tot-n)<0.005)sc+=40;else if(String(e.doc||'').includes(String(n))||String(e.memo||'').includes(String(n)))sc+=15}
+  if(nums.length&&!sc&&!words.length)continue;
+  if(words.length){const h=vnorm([e.no,e.doc,e.memo,e.ref,e.ser,e.src,e.date,...ls.map(l=>(l.m||'')+' '+aname(l.a)+' '+l.a),...(e.att||[]).map(x=>x.n||'')].join(' '));words.forEach((w,i)=>{if(hit(h,i))nm++});
+   if(nm<need)continue;sc+=nm*10+(nm===words.length?30:0)}
+  if(!sc&&!mon&&!day)continue;R.e.push([sc||1,e,tot])}
+ if(!_relax&&words.length>1&&R.e.length<8){const R2=srchRun(q0,1);const seen=new Set(R.e.map(x=>x[1].no));for(const x of R2.e)if(!seen.has(x[1].no)){x[0]=Math.min(x[0],9);R.e.push(x)}for(const a of R2.a)if(!R.a.includes(a))R.a.push(a);R.a=R.a.slice(0,8)}
+ R.e.sort((a,b)=>b[0]-a[0]||(a[1].date<b[1].date?1:-1));R.e=R.e.slice(0,60);R.p=R.p.slice(0,6);
+ try{R.ans=askBooks(q)}catch(_){}return R};
+window.srchRun=srchRun;
+{const _o=srchOpen;srchOpen=function(){_o();const ov=[...document.querySelectorAll('.ov')].pop();if(!ov)return;const q=ov.querySelector('#sq');if(!q||ov.querySelector('#sqmic'))return;
+ const row=document.createElement('div');row.className='sqrow';q.replaceWith(row);row.append(q);
+ const mb=document.createElement('button');mb.type='button';mb.id='sqmic';mb.className='sqmic';mb.textContent='🎙';mb.title='اتكلم وابحث';row.append(mb);
+ const st=ov.querySelector('p.st'),st0=st?st.innerHTML:'';
+ if(st)st.innerHTML=st0+' دوس 🎙 واتكلم، والبحث بيشتغل وانت بتتكلم.';
+ const M=ljMic(q,{append:false,ui:on=>{mb.classList.toggle('on',on);mb.textContent=on?'⏹':'🎙';if(st)st.innerHTML=on?'🔴 <b>بسمعك…</b> قول اللي بتدور عليه براحتك، ولما تخلص دوس ⏹ أو قول «خلاص».':st0+' دوس 🎙 واتكلم، والبحث بيشتغل وانت بتتكلم.';st&&st.classList.toggle('rec',on)},done:()=>q.focus()});
+ mb.onclick=()=>M.toggle();
+ const obs=new MutationObserver(()=>{if(!document.body.contains(ov)){M.stop();obs.disconnect()}});obs.observe(document.body,{childList:true});
+ if(srchOpen._mic){srchOpen._mic=false;setTimeout(()=>M.start(),120)}}}
+window.srchOpen=srchOpen;
+window.srchVoice=()=>{srchOpen._mic=true;srchOpen()};
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
