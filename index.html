@@ -336,6 +336,13 @@ nav a{border-radius:11px}
  .aibox{padding:14px}.aii{font-size:13.5px;padding:9px 10px}
  td{padding:9px 10px}
 }
+
+/* lj-super2 */
+.bgbar{height:8px;background:var(--ld5);border-radius:99px;overflow:hidden}.bgbar i{display:block;height:100%;border-radius:99px;background:var(--ld12)}.bgbar i.bad{background:var(--ld11)}
+.clzp{display:grid;gap:8px;margin-bottom:12px}
+.clzl{display:grid;gap:8px}.clzi{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--ld5);border-radius:12px;background:var(--ld2);cursor:pointer}
+.clzi small{display:block;color:var(--ld4)}.clzi>div{flex:1}.clzc{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--ld11);flex:none}
+.clzi.ok .clzc{background:var(--ld12)}.clzi.w .clzc{background:var(--ld13)}.clzi:hover{background:var(--ld6)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -348,7 +355,7 @@ nav a{border-radius:11px}
  <div class="grp">الحسابات العامة</div>
  <a href="#coa"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg><span>شجرة الحسابات</span></a><a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>قيود اليومية</span></a><a href="#recur"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span>القيود المتكررة</span></a><a href="#ledger"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>كشف حساب</span></a>
  <div class="grp">التقارير</div>
- <a href="#tb"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>ميزان المراجعة</span></a><a href="#pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>قائمة الدخل</span></a><a href="#bs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M12 10v10"/></svg><span>المركز المالي</span></a><a href="#cf"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>التدفقات النقدية</span></a><a href="#fc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>توقع الكاش 30 يوم</span></a><a href="#vat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>الإقرار الضريبي</span></a><a href="#aging"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11h5M16 15h5M18 7h3"/></svg><span>الموردين والعملاء</span></a><a href="#audit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg><span>سجل التعديلات</span></a>
+ <a href="#tb"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>ميزان المراجعة</span></a><a href="#pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>قائمة الدخل</span></a><a href="#bs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M12 10v10"/></svg><span>المركز المالي</span></a><a href="#cf"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>التدفقات النقدية</span></a><a href="#fc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>توقع الكاش 30 يوم</span></a><a href="#budget"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg><span>الموازنة التقديرية</span></a><a href="#close"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>مساعد إقفال الشهر</span></a><a href="#rules"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l2 2 3-4"/></svg><span>قواعد البنك</span></a><a href="#vat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>الإقرار الضريبي</span></a><a href="#aging"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11h5M16 15h5M18 7h3"/></svg><span>الموردين والعملاء</span></a><a href="#audit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg><span>سجل التعديلات</span></a>
  <div class="grp">العمليات</div>
  <a href="#shifts"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>مطابقة الشفتات</span></a><a href="#collect"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><span>نموذج التحصيل</span></a><a href="#assets"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>سجل الأصول</span></a><a href="#prepaid"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>المصروفات المقدمة</span></a><a href="#payroll"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11h5M19.5 8.5v5"/></svg><span>الرواتب</span></a><a href="#inventory"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><span>المخزون والإقفال</span></a>
  <div class="grp">النظام</div>
@@ -1569,7 +1576,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.6.1';
+const LJ_VER='2.7.0';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2600,6 +2607,90 @@ V.fc=()=>{const D=fcData();const W=760,Hh=220,vs=[D.start,...D.days.map(x=>x.b)]
  <table><thead><tr><th>بعد</th><th>التاريخ</th><th>الرصيد المتوقع</th></tr></thead><tbody>${wk.map((x,i)=>`<tr><td>${[7,14,21,30][i]} يوم</td><td class="dt">${x.d}</td><td class="n">${fmtS(x.b)}</td></tr>`).join('')}</tbody></table>
  <p class="st">الحساب: الرصيد الحالي لحسابات النقدية والبنوك + (متوسط المقبوضات − متوسط المدفوعات) لكل يوم. تحويلات المالك (${fmt(D.own)}) والتحويلات بين الصناديق مش داخلة في المتوسط.${D.vb<0?' سداد الضريبة '+fmt(-D.vb)+' محسوب يوم '+D.due+' لو جوه الفترة.':''}</p></div>`};
 V.fc.bind=()=>{const r=document.getElementById('fcr');if(r)r.onchange=r.oninput=()=>{AIX.pct=+r.value;route()}};
+
+
+/* lj-super2: الموازنة التقديرية + مساعد إقفال الشهر + قفل الفترة */
+const BG={m:ym(today())};
+const bgAccs=()=>S.acc.filter(a=>a.type==='إيرادات'||a.type.startsWith('مصروف')||a.type==='مشتريات'||a.type==='تكلفة المبيعات');
+const bgAct=(c,m)=>{const a=A.get(c);const pu=a&&a.type==='مشتريات';let v=0;for(const l of LINES){if(l.a!==c||ym(l.d)!==m)continue;if(pu){const e=S.ent.get(l.no);if(String(l.src||'').startsWith('close:')||/إقفال|اقفال/.test(((e&&e.memo)||'')+' '+((e&&e.doc)||'')))continue}v+=l.dr-l.cr}return a&&a.type==='إيرادات'?-v:v};
+V.budget=()=>{const st=S.settings.budget||{},m=BG.m,dd=m===ym(today())?+today().slice(8):+monthEnd(m).slice(8),dim=+monthEnd(m).slice(8);
+ const rows=bgAccs().map(a=>({a,b:+st[a.code]||0,v:bgAct(a.code,m)})).filter(r=>r.b||Math.abs(r.v)>0.004);
+ const grp=t=>rows.filter(r=>t==='rev'?r.a.type==='إيرادات':r.a.type!=='إيرادات');
+ const tr=r=>{const rev=r.a.type==='إيرادات',p=r.b?r.v/r.b*100:null,exp=r.b*dd/dim,bad=r.b&&(rev?r.v<exp*0.9:r.v>exp*1.1);
+  return `<tr><td>${r.a.code} - ${esc(r.a.name)}</td><td><input class="bgi" data-c="${r.a.code}" value="${r.b||''}" inputmode="decimal" placeholder="—" style="width:110px"></td><td class="n">${fmt(r.v)}</td><td class="n">${r.b?fmtS(rev?r.v-r.b:r.b-r.v):''}</td>
+  <td style="min-width:140px">${p==null?'<span class="st">بدون موازنة</span>':`<div class="bgbar"><i style="width:${Math.min(100,p)}%" class="${bad?'bad':'ok'}"></i></div><small>${p.toFixed(0)}%${bad?(rev?' أقل من المتوقع':' أعلى من المتوقع'):''}</small>`}</td></tr>`};
+ const sum=(L,k)=>L.reduce((x,r)=>x+r[k],0),R=grp('rev'),E=grp('exp');
+ return head('الموازنة التقديرية','الموازنة الشهرية لكل حساب مقارنة بالفعلي','<button id="bgAuto">✨ اقتراح تلقائي من آخر 3 شهور</button><button class="p" id="bgSave">حفظ الموازنة</button>')+
+ `<div class="bar"><label>الشهر<input type="month" id="bgm" value="${m}"></label><span class="st">مر ${dd} يوم من ${dim}. الشريط بيقارن الفعلي بالموازنة كلها، والتنبيه بيقارنه بالمتوقع لحد النهارده.</span></div>
+ <div class="kpis"><div class="kpi"><span>موازنة الإيرادات</span><b>${fmtS(sum(R,'b'))}</b></div><div class="kpi"><span>الإيرادات الفعلية</span><b>${fmtS(sum(R,'v'))}</b></div><div class="kpi"><span>موازنة المصروفات</span><b>${fmtS(sum(E,'b'))}</b></div><div class="kpi"><span>المصروفات الفعلية</span><b>${fmtS(sum(E,'v'))}</b></div><div class="kpi"><span>الربح المتوقع بالموازنة</span><b>${fmtS(sum(R,'b')-sum(E,'b'))}</b></div><div class="kpi"><span>الربح الفعلي</span><b>${fmtS(sum(R,'v')-sum(E,'v'))}</b></div></div>
+ ${[['الإيرادات',R],['المصروفات والمشتريات',E]].map(([t,L])=>`<div class="card"><h3>${t}</h3><div class="tw"><table><thead><tr><th>الحساب</th><th>الموازنة الشهرية</th><th>الفعلي</th><th>الفرق</th><th>نسبة التنفيذ</th></tr></thead><tbody>${L.map(tr).join('')||'<tr><td colspan="5" class="empty">لا يوجد</td></tr>'}</tbody></table></div></div>`).join('')}
+ <div class="card"><h3>إضافة حساب للموازنة</h3><div class="bar"><input list="acclist" id="bgAdd" placeholder="اختار حساب" style="flex:1"><input id="bgAddV" inputmode="decimal" placeholder="المبلغ الشهري" style="width:140px"><button id="bgAddB">إضافة</button></div></div>`};
+V.budget.bind=()=>{const g=id=>document.getElementById(id);g('bgm').onchange=e=>{BG.m=e.target.value||ym(today());route()};
+ const save=async()=>{const b=Object.assign({},S.settings.budget||{});document.querySelectorAll('.bgi').forEach(i=>{const v=num(i.value);if(v)b[i.dataset.c]=r2(v);else delete b[i.dataset.c]});S.settings.budget=b;await saveSettings();toast('تم حفظ الموازنة')};
+ g('bgSave').onclick=async()=>{await save();route()};
+ g('bgAuto').onclick=async()=>{const b=Object.assign({},S.settings.budget||{});const ms=[1,2,3].map(k=>ymAdd(BG.m,-k));let n=0;
+  for(const a of bgAccs()){const vs=ms.map(m=>bgAct(a.code,m)).filter(v=>Math.abs(v)>0.004);if(!vs.length)continue;const avg=vs.reduce((x,y)=>x+y,0)/vs.length;if(avg>0){b[a.code]=Math.round(avg);n++}}
+  if(!await ask('هيتحط موازنة لـ '+n+' حساب من متوسط آخر 3 شهور ('+ms.reverse().join('، ')+'). أي موازنة كتبتها بإيدك لنفس الحساب هتتغير. أكمل؟','اقتراح'))return;S.settings.budget=b;await saveSettings();route();toast('تم اقتراح الموازنة')};
+ g('bgAddB').onclick=async()=>{const c=parseAcc(g('bgAdd').value),v=num(g('bgAddV').value);if(!c||!v)return toast('اختار حساب واكتب المبلغ');S.settings.budget=Object.assign({},S.settings.budget||{},{[c]:r2(v)});await saveSettings();route()}};
+
+/* قفل الفترة */
+const lockTo=()=>S.settings.lockTo||'';
+{const _s=saveEntry,_d=delEntry;
+ saveEntry=function(e){const lt=lockTo();const ex=S.ent.get(e.no);if(lt&&((e.date&&e.date<=lt)||(ex&&ex.date<=lt))){toast('الفترة لحد '+lt+' مقفولة. افتحها من مساعد إقفال الشهر الأول');return Promise.reject(new Error('locked'))}return _s.apply(this,arguments)};
+ delEntry=function(no){const lt=lockTo();const ex=S.ent.get(no);if(lt&&ex&&ex.date<=lt){toast('الفترة لحد '+lt+' مقفولة. افتحها من مساعد إقفال الشهر الأول');return Promise.reject(new Error('locked'))}return _d.apply(this,arguments)}}
+
+/* مساعد إقفال الشهر */
+const CLZ={m:ymAdd(ym(today()),-1)};
+function clzChecks(m){const st=set(),mf=m+'-01',me=monthEnd(m),ents=[...S.ent.values()].filter(e=>ym(e.date)===m),has=(re,src)=>ents.some(e=>(src&&String(e.src||'').startsWith(src+m))||re.test((e.memo||'')+' '+(e.doc||'')+' '+(e.ref||'')+' '+(e.ser||'')));const C=[];
+ const unb=ents.filter(e=>Math.abs(e.lines.reduce((x,l)=>x+(+l.dr||0)-(+l.cr||0),0))>0.009);
+ C.push({ok:!unb.length,t:'كل قيود الشهر متوازنة',d:unb.length?unb.length+' قيد غير متوازن: '+unb.map(e=>e.no).join('، '):ents.length+' قيد',a:'#journal'});
+ const lb=[...LINES].reverse().find(l=>l.a===st.bank);C.push({ok:!!lb&&lb.d>=me,t:'كشف البنك مستورد لآخر يوم في الشهر',d:lb?'آخر حركة بنك '+lb.d:'مفيش حركات بنك',act:'bank'});
+ const nb=bal(st.net,null,me);C.push({ok:Math.abs(nb)<1,w:Math.abs(nb)<5000,t:'شبكة وسيط متسوية مع البنك',d:'الرصيد في آخر الشهر '+fmt(nb)+(Math.abs(nb)>=1?' (المفروض يقرب من صفر أو يساوي مبيعات آخر يوم)':''),led:st.net});
+ const cb=bal(st.cash,null,me);C.push({ok:Math.abs(cb)<1,w:true,t:'كاش وسيط متسوي',d:'الرصيد في آخر الشهر '+fmt(cb),led:st.cash});
+ const sh=(S.shifts||[]).filter(s=>ym(s.date)===m&&!s.shHide&&(+s.cash||+s.net)),nc=sh.filter(s=>s.cashAct==null&&s.netAct==null);
+ C.push({ok:!nc.length,t:'مطابقة الشفتات مكتملة',d:nc.length?nc.length+' يوم من غير كاش معدود: '+nc.map(s=>s.date.slice(8)).join('، '):sh.length+' يوم متطابق',a:'#shifts'});
+ const na=sh.filter(s=>!(s.col&&s.col.je));C.push({ok:!na.length,w:true,t:'نماذج التحصيل معتمدة',d:na.length?na.length+' يوم مش معتمد':'كلها معتمدة',a:'#collect'});
+ const pr=(S.payroll||[]).find(p=>p.month===m);C.push({ok:!!(pr&&pr.je)||has(/رواتب|مسير/,'payroll:'),t:'قيد الرواتب مترحل',d:pr&&pr.je?'قيد '+pr.je:'',a:'#payroll'});
+ C.push({ok:has(/اهلاك|إهلاك|استهلاك|DEP-/,'dep:'),t:'قيد الإهلاك مترحل',a:'#assets'});
+ C.push({ok:has(/استهلاك مقدم|مقدم/,'prepaid:')||!(S.prepaid||[]).length,w:true,t:'إطفاء المصروفات المقدمة',a:'#prepaid'});
+ let rd=0;try{rd=(S.settings.recur||[]).reduce((x,r)=>x+recDue(r).filter(k=>k<=m).length,0)}catch(_){}C.push({ok:!rd,t:'القيود المتكررة مترحلة',d:rd?rd+' قيد مستحق':'',a:'#recur'});
+ C.push({ok:has(/إقفال|اقفال|جرد/,'close:'),t:'جرد المخزون وقيد إقفال المتاجرة',a:'#inventory'});
+ if([3,6,9,12].includes(+m.slice(5)))C.push({ok:false,w:true,t:'مراجعة الإقرار الضريبي للربع',d:'آخر شهر في الربع، راجع الإقرار قبل التقديم',a:'#vat'});
+ return C}
+V.close=()=>{const m=CLZ.m,C=clzChecks(m),done=C.filter(c=>c.ok).length,lt=lockTo(),locked=lt&&lt>=monthEnd(m),adm=['owner','admin'].includes(myRole());
+ return head('مساعد إقفال الشهر','خطوات الإقفال بتتفحص لوحدها من الدفاتر','')+
+ `<div class="bar"><label>الشهر<input type="month" id="clm" value="${m}"></label><span class="st">${lt?'الفترة مقفولة لحد <b>'+lt+'</b>':'مفيش فترة مقفولة'}</span></div>
+ <div class="card"><div class="clzp"><b>${done} من ${C.length} خطوة جاهزة</b><div class="bgbar"><i class="ok" style="width:${done/C.length*100}%"></i></div></div>
+ <div class="clzl">${C.map(c=>`<div class="clzi ${c.ok?'ok':c.w?'w':'bad'}" ${c.led?`data-led="${c.led}"`:c.a?`data-go="${c.a}"`:c.act?`data-act="${c.act}"`:''}><span class="clzc">${c.ok?'✓':c.w?'!':'✕'}</span><div><b>${c.t}</b>${c.d?`<small>${esc(c.d)}</small>`:''}</div><span class="st">${c.ok?'':'افتح ←'}</span></div>`).join('')}</div>
+ ${adm?`<div class="bar" style="margin-top:14px">${locked?`<button id="clUn">🔓 فتح الفترة</button>`:`<button class="p" id="clLock">🔒 قفل الشهر ${m}</button>`}<span class="st">قفل الشهر بيمنع أي حد يضيف أو يعدل أو يمسح قيد بتاريخ لحد آخر يوم فيه.</span></div>`:''}</div>`};
+V.close.bind=()=>{const g=id=>document.getElementById(id);g('clm').onchange=e=>{CLZ.m=e.target.value||CLZ.m;route()};
+ const l=g('clLock');if(l)l.onclick=async()=>{const C=clzChecks(CLZ.m),bad=C.filter(c=>!c.ok&&!c.w).length;if(!await ask((bad?'لسه فيه '+bad+' خطوة مش جاهزة. ':'')+'هيتقفل كل القيود لحد '+monthEnd(CLZ.m)+'. تقدر تفتحها تاني بعدين. أكمل؟','قفل الشهر'))return;S.settings.lockTo=monthEnd(CLZ.m);await saveSettings();route();toast('تم قفل الفترة لحد '+monthEnd(CLZ.m))};
+ const u=g('clUn');if(u)u.onclick=async()=>{const prev=ymAdd(CLZ.m,-1);if(!await ask('هتتفتح الفترة من '+CLZ.m+'-01. الشهور اللي قبلها هتفضل مقفولة. أكمل؟','فتح'))return;S.settings.lockTo=monthEnd(prev)<lockTo()?monthEnd(prev):lockTo();if(S.settings.lockTo>=CLZ.m+'-01')S.settings.lockTo=monthEnd(prev);await saveSettings();route();toast('تم فتح الفترة')}};
+
+
+/* lj-super3: قواعد البنك (تصنيف تلقائي لحركات الكشف) */
+const bkRules=()=>S.settings.bankRules||[];
+{const _g=bkGuess;bkGuess=function(r,bank){const h=vnorm((r.desc||'')+' '+(r.note||'')),out=r.dr>0;
+ for(const x of bkRules()){if(!x.kw||!A.has(+x.a))continue;if(x.dir==='in'&&out||x.dir==='out'&&!out)continue;if(h.includes(vnorm(x.kw))){x.hits=(x.hits||0)+1;return {a:+x.a,split:x.vat?1:0,rule:x.kw}}}
+ return _g.apply(this,arguments)}}
+function rulesSuggest(){const st=set(),H=bkHistory(st.bank),by=new Map(),tot=new Map();
+ for(const h of H)for(const w of h.t){if(w.length<3)continue;const k=w+'|'+(h.out?'out':'in');tot.set(k,(tot.get(k)||0)+1);const m=by.get(k)||new Map();m.set(h.a,(m.get(h.a)||0)+1);by.set(k,m)}
+ const have=new Set(bkRules().map(x=>vnorm(x.kw))),out=[];
+ for(const [k,m] of by){const n=tot.get(k);if(n<3)continue;const [a,c]=[...m].sort((x,y)=>y[1]-x[1])[0];if(c/n<0.9||!A.has(a))continue;const [w,dir]=k.split('|');if(have.has(w))continue;if(a===st.net||a===st.bank)continue;const an=vnorm(aname(a));if(/عموله دفع الكتروني|رسوم بنكيه/.test(an))continue;if(['مدين','دائن','تاجر','نقاط','بيع','شراء','عبر','حواله','ويب','ابو','markets','pos','عمليات','مدي','mada'].includes(w))continue;out.push({kw:w,dir,a,n})}
+ return out.sort((x,y)=>y.n-x.n).slice(0,25)}
+V.rules=()=>{const R=bkRules(),sg=rulesSuggest(),dn={in:'إيداع',out:'سحب',any:'الاتنين'};
+ return head('قواعد البنك','لما حركة في كشف البنك فيها الكلمة دي، تتصنف على الحساب ده لوحدها','')+
+ `<div class="card"><h3>القواعد (${R.length})</h3><div class="tw"><table><thead><tr><th>لو الوصف فيه</th><th>النوع</th><th>الحساب</th><th>ضريبة 15%</th><th>استُخدمت</th><th></th></tr></thead><tbody>
+ ${R.map((x,i)=>`<tr><td><b>${esc(x.kw)}</b></td><td>${dn[x.dir||'any']}</td><td>${x.a} - ${esc(aname(+x.a))}</td><td>${x.vat?'نعم':'—'}</td><td class="n">${x.hits||0}</td><td><button class="sm d" data-rdel="${i}">حذف</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">مفيش قواعد لسه</td></tr>'}</tbody></table></div>
+ <div class="bar" style="margin-top:10px"><input id="rkw" placeholder="كلمة في وصف الحركة (مثلاً: stc، كهرباء، مدد)" style="flex:1;min-width:180px"><select id="rdir"><option value="any">الاتنين</option><option value="out">سحب</option><option value="in">إيداع</option></select><input list="acclist" id="racc" placeholder="الحساب" style="flex:1;min-width:180px"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="rvat" style="min-height:auto"> فيه ضريبة</label><button class="p" id="radd">إضافة قاعدة</button></div></div>
+ <div class="card"><h3>✨ قواعد مقترحة من حركاتك السابقة</h3><p class="st">البرنامج لقى كلمات بتتكرر في كشف البنك وكانت بتروح لنفس الحساب كل مرة.</p><div class="tw"><table><thead><tr><th>الكلمة</th><th>النوع</th><th>الحساب</th><th>اتكررت</th><th></th></tr></thead><tbody>
+ ${sg.map((x,i)=>`<tr><td><b>${esc(x.kw)}</b></td><td>${dn[x.dir]}</td><td>${x.a} - ${esc(aname(x.a))}</td><td class="n">${x.n}</td><td><button class="sm" data-rsg="${i}">إضافة</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">مفيش اقتراحات</td></tr>'}</tbody></table></div>
+ ${sg.length?'<div class="bar" style="margin-top:8px"><button id="rsgAll">إضافة كل المقترحات</button></div>':''}</div>`};
+V.rules.bind=()=>{const g=id=>document.getElementById(id),sg=rulesSuggest();const put=async L=>{S.settings.bankRules=L;await saveSettings();route()};
+ g('radd').onclick=async()=>{const kw=g('rkw').value.trim(),a=parseAcc(g('racc').value);if(!kw||!a)return toast('اكتب الكلمة واختار الحساب');await put([...bkRules(),{kw,dir:g('rdir').value,a,vat:g('rvat').checked?1:0}]);toast('تمت إضافة القاعدة')};
+ document.querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{const L=[...bkRules()];L.splice(+b.dataset.rdel,1);await put(L)});
+ document.querySelectorAll('[data-rsg]').forEach(b=>b.onclick=async()=>{const x=sg[+b.dataset.rsg];await put([...bkRules(),{kw:x.kw,dir:x.dir,a:x.a,vat:0}])});
+ const all=g('rsgAll');if(all)all.onclick=async()=>{await put([...bkRules(),...sg.map(x=>({kw:x.kw,dir:x.dir,a:x.a,vat:0}))]);toast('تمت إضافة '+sg.length+' قاعدة')}};
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
