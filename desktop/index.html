@@ -281,6 +281,20 @@ body[data-pg=shifts] #sb input[type=date]{width:140px}
 .dcf>div{padding:5px 10px;font-size:11.5px;min-height:44px}.dcf>div+div{border-inline-start:1px solid #cfd8e3}.dcf b{color:#3b4a5c;display:block}
 .dcf img{height:34px;max-width:100%;display:block;margin-top:2px}.dcf small{display:block;font-size:10px;color:#5b6b7d}
 @media print{.dcpage{width:auto;padding:0}}
+
+/* lj-super1 */
+.aibox{margin:14px 0;border:1px solid var(--ld5);background:linear-gradient(180deg,var(--ld2),var(--ld9))}
+.aih{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.aih h3{margin:0}.aih .st{flex:1;min-width:160px}
+.btnl{display:inline-flex;align-items:center;padding:6px 12px;border-radius:10px;border:1px solid var(--ld5);text-decoration:none;color:inherit;background:var(--ld2)}
+.aig{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.aii{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--ld2);border:1px solid var(--ld5);border-inline-start:4px solid var(--ld14);cursor:pointer;line-height:1.6;font-size:14px}
+.aii:hover{background:var(--ld6)}.aii .aic{font-size:18px;line-height:1.4}
+.aii.bad{border-inline-start-color:var(--ld11);background:var(--ld19)}.aii.w{border-inline-start-color:var(--ld13);background:var(--ld20)}.aii.good{border-inline-start-color:var(--ld12);background:var(--ld18)}.aii.i{border-inline-start-color:var(--ld8)}
+.srr h4{margin:12px 0 4px;color:var(--ld4);font-size:13px}.srr{max-height:60vh;overflow:auto}
+.srx{display:flex;width:100%;gap:8px;align-items:center;text-align:start;background:var(--ld2);border:1px solid var(--ld5);border-radius:10px;padding:8px 10px;margin:3px 0;font-weight:400}
+.srx .n{margin-inline-start:auto;font-variant-numeric:tabular-nums}.srx:hover{background:var(--ld6)}
+.fcsvg text{font-family:inherit}#fcr{accent-color:var(--ld8)}.fcsvg{direction:ltr;width:100%;height:auto;background:var(--ld9);border-radius:12px;margin:10px 0}
+@media(max-width:700px){.aig{grid-template-columns:1fr}.srb{padding:4px 8px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -293,7 +307,7 @@ body[data-pg=shifts] #sb input[type=date]{width:140px}
  <div class="grp">الحسابات العامة</div>
  <a href="#coa"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg><span>شجرة الحسابات</span></a><a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>قيود اليومية</span></a><a href="#recur"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span>القيود المتكررة</span></a><a href="#ledger"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>كشف حساب</span></a>
  <div class="grp">التقارير</div>
- <a href="#tb"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>ميزان المراجعة</span></a><a href="#pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>قائمة الدخل</span></a><a href="#bs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M12 10v10"/></svg><span>المركز المالي</span></a><a href="#cf"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>التدفقات النقدية</span></a><a href="#vat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>الإقرار الضريبي</span></a><a href="#aging"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11h5M16 15h5M18 7h3"/></svg><span>الموردين والعملاء</span></a><a href="#audit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg><span>سجل التعديلات</span></a>
+ <a href="#tb"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>ميزان المراجعة</span></a><a href="#pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>قائمة الدخل</span></a><a href="#bs"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M12 10v10"/></svg><span>المركز المالي</span></a><a href="#cf"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span>التدفقات النقدية</span></a><a href="#fc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>توقع الكاش 30 يوم</span></a><a href="#vat"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>الإقرار الضريبي</span></a><a href="#aging"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11h5M16 15h5M18 7h3"/></svg><span>الموردين والعملاء</span></a><a href="#audit"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/></svg><span>سجل التعديلات</span></a>
  <div class="grp">العمليات</div>
  <a href="#shifts"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>مطابقة الشفتات</span></a><a href="#collect"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 2h3v16H5V5h3z"/><path d="M9 12l2 2 4-4M9 17h6"/></svg><span>نموذج التحصيل</span></a><a href="#assets"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>سجل الأصول</span></a><a href="#prepaid"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>المصروفات المقدمة</span></a><a href="#payroll"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11h5M19.5 8.5v5"/></svg><span>الرواتب</span></a><a href="#inventory"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg><span>المخزون والإقفال</span></a>
  <div class="grp">النظام</div>
@@ -1507,7 +1521,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.5.2';
+const LJ_VER='2.6.0';
 function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
@@ -2440,6 +2454,104 @@ async function coPrint2(mode){const s=coRow(CO.d,false);if(!s||!s.col||!(s.col.m
   await outPdf('نموذج التحصيل '+CO.d+'.pdf',doc.output('blob'),[pg],mode)}catch(x){toast('تعذر إنشاء النموذج')}finally{box.remove()}}
 window.coPrint2=coPrint2;
 {const _b=V.collect.bind;V.collect.bind=()=>{_b&&_b();const p=document.getElementById('coPr'),d=document.getElementById('coPdf');if(p)p.onclick=()=>coPrint2('print');if(d)d.onclick=()=>coPrint2()}}
+
+
+/* lj-super1: المساعد الذكي + البحث الذكي + توقع الكاش */
+const AIX={pct:0};
+function aiSumR(from,to,pred){let x=0;for(const l of LINES){if(l.d<from||l.d>to)continue;const a=A.get(l.a);if(a&&pred(a))x+=l.cr-l.dr}return x}
+function aiInsights(){const st=set(),t=today(),out=[],dn=dnum(t),isRev=a=>a.type==='إيرادات',isExp=a=>a.type.startsWith('مصروف');
+ const ld=[...LINES].reverse().find(l=>{const a=A.get(l.a);return a&&isRev(a)})?.d||t,ldn=dnum(ld);
+ // 1 المبيعات أسبوع مقابل أسبوع
+ const w1=aiSumR(dstr(ldn-6),ld,isRev),w0=aiSumR(dstr(ldn-13),dstr(ldn-7),isRev);
+ if(w0>0){const p=(w1-w0)/w0*100;out.push({lv:p>=3?'good':p<=-10?'bad':p<0?'w':'i',ic:'📈',t:`مبيعات آخر 7 أيام (حتى ${ld.slice(5)}) <b>${fmt(w1)}</b> ${p>=0?'أعلى':'أقل'} من الأسبوع اللي قبله بـ <b>${Math.abs(p).toFixed(1)}%</b>`,a:'#pl'})}
+ // 2 مصروفات غير معتادة
+ const m=ym(t),dd=+t.slice(8),dim=+monthEnd(m).slice(8),pm=[1,2,3].map(k=>ymAdd(m,-k));const odd=[];
+ for(const a of S.acc){if(!isExp(a))continue;let cur=0;const pr=[0,0,0];for(const l of LINES){if(l.a!==a.code)continue;const k=ym(l.d);const v=l.dr-l.cr;if(k===m)cur+=v;else{const i=pm.indexOf(k);if(i>=0)pr[i]+=v}}
+  const n=pr.filter(x=>Math.abs(x)>0.01).length;if(!n)continue;const avg=pr.reduce((x,y)=>x+y,0)/n,exp=avg*dd/dim;if(cur>exp*1.5&&cur-exp>500)odd.push([a,cur,avg])}
+ odd.sort((x,y)=>(y[1]-y[2])-(x[1]-x[2]));
+ for(const [a,cur,avg] of odd.slice(0,3))out.push({lv:'w',ic:'⚠️',t:`مصروف <b>${esc(a.name)}</b> الشهر ده ${fmt(cur)}، ومتوسطه الشهري ${fmt(avg)}. راجع الحركات`,led:a.code});
+ // 3 فروق الكاش في الشفتات
+ const from14=dstr(dn-14);let nd=0,sd=0;for(const s of S.shifts||[]){if(s.date<from14||s.shHide)continue;if(s.cashAct==null&&s.netAct==null)continue;const d=r2((+s.cashAct||0)-(+s.cash||0)+(+s.netAct||0)-(+s.net||0));if(d<-0.5){nd++;sd+=d}}
+ if(nd)out.push({lv:nd>=3||sd<-100?'bad':'w',ic:'💵',t:`فيه عجز في <b>${nd}</b> شفت خلال آخر 14 يوم، إجماليه <b>${fmt(sd)}</b>`,a:'#shifts'});
+ else out.push({lv:'good',ic:'💵',t:'مفيش عجز في الشفتات خلال آخر 14 يوم',a:'#shifts'});
+ // 4 شبكة وسيط لم تنزل البنك
+ const nb=bal(st.net,null,t);let n2=0;for(const l of LINES)if(l.a===st.net&&l.d>=dstr(ldn-1)&&l.dr>0)n2+=l.dr;
+ if(nb>Math.max(500,n2*1.5))out.push({lv:'w',ic:'🏦',t:`شبكة وسيط فيها <b>${fmt(nb)}</b> لسه ما نزلتش البنك، وده أكتر من مبيعات آخر يومين. استورد كشف البنك`,a:'#ledger',led:st.net});
+ // 5 آخر حركة بنك
+ const lb=[...LINES].reverse().find(l=>l.a===st.bank);if(lb){const g=dn-dnum(lb.d);if(g>3)out.push({lv:'w',ic:'🏦',t:`آخر حركة بنك مسجلة من <b>${g}</b> يوم (${lb.d}). حدّث كشف البنك`,act:'bank'})}
+ // 6 الضريبة
+ const vb=bal(st.vatAcc,null,t);{const q=Math.floor((+t.slice(5,7)-1)/3),qe=t.slice(0,4)+'-'+String(q*3+3).padStart(2,'0');const due=monthEnd(ymAdd(qe,1));
+  out.push({lv:vb<0?'i':'good',ic:'🧾',t:vb<0?`ضريبة قيمة مضافة مستحقة <b>${fmt(-vb)}</b>، وآخر موعد لإقرار الربع الحالي <b>${due}</b>`:`رصيد الضريبة قابل للاسترداد <b>${fmt(vb)}</b>`,a:'#vat'})}
+ // 7 نماذج التحصيل غير المعتمدة
+ const f7=dstr(dn-7),pend=(S.shifts||[]).filter(s=>s.date>=f7&&s.date<t&&!(s.col&&s.col.je)&&(+s.cash||+s.net)).map(s=>s.date.slice(5));
+ if(pend.length)out.push({lv:'i',ic:'📝',t:`<b>${pend.length}</b> يوم من آخر أسبوع نموذج التحصيل بتاعهم مش معتمد (${pend.join('، ')})`,a:'#collect'});
+ // 8 هامش الربح
+ const mf=m+'-01',lm=ymAdd(m,-1),s1=aiSumR(mf,t,isRev),s0=aiSumR(lm+'-01',monthEnd(lm),isRev);
+ {const ldd=+ld.slice(8),lmEnd=lm+'-'+String(Math.min(ldd,+monthEnd(lm).slice(8))).padStart(2,'0'),a1=ym(ld)===m?aiSumR(mf,ld,isRev):0,a0=aiSumR(lm+'-01',lmEnd,isRev);
+  if(a1>0&&a0>a1*0.2){const p=(a1-a0)/a0*100;out.push({lv:p>=0?'good':'w',ic:'💹',t:`مبيعات الشهر لحد يوم ${ldd}: <b>${fmt(a1)}</b>، ${p>=0?'أعلى':'أقل'} من نفس الفترة الشهر اللي فات بـ <b>${Math.abs(p).toFixed(1)}%</b>`,a:'#pl'})}}
+ // 9 قيود بدون مرفقات
+ const f30=dstr(dn-30),na=[...S.ent.values()].filter(e=>e.date>=f30&&!(e.att||[]).length&&e.lines.some(l=>{const a=A.get(l.a);return a&&(isExp(a)||a.type==='مشتريات')&&l.dr>0})).length;
+ if(na)out.push({lv:'i',ic:'📎',t:`<b>${na}</b> قيد مصروفات أو مشتريات في آخر 30 يوم من غير فاتورة مرفقة`,a:'#journal'});
+ // 10 الفحص
+ try{const iss=issues(),b=iss.filter(i=>i.lv==='bad').length;if(b)out.push({lv:'bad',ic:'🛠',t:`<b>${b}</b> ملاحظة في الدفاتر محتاجة تصحيح`,a:'#checks'})}catch(_){}
+ // 11 متكرر مستحق
+ try{const due=(S.settings.recur||[]).reduce((x,r)=>x+recDue(r).length,0);if(due)out.push({lv:'w',ic:'🔁',t:`<b>${due}</b> قيد متكرر مستحق ولسه ما اترحلش`,a:'#recur'})}catch(_){}
+ const ord={bad:0,w:1,i:2,good:3};return out.sort((a,b)=>ord[a.lv]-ord[b.lv])}
+function aiHtml(){let it=[];try{it=aiInsights()}catch(e){console.warn(e)}if(!it.length)return '';
+ return `<section class="card aibox"><div class="aih"><h3>✨ المساعد الذكي</h3><span class="st">بيقرأ دفاترك لوحده ويطلعلك اللي محتاج انتباهك</span><button class="sm" data-srch>🔍 بحث ذكي</button><a class="sm btnl" href="#fc">📊 توقع الكاش 30 يوم</a></div>
+ <div class="aig">${it.map(x=>`<div class="aii ${x.lv}" ${x.led?`data-led="${x.led}"`:x.a?`data-go="${x.a}"`:x.act?`data-act="${x.act}"`:''}><span class="aic">${x.ic}</span><span>${x.t}</span></div>`).join('')}</div></section>`}
+{const _d=V.dash,_bd=V.dash.bind;V.dash=()=>{const h=_d();const i=h.indexOf('<div class="kpis">');return i>0?h.slice(0,i)+aiHtml()+h.slice(i):h+aiHtml()};V.dash.bind=_bd}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!g.closest('.dlg')){location.hash=g.dataset.go;return}
+ const a=e.target.closest('.aii[data-act="bank"]');if(a){const b=document.querySelector('[data-bank]');b&&b.click()}});
+
+/* البحث الذكي */
+const MNS={'يناير':1,'فبراير':2,'مارس':3,'ابريل':4,'أبريل':4,'مايو':5,'يونيو':6,'يوليو':7,'اغسطس':8,'أغسطس':8,'سبتمبر':9,'اكتوبر':10,'أكتوبر':10,'نوفمبر':11,'ديسمبر':12};
+function srchRun(q){const qn=vnorm(q).trim();const R={p:[],a:[],e:[]};if(!qn)return R;let toks=qn.split(/\s+/).filter(Boolean);let mon=null,no=null,amt=null;
+ toks=toks.filter(w=>{for(const [k,v] of Object.entries(MNS))if(vnorm(k)===w){mon=v;return false}if(/^(قيد|رقم|#)$/.test(w))return false;return true});
+ const nums=toks.filter(w=>/^\d+(\.\d+)?$/.test(w));if(nums.length===1){no=+nums[0];amt=+nums[0]}const words=toks.filter(w=>!/^\d+(\.\d+)?$/.test(w));
+ document.querySelectorAll('nav a[href^="#"]').forEach(a=>{const tx=a.textContent.trim();if(tx&&words.length&&words.every(w=>vnorm(tx).includes(w)))R.p.push([a.getAttribute('href'),tx])});
+ for(const a of S.acc){const h=vnorm(a.code+' '+a.name+' '+(a.type||''));if((words.length&&words.every(w=>h.includes(w)))||(!words.length&&no!=null&&a.code===no))R.a.push(a)}
+ const ws=words.filter(w=>!R.a.some(a=>vnorm(a.name).includes(w))||true);
+ for(const e of S.ent.values()){if(mon&&+e.date.slice(5,7)!==mon&&!e.lines.some(l=>l.d&&+l.d.slice(5,7)===mon))continue;
+  const tot=e.lines.reduce((x,l)=>x+(+l.dr||0),0);let sc=0;
+  if(no!=null){if(e.no===no)sc+=100;else if(e.lines.some(l=>Math.abs((+l.dr||+l.cr||0)-amt)<0.005)||Math.abs(tot-amt)<0.005)sc+=40;else if(!words.length)continue}
+  if(words.length){const h=vnorm([e.no,e.doc,e.memo,e.ref,e.date,...e.lines.map(l=>(l.m||'')+' '+aname(l.a))].join(' '));if(!ws.every(w=>h.includes(w)))continue;sc+=10}
+  if(!sc&&!mon)continue;R.e.push([sc,e,tot])}
+ R.e.sort((a,b)=>b[0]-a[0]||(a[1].date<b[1].date?1:-1));R.e=R.e.slice(0,40);R.a=R.a.slice(0,8);R.p=R.p.slice(0,6);return R}
+function srchOpen(){const ov=modal(`<h3>🔍 بحث ذكي</h3><input id="sq" placeholder="اكتب أي حاجة: كهرباء نوفمبر، قيد 350، 1830، فودكس، شبكة…" autocomplete="off" style="width:100%;font-size:16px"><p class="st" style="margin:6px 0">ابحث في القيود والحسابات والصفحات. اسم الشهر بيفلتر بالشهر، والرقم بيدور على رقم القيد أو المبلغ.</p><div id="sr" class="srr"></div>`,true);
+ const q=ov.querySelector('#sq'),r=ov.querySelector('#sr');let first=null;
+ const draw=()=>{const R=srchRun(q.value);first=null;let h='';
+  if(R.p.length)h+=`<h4>الصفحات</h4>`+R.p.map(([href,tx])=>`<button class="srx" data-sp="${href}">📄 ${esc(tx)}</button>`).join('');
+  if(R.a.length)h+=`<h4>الحسابات</h4>`+R.a.map(a=>`<button class="srx" data-sa="${a.code}">📒 ${a.code} - ${esc(a.name)} <span class="n">${fmtS(bal(a.code,null,today()))}</span></button>`).join('');
+  if(R.e.length){const tt=R.e.reduce((x,y)=>x+y[2],0);h+=`<h4>القيود (${R.e.length}) · إجمالي ${fmt(tt)}</h4>`+R.e.map(([,e,tot])=>`<button class="srx" data-se="${e.no}"><b>قيد ${e.no}</b> <span class="st">${esc(e.date)}</span> ${esc((e.memo||e.doc||'').slice(0,70))} <span class="n">${fmt(tot)}</span></button>`).join('')}
+  r.innerHTML=h||(q.value.trim()?'<p class="empty">مفيش نتايج</p>':'');first=r.querySelector('.srx')};
+ q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter'&&first){e.preventDefault();first.click()}};
+ r.onclick=e=>{const b=e.target.closest('.srx');if(!b)return;ov.remove();
+  if(b.dataset.sp)location.hash=b.dataset.sp;else if(b.dataset.se)openEntry(+b.dataset.se);else if(b.dataset.sa){L.acc=+b.dataset.sa;if(location.hash==='#ledger')route();else location.hash='ledger'}};
+ setTimeout(()=>q.focus(),30)}
+window.srchOpen=srchOpen;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K'||e.key==='ك')){e.preventDefault();srchOpen()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-srch]')){e.preventDefault();srchOpen()}});
+new MutationObserver(()=>{const h=document.querySelector('header.top > div:first-child');if(h&&!h.querySelector('.srb')){const b=document.createElement('button');b.className='srb sm';b.setAttribute('data-srch','');b.title='بحث ذكي (Ctrl+K)';b.textContent='🔍 بحث';const t=h.querySelector('h2');t?h.insertBefore(b,t):h.append(b)}}).observe(document.body,{childList:true,subtree:true});
+
+/* توقع الكاش 30 يوم */
+function fcData(){const st=set(),t=today(),dn=dnum(t),cs=new Set(st.cashAccs||[]);const eq=new Set(S.acc.filter(a=>a.type==='حقوق الملكية').map(a=>a.code));
+ const start=(st.cashAccs||[]).reduce((x,c)=>x+bal(c,null,t),0);const H=60,from=dstr(dn-H);let inn=0,outt=0,own=0;
+ for(const e of S.ent.values()){if(e.date<from||e.date>t)continue;const ls=e.lines||[];if(!ls.some(l=>cs.has(l.a)))continue;if(ls.every(l=>cs.has(l.a)))continue;
+  const net=ls.filter(l=>cs.has(l.a)).reduce((x,l)=>x+(+l.dr||0)-(+l.cr||0),0);if(ls.some(l=>eq.has(l.a))){own+=net;continue}if(net>0)inn+=net;else outt+=-net}
+ const k=1+AIX.pct/100,ai=inn/H*k,ao=outt/H;const vb=bal(st.vatAcc,null,t);const q=Math.floor((+t.slice(5,7)-1)/3),qe=t.slice(0,4)+'-'+String(q*3+3).padStart(2,'0'),due=monthEnd(ymAdd(qe,1));const pq=monthEnd(ymAdd(qe,-2));
+ const days=[];let b=start,lo=start,loD=t;for(let i=1;i<=30;i++){const d=dstr(dn+i);b+=ai-ao;let note='';if(d===due&&vb<0){b+=vb;note='سداد الضريبة'}days.push({d,b,note});if(b<lo){lo=b;loD=d}}
+ return {start,ai,ao,own,days,lo,loD,end:days.at(-1).b,H,vb,due}}
+V.fc=()=>{const D=fcData();const W=760,Hh=220,vs=[D.start,...D.days.map(x=>x.b)],lo0=Math.min(...vs),hi0=Math.max(...vs),pad=Math.max(1,(hi0-lo0)*0.25),mn=lo0-pad,mx=hi0+pad;
+ const X=i=>W-20-i*(W-40)/30,Y=v=>Hh-20-(v-mn)/(mx-mn||1)*(Hh-40);const pts=[[0,D.start],...D.days.map((x,i)=>[i+1,x.b])].map(([i,v])=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+ const wk=[7,14,21,30].map(n=>D.days[n-1]);
+ return head('توقع الكاش 30 يوم','توقع تقديري من حركة آخر '+D.H+' يوم + سداد الضريبة','')+
+ `<div class="kpis"><div class="kpi"><span>الكاش والبنوك دلوقتي</span><b>${fmtS(D.start)}</b></div><div class="kpi"><span>متوسط الداخل يومياً</span><b>${fmtS(D.ai)}</b></div><div class="kpi"><span>متوسط الخارج يومياً</span><b>${fmtS(D.ao)}</b></div><div class="kpi"><span>المتوقع بعد 30 يوم</span><b>${fmtS(D.end)}</b></div><div class="kpi"><span>أقل رصيد متوقع</span><b>${fmtS(D.lo)}</b><small class="st">${D.loD}</small></div></div>
+ <div class="card"><div class="bar" style="align-items:center"><b>ماذا لو؟</b><label style="flex:1;min-width:220px">تغيّر المبيعات <b id="fcp">${AIX.pct>0?'+':''}${AIX.pct}%</b><input type="range" id="fcr" min="-50" max="50" step="5" value="${AIX.pct}" style="width:100%"></label></div>
+ <svg viewBox="0 0 ${W} ${Hh}" class="fcsvg">${mn<0&&mx>0?`<line x1="20" x2="${W-20}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ld11)" stroke-dasharray="4 4"/>`:''}<text x="${X(0)}" y="${Y(D.start)+24}" text-anchor="end" font-size="13" fill="var(--ld4)">اليوم ${fmt(D.start)}</text><text x="${X(30)}" y="${Y(D.end)-10}" text-anchor="start" font-size="13" font-weight="700" fill="var(--ld8)">بعد 30 يوم ${fmt(D.end)}</text><polyline points="${pts}" fill="none" stroke="var(--ld8)" stroke-width="3" stroke-linejoin="round"/>${D.days.map((x,i)=>x.note?`<circle cx="${X(i+1)}" cy="${Y(x.b)}" r="5" fill="var(--ld11)"><title>${x.note}</title></circle>`:'').join('')}</svg>
+ <table><thead><tr><th>بعد</th><th>التاريخ</th><th>الرصيد المتوقع</th></tr></thead><tbody>${wk.map((x,i)=>`<tr><td>${[7,14,21,30][i]} يوم</td><td>${x.d}</td><td class="n">${fmtS(x.b)}</td></tr>`).join('')}</tbody></table>
+ <p class="st">الحساب: الرصيد الحالي لحسابات النقدية والبنوك + (متوسط المقبوضات − متوسط المدفوعات) لكل يوم. تحويلات المالك (${fmt(D.own)}) والتحويلات بين الصناديق مش داخلة في المتوسط.${D.vb<0?' سداد الضريبة '+fmt(-D.vb)+' محسوب يوم '+D.due+' لو جوه الفترة.':''}</p></div>`};
+V.fc.bind=()=>{const r=document.getElementById('fcr');if(r)r.onchange=r.oninput=()=>{AIX.pct=+r.value;route()}};
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
