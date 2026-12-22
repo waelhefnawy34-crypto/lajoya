@@ -1059,7 +1059,7 @@ function lockNow(){const pin=S.settings.pin;if(!pin||LK.on)return;LK.on=true;doc
   else{LK.fails++;inp.value='';if(LK.fails>=5){LK.until=Date.now()+30000*Math.pow(2,LK.fails-5)}d.querySelector('#lke').textContent='الرقم السري غير صحيح'}}}
 function idle(){clearTimeout(LK.t);const m=+(S.settings.autoLock?(S.settings.lockMin||10):0);if(S.settings.pin&&m>0)LK.t=setTimeout(lockNow,m*60000)}
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(!LK.on)idle()},{passive:true}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)LK.hid=Date.now();else if(LK.hid&&S.settings.pin&&Date.now()-LK.hid>(+(S.settings.autoLock?(S.settings.lockMin||10):0))*60000)lockNow()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)LK.hid=Date.now();else if(LK.hid&&S.settings.pin&&S.settings.autoLock&&+(S.settings.lockMin||10)>0&&Date.now()-LK.hid>(+(S.settings.lockMin||10))*60000)lockNow()});
 async function setPin(){const cur=S.settings.pin;const ov=modal(`<h3>${cur?'تغيير الرقم السري':'تعيين رقم سري'}</h3><div class="grid">${cur?'<label>الرقم الحالي<input id="p0" type="password" inputmode="numeric"></label>':''}
  <label>الرقم الجديد (4 أرقام أو أكثر)<input id="p1" type="password" inputmode="numeric"></label><label>تأكيد الرقم<input id="p2" type="password" inputmode="numeric"></label>
  <label>القفل التلقائي بعد (دقائق)<input id="p3" type="number" min="0" value="${+(S.settings.autoLock?(S.settings.lockMin||10):0)}"></label></div>
@@ -1609,8 +1609,9 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.8.2';
-function ljAutoApply(fn){/* lj-stay2: التحديث يتطبق بس لما البرنامج في الخلفية، عشان ما يقفل الصفحة وانت شغال */let done=false;const go=()=>{if(done)return;done=true;try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()};document.addEventListener('visibilitychange',()=>{if(document.hidden)go()})}
+const LJ_VER='2.8.3';
+function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
 window.ljUpdateReady=v=>updBanner('تحديث جديد جاهز ('+v+')',()=>lj.applyUpdate());
 if(window.__ljUpd)window.ljUpdateReady(window.__ljUpd);
