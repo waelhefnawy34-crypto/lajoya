@@ -424,6 +424,15 @@ p.st.rec{color:#b3261e;font-weight:600}
 
 /* lj-perpre */
 .pprel select{min-height:44px;min-width:150px;font-weight:600}
+
+/* lj-prprint */
+.prpage{width:1400px;background:#fff;color:#000;padding:40px 30px 50px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+.prh{display:flex;direction:ltr;align-items:center;justify-content:space-between;margin:10px 20px 40px}.prh>div{direction:rtl}.prpage *{letter-spacing:normal!important;text-transform:none!important}.prtb th{font-size:17px!important;color:#000!important}.prtb tbody tr{background:#fff!important}
+.prlogo{background:#5a1f12;color:#e9d3c4;letter-spacing:6px;font-size:16px;padding:24px 18px;min-width:130px;text-align:center}
+.prti,.prmo{font-size:22px;font-weight:700;text-decoration:underline;text-underline-offset:6px}.prmo{order:0}
+.prtb{width:100%;border-collapse:collapse;font-size:17px}.prtb th,.prtb td{border:1.5px solid #222;padding:8px 6px;text-align:center}
+.prtb th{background:#ffffcc;font-weight:600}.prtb td.nm{white-space:nowrap}.prtb td.net,.prtb tr.tt td{background:#ffffcc;font-weight:700}.prtb tr.tt td[colspan]{background:#ffffcc}
+.prsg{display:flex;justify-content:space-between;margin:70px 60px 0;font-size:17px}.prsg div{text-align:center;width:220px}.prsg i{display:block;border-bottom:2px dotted #000;margin-top:40px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1668,7 +1677,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.9.0';
+const LJ_VER='2.9.1';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -3085,6 +3094,31 @@ window.srchRun=srchRun;
  if(srchOpen._mic){srchOpen._mic=false;setTimeout(()=>M.start(),120)}}}
 window.srchOpen=srchOpen;
 window.srchVoice=()=>{srchOpen._mic=true;srchOpen()};
+
+
+/* lj-prprint: طباعة مسير الرواتب لكل شهر بشكل نموذج لاجويا */
+const PR_MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const arDig=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+async function prPrint(mode,month){const m=month||PR.m;const run=S.payroll.find(p=>p.month===m);if(!run){toast('مفيش مسير لشهر '+m);return}
+ toast('جاري تجهيز المسير…');try{await loadJs(LIB.h2c);await loadJs(LIB.jspdf)}catch(x){return toast(x.message)}
+ const v=x=>Math.abs(+x||0)<0.005?'-':fmt(+x);const T={b:0,a:0,d:0,g:0,n:0};
+ const rows=run.rows.map(r=>{const e=S.employees.find(x=>x.id===r.emp)||{};const c=prRow(r);const al=c.gross-(+r.basic||0),dd=(+r.adv||0)+(+r.ded||0),gs=+r.gosi||0;
+  T.b+=+r.basic||0;T.a+=al;T.d+=dd;T.g+=gs;T.n+=c.net;
+  return `<tr><td>${esc(r.emp)}</td><td>${esc(e.iqama||'')}</td><td class="nm">${esc(e.name||r.emp)}</td><td>${esc(e.nat||'')}</td><td>${esc(e.spons||'')}</td><td>${esc(e.branch||'')}</td><td>${v(r.basic)}</td><td>${v(al)}</td><td>${v(dd)}</td><td>${v(gs)}</td><td class="net">${v(c.net)}</td></tr>`}).join('');
+ const [y,mm]=m.split('-');const ttl=PR_MN[+mm-1]+'-'+arDig(y);
+ const box=document.createElement('div');box.className='pdfwrap';document.body.append(box);const pg=document.createElement('div');pg.className='prpage';pg.dir='rtl';
+ pg.innerHTML=`<div class="prh"><div class="prti">مسير الرواتب</div><div class="prmo">${ttl}</div><div class="prlogo" style="letter-spacing:6px!important">LA JOYA</div></div>
+ <table class="prtb"><thead><tr><th>رقم<br>الموظف</th><th>رقم الهوية/الإقامة</th><th>اسم الموظف</th><th>الجنسية</th><th>الكفالة</th><th>الفرع</th><th>الراتب الأساسي</th><th>البدلات</th><th>الخصومات</th><th>التأمينات<br>الاجتماعية</th><th>صافي الراتب</th></tr></thead>
+ <tbody>${rows}<tr class="tt"><td colspan="6"></td><td>${fmt(T.b)}</td><td>${fmt(T.a)}</td><td>${fmt(T.d)}</td><td>${fmt(T.g)}</td><td>${fmt(T.n)}</td></tr></tbody></table>
+ <div class="prsg"><div>مدير التشغيل<i></i></div><div>المحاسب<i></i></div><div>المدير العام<i></i></div></div>`;
+ box.append(pg);try{const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'l',unit:'mm',format:'a4'});const c=await html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false});
+  let w=281,h=c.height*w/c.width;if(h>194){w=w*194/h;h=194}doc.addImage(c.toDataURL('image/jpeg',.93),'JPEG',(297-w)/2,8,w,h);
+  await outPdf('مسير الرواتب '+m+'.pdf',doc.output('blob'),[pg],mode)}catch(x){toast('تعذر إنشاء المسير')}finally{box.remove()}}
+window.prPrint=prPrint;
+{const _v=V.payroll,_b=V.payroll.bind;V.payroll=()=>_v().replace(/(<div class="bar"><label>مسير شهر<select id="pm">[\s\S]*?<\/select><\/label>)/,'$1<button id="prPr" class="p">🖨 طباعة مسير الشهر</button><button id="prPdf">📄 PDF</button>');
+ V.payroll.bind=()=>{_b&&_b();const p=document.getElementById('prPr'),d=document.getElementById('prPdf');if(p)p.onclick=()=>prPrint('print');if(d)d.onclick=()=>prPrint()}}
+{const _e=editEmp;editEmp=function(i){_e(i);const ov=[...document.querySelectorAll('.ov')].pop();const g=ov&&ov.querySelector('.grid');if(!g)return;const e=i!=null?S.employees[i]:{};
+ g.insertAdjacentHTML('beforeend',[['iqama','رقم الهوية/الإقامة'],['nat','الجنسية'],['spons','الكفالة']].map(([k,l])=>`<label>${l}<input data-k="${k}" value="${esc(e[k]||'')}" ${k==='spons'?'list="sponsL"':''}></label>`).join('')+'<datalist id="sponsL"><option>على الكفالة</option><option>خارج الكفالة</option><option>على التأمينات</option></datalist>')}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
