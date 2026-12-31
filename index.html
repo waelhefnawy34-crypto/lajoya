@@ -438,7 +438,7 @@ p.st.rec{color:#b3261e;font-weight:600}
 .prtile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:220px;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;text-align:right}
 .prtile:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.14);border-color:var(--acc,#1f6b47)}
 .prtile .prt-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.prtile .prt-h b{font-size:20px}
-.prtile .prt-n{background:linear-gradient(135deg,var(--acc,#1f6b47),#0d3a25);color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.prtile .prt-n{background:linear-gradient(135deg,var(--acc,#1f6b47),color-mix(in srgb,var(--acc,#1f6b47) 55%,#000));color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .prtile .prt-n span{font-size:13px;opacity:.85}.prtile .prt-n b{font-size:26px;font-variant-numeric:tabular-nums}
 .prtile .prt-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prtile .prt-g div{display:flex;flex-direction:column;font-size:12px;opacity:.9}.prtile .prt-g b{font-size:15px}
 .prtile .prt-f{font-size:12px;opacity:.7;margin-top:auto}
@@ -468,6 +468,53 @@ p.st.rec{color:#b3261e;font-weight:600}
 .ecz{opacity:.45;font-weight:400}.ecx{font-style:normal;font-size:11px;padding:1px 7px;border-radius:10px;margin-inline-start:4px}.ecx.bad{background:#fde2df;color:#a3261a}.ecx.w{background:#fff3c4;color:#7a5b00}
 .ec-ed{margin:0 16px 14px;align-self:flex-start;background:#fde7ee!important;color:#ad1457!important;border-color:#f3c1cf!important}
 @media(max-width:600px){.ecards{grid-template-columns:1fr}}
+
+body.odoo{background:#f4f2f4;font-size:14px;--acc:#714b67;--acc2:#8f6a86}
+body.odoo a{color:#714b67}body.odoo .tag.ok{background:#e6f4ea;color:#1e7b3c}
+body.odoo #nav,body.odoo .bnav,body.odoo header.top .bkb,body.odoo header.top .menu,body.odoo header.top .thm,body.odoo header.top .lgout,body.odoo header.top .lockb,body.odoo #ljFlags,body.odoo .xbar,body.odoo header.top [data-srch]{display:none!important}
+#odTop [data-thm]{font-size:0;color:#fff}#odTop [data-thm] svg{width:17px;height:17px;stroke:#fff}#odTop .odm:empty{display:none}
+body.odoo .app{display:block}
+body.odoo main{max-width:none;padding:62px 22px 70px}
+#odTop{position:fixed;top:0;inset-inline:0;height:46px;z-index:70;display:flex;align-items:center;gap:6px;padding:0 10px;background:#714b67;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+#odTop a{color:#fff;text-decoration:none}
+#odTop .odg{display:grid;place-items:center;width:38px;height:38px;border-radius:6px}#odTop .odg:hover{background:rgba(255,255,255,.14)}
+#odTop .odan{font-size:16px;padding:0 6px 0 14px;white-space:nowrap}
+#odTop .odm{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+#odTop .odm a{flex:0 0 auto;padding:12px 11px;font-size:13.5px;white-space:nowrap;opacity:.88;border-bottom:3px solid transparent}
+#odTop .odm a:hover{background:rgba(255,255,255,.1);opacity:1}#odTop .odm a.on{opacity:1;border-bottom-color:#f3c6e4;font-weight:700}
+#odTop .odr{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+#odTop .odb{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:6px;font-size:15px}#odTop .odb:hover{background:rgba(255,255,255,.14)}#odTop .odx{color:#ffb3b3}
+#odTop .odu{width:30px;height:30px;border-radius:50%;background:#f39c12;display:grid;place-items:center;font-weight:700;margin-inline-start:6px}
+body.odoo header.top{background:#fff;margin:-16px -22px 16px;padding:10px 22px;border-bottom:1px solid #dee2e6;gap:10px}
+body.odoo header.top h2{font-size:18px;margin:0;font-weight:600}
+body.odoo header.top .odbc{color:#714b67;text-decoration:none;font-weight:500}body.odoo header.top .odsl{color:#999;font-weight:400}
+body.odoo header.top .st{font-size:12px}
+body.odoo .card{border-radius:6px;box-shadow:none;border:1px solid #dee2e6;background:#fff}
+body.odoo .kpi{border-radius:6px;box-shadow:none;border:1px solid #dee2e6;padding:10px 14px;background:#fff}
+body.odoo .kpi b{font-size:19px}
+body.odoo button,body.odoo .btn{border-radius:4px;min-height:32px;padding:4px 12px;font-size:13.5px}
+body.odoo button.p{background:#714b67;border-color:#714b67;color:#fff}
+body.odoo table{font-size:13.5px}body.odoo th{background:#f8f9fa;font-weight:600;color:#444}body.odoo td,body.odoo th{padding:7px 10px}
+body.odoo tbody tr:hover td{background:#f7f1f6}
+.odhome{min-height:calc(100vh - 120px);display:flex;flex-direction:column;align-items:center;padding:30px 10px;background:radial-gradient(circle at 20% 0%,#e6f3ec,transparent 60%),radial-gradient(circle at 90% 100%,#efe9fb,transparent 55%);margin:-16px -22px;border-radius:0}
+.odhq{font-size:22px;font-weight:700;text-align:center;display:flex;flex-direction:column}.odhq small{font-size:13px;font-weight:400;opacity:.65}
+.odsr{all:unset;cursor:pointer;margin:18px 0 30px;width:min(560px,92%);background:#fff;border:1px solid #dee2e6;border-radius:24px;padding:11px 20px;color:#777;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.odgrid{display:grid;grid-template-columns:repeat(5,120px);gap:26px 30px;justify-content:center}
+.odapp{display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;color:inherit;padding:8px;border-radius:12px;transition:transform .12s}
+.odapp:hover{transform:translateY(-3px)}
+.odai{width:78px;height:78px;border-radius:18px;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.odapp b{font-size:14px;font-weight:600;text-align:center}
+@media print{#odTop{display:none!important}body.odoo main{padding:0!important}}
+body.prnmode #odTop{display:none!important}
+@media(max-width:700px){body.odoo main{padding:100px 12px 80px}#odTop{flex-wrap:wrap;height:auto;padding:4px 6px}#odTop .odm{order:5;flex:1 0 100%;border-top:1px solid rgba(255,255,255,.15)}#odTop .odm a{padding:9px 10px}
+ body.odoo header.top{margin:-16px -12px 12px;padding:8px 12px}.odhome{margin:-16px -12px}.odgrid{grid-template-columns:repeat(3,1fr);gap:18px 10px;width:100%}.odai{width:64px;height:64px;border-radius:16px}.odapp b{font-size:12.5px}body.odoo .bnav{display:none!important}}
+.emptile{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#f06292,#d81b60 60%,#ad1457);color:#fff;box-shadow:0 6px 18px rgba(214,51,96,.25);margin-bottom:14px}
+.emptile:hover{filter:brightness(1.05)}.emp-ic{width:66px;height:66px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.emp-tx{display:flex;flex-direction:column}.emp-tx b{font-size:21px}.emp-tx span{font-size:13px;opacity:.92}
+.emp-kp{display:flex;gap:22px;margin-inline-start:auto}.emp-kp div{display:flex;flex-direction:column}.emp-kp span{font-size:12px;opacity:.85}.emp-kp b{font-size:18px;font-variant-numeric:tabular-nums}
+.emp-ar{background:rgba(255,255,255,.22);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700}
+.empt th{background:#fde7ee!important;color:#880e4f}.empt td{white-space:nowrap}.empt tr.eoff td{opacity:.55}
+@media(max-width:600px){.emp-kp{margin:0;gap:14px;width:100%;justify-content:space-between}.emp-kp b{font-size:15px}.emp-ar{width:100%;text-align:center}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1712,7 +1759,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.9.4';
+const LJ_VER='2.9.5';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -3170,8 +3217,12 @@ window.prPrint=prPrint;
   <dl class="ec-dl"><dt>رقم الهوية/الإقامة</dt><dd>${v(e.iqama)}</dd><dt>انتهاء الإقامة</dt><dd>${v(e.iqExp)}${ex(e.iqExp)}</dd><dt>الجنسية</dt><dd>${v(e.nat)}</dd><dt>الكفالة</dt><dd>${v(e.spons)}</dd><dt>الفرع</dt><dd>${v(e.branch)}</dd><dt>الجوال</dt><dd>${v(e.phone)}</dd><dt>تاريخ المباشرة</dt><dd>${v(e.start)}</dd></dl>
   <button class="ec-ed" data-emp="${i}">✏️ تعديل البيانات</button></div>`};
  const _v=V.payroll,_b=V.payroll.bind;V.payroll=()=>{const h=_v();const a=h.indexOf('<div class="card"><h3 style="margin:0 0 8px">الموظفون</h3>');if(a<0)return h;const b=h.indexOf('</table></div></div>',a);if(b<0)return h;
-  return h.slice(0,a)+`<div class="card"><h3 style="margin:0 0 8px">الموظفون <span class="st">(${S.employees.length})</span></h3><div class="ecards">${S.employees.map(card).join('')}</div></div>`+h.slice(b+'</table></div></div>'.length)};
- V.payroll.bind=_b;}
+  const E=S.employees,act=E.filter(e=>!e.status||e.status==='نشط'),tb=E.reduce((q,e)=>q+(+e.basic||0),0),ta=E.reduce((q,e)=>q+(+e.allow||0),0),soon=E.filter(e=>e.iqExp&&dnum(e.iqExp)-dnum(today())<60).length;
+  const tile=`<button class="emptile" id="empTg"><span class="emp-ic"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5c3 0 5.5 2 5.5 5"/></svg></span><div class="emp-tx"><b>الموظفون</b><span>${E.length} موظف · ${act.length} نشط${soon?' · ⚠️ '+soon+' إقامة قربت تخلص':''}</span></div><div class="emp-kp"><div><span>الأساسي</span><b>${fmt(tb)}</b></div><div><span>البدلات</span><b>${fmt(ta)}</b></div><div><span>الإجمالي الشهري</span><b>${fmt(tb+ta)}</b></div></div><span class="emp-ar">${PR.emp?'▲ إخفاء':'▼ عرض البيانات'}</span></button>`;
+  const v=x=>x!=null&&x!==''?esc(x):'<span class="ecz">—</span>';
+  const tbl=PR.emp?`<div class="card scroll empt"><table><thead><tr><th>الرقم</th><th>صورة</th><th>الاسم</th><th>الوظيفة</th><th>رقم الهوية/الإقامة</th><th>انتهاء الإقامة</th><th>الجنسية</th><th>الكفالة</th><th>الفرع</th><th>الجوال</th><th>تاريخ المباشرة</th><th class="n">الأساسي</th><th class="n">البدلات</th><th class="n">الإجمالي</th><th>الحالة</th><th></th></tr></thead><tbody>${E.map((e,i)=>`<tr class="${e.status&&e.status!=='نشط'?'eoff':''}"><td>${esc(e.id)}</td>${phCell(e,'emp',i)}<td><b>${esc(e.name||'')}</b></td><td>${v(e.job)}</td><td>${v(e.iqama)}</td><td class="dt">${v(e.iqExp)}${ex(e.iqExp)}</td><td>${v(e.nat)}</td><td>${v(e.spons)}</td><td>${v(e.branch)}</td><td>${v(e.phone)}</td><td class="dt">${v(e.start)}</td><td class="n">${fmt(e.basic)}</td><td class="n">${fmt(e.allow)}</td><td class="n"><b>${fmt((+e.basic||0)+(+e.allow||0))}</b></td><td>${v(e.status)}</td><td><button class="sm" data-emp="${i}">تعديل</button></td></tr>`).join('')}<tr class="tot"><td colspan="11">الإجمالي (${E.length} موظف)</td><td class="n">${fmt(tb)}</td><td class="n">${fmt(ta)}</td><td class="n">${fmt(tb+ta)}</td><td colspan="2"></td></tr></tbody></table></div>`:'';
+  return h.slice(0,a)+`<div class="card" style="padding:0;border:0;background:none;box-shadow:none"><h3 style="margin:0 0 8px">الموظفون</h3>${tile}${tbl}</div>`+h.slice(b+'</table></div></div>'.length)};
+ V.payroll.bind=()=>{_b&&_b();const t=document.getElementById('empTg');if(t)t.onclick=()=>{PR.emp=!PR.emp;route()}};}
 
 /* lj-prtiles */
 {const AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -3247,6 +3298,38 @@ V.yclose.bind=()=>{const y=YC.y;const sel=document.getElementById('ycy');if(sel)
    const no=await postEntry(lines,{date:y+'-12-31',doc:'إقفال '+y,memo:'قيد إقفال الإيرادات والمصروفات لسنة '+y,src:'yclose:'+y});ov.close();route();toast('تم ترحيل قيد الإقفال رقم '+no)}};
  const Lk=document.querySelector('[data-yca="lock"]');if(Lk)Lk.onclick=async()=>{const bad=ycSteps(y).filter(s=>!s.ok&&!s.w).length;if(!await ask((bad?'لسه فيه '+bad+' خطوة ناقصة. ':'')+'هيتقفل كل القيود لحد '+y+'-12-31. أكمل؟','قفل السنة'))return;S.settings.lockTo=y+'-12-31';await saveSettings();route();toast('تم قفل سنة '+y)};
  const U=document.querySelector('[data-yca="unlock"]');if(U)U.onclick=async()=>{if(!await ask('هتتفتح سنة '+y+' من أول ديسمبر، والشهور اللي قبله هتفضل مقفولة. أكمل؟','فتح'))return;S.settings.lockTo=y+'-11-30';await saveSettings();route();toast('تم فتح ديسمبر '+y)}};
+
+
+/* lj-odoo: شكل احترافي على طريقة أودو (تطبيقات + شريط علوي) */
+const OD_APPS=[
+ {id:'acc',n:'المحاسبة',c:['#7b5cd6','#5a3fb5'],i:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',p:[['dash','لوحة التحكم'],['journal','القيود'],['ledger','كشف حساب'],['coa','شجرة الحسابات'],['recur','القيود المتكررة'],['checks','فحص ومطابقة']]},
+ {id:'sales',n:'المبيعات',c:['#f39c12','#d35400'],i:'<path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',p:[['daily','التقرير اليومي'],['shifts','مطابقة الشفتات'],['collect','نموذج التحصيل']]},
+ {id:'bank',n:'البنك والنقدية',c:['#1abc9c','#0e8c73'],i:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',p:[['fc','توقع الكاش'],['cf','التدفقات النقدية'],['rules','قواعد البنك']]},
+ {id:'hr',n:'الموظفين',c:['#e84393','#c2185b'],i:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5c3 0 5.5 2 5.5 5"/>',p:[['payroll','الرواتب والموظفين']]},
+ {id:'inv',n:'المخزون',c:['#3498db','#1f6fb2'],i:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',p:[['inventory','المخزون والجرد']]},
+ {id:'ast',n:'الأصول',c:['#16a085','#0b6e5b'],i:'<path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/>',p:[['assets','سجل الأصول'],['prepaid','المصروفات المقدمة']]},
+ {id:'rep',n:'التقارير',c:['#2ecc71','#1f8a55'],i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',p:[['tb','ميزان المراجعة'],['pl','قائمة الدخل'],['bs','المركز المالي'],['fa','التحليل المالي'],['be','نقطة التعادل'],['budget','الموازنة']]},
+ {id:'tax',n:'الضريبة والذمم',c:['#e74c3c','#b03a2e'],i:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',p:[['vat','الإقرار الضريبي'],['aging','الموردين والعملاء']]},
+ {id:'cls',n:'الإقفال',c:['#34495e','#1c2833'],i:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',p:[['close','إقفال الشهر'],['yclose','إقفال السنة']]},
+ {id:'set',n:'الإعدادات',c:['#95a5a6','#5d6d6e'],i:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',p:[['settings','الإعدادات'],['users','المستخدمين'],['backup','النسخ الاحتياطي'],['audit','سجل التعديلات']]}];
+const odOn=()=>localStorage.getItem('lj-odoo')!=='0';
+const odApp=h=>OD_APPS.find(a=>a.p.some(p=>p[0]===h));
+const odIco=(a,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${a.i}</svg>`;
+V.apps=()=>{const q=(new Date().getHours()<12?'صباح الخير':'مساء الخير');
+ return `<div class="odhome"><div class="odhq">${q} 👋<small>اختار التطبيق اللي عايز تشتغل عليه</small></div><button class="odsr" id="odsr">🔍 ابحث في كل البرنامج… (Ctrl+K)</button>
+ <div class="odgrid">${OD_APPS.filter(a=>a.p.some(p=>typeof canPage!=='function'||canPage(p[0]))).map(a=>`<a class="odapp" href="#${a.p[0][0]}"><span class="odai" style="background:linear-gradient(140deg,${a.c[0]},${a.c[1]})">${odIco(a,40)}</span><b>${a.n}</b></a>`).join('')}</div></div>`};
+V.apps.bind=()=>{const s=document.getElementById('odsr');if(s)s.onclick=()=>{try{srchOpen()}catch(e){}}};
+function odBar(){let b=document.getElementById('odTop');if(!b){b=document.createElement('div');b.id='odTop';document.body.prepend(b)}
+ const h=location.hash.slice(1)||'dash',a=odApp(h);
+ b.innerHTML=`<a class="odg" href="#apps" title="التطبيقات"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg></a>
+ <b class="odan">${a?a.n:h==='apps'?'حسابات لاجويا':''}</b><div class="odm">${a?a.p.filter(p=>typeof canPage!=='function'||canPage(p[0])).map(p=>`<a href="#${p[0]}" class="${p[0]===h?'on':''}">${p[1]}</a>`).join(''):''}</div>
+ <div class="odr"><button class="odb" data-odact="srch" title="بحث">🔍</button><button class="odb" data-odact="new" title="قيد جديد">＋</button><button class="odb" data-lock title="قفل البرنامج">🔒</button><button class="odb odx" data-logout title="خروج">⏻</button><span class="odu">${esc(((S.settings||{}).company||'لاجويا').slice(0,1))}</span></div>`;
+ b.querySelectorAll('[data-odact]').forEach(x=>x.onclick=()=>{try{x.dataset.odact==='srch'?srchOpen():openEntry()}catch(e){}})}
+{const r=route;route=function(){if(!odOn()){document.body.classList.remove('odoo');const t=document.getElementById('odTop');if(t)t.remove();return r()}
+ document.body.classList.add('odoo');const h=location.hash.slice(1);if(!h){location.hash='apps';return}r();odBar();
+ const a=odApp(h),ht=document.querySelector('#main header.top h2');if(a&&ht&&!ht.querySelector('.odbc'))ht.insertAdjacentHTML('afterbegin',`<a class="odbc" href="#${a.p[0][0]}">${a.n}</a><span class="odsl"> / </span>`)}}
+window.ljOdoo=on=>{localStorage.setItem('lj-odoo',on?'1':'0');if(!on&&location.hash==='#apps')location.hash='dash';route()};
+{const _s=V.settings,_sb=V.settings.bind;V.settings=()=>_s()+`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">شكل البرنامج</h3><div class="bar"><button class="${odOn()?'':'p'}" id="odOff">الشكل القديم (القائمة الجانبية)</button><button class="${odOn()?'p':''}" id="odOnB">شكل أودو (التطبيقات)</button></div></div>`;V.settings.bind=()=>{_sb&&_sb();const a=document.getElementById('odOff'),b=document.getElementById('odOnB');if(a)a.onclick=()=>ljOdoo(false);if(b)b.onclick=()=>ljOdoo(true)}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
