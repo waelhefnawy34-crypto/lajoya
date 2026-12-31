@@ -433,6 +433,18 @@ p.st.rec{color:#b3261e;font-weight:600}
 .prtb{width:100%;border-collapse:collapse;font-size:17px}.prtb th,.prtb td{border:1.5px solid #222;padding:8px 6px;text-align:center}
 .prtb th{background:#ffffcc;font-weight:600}.prtb td.nm{white-space:nowrap}.prtb td.net,.prtb tr.tt td{background:#ffffcc;font-weight:700}.prtb tr.tt td[colspan]{background:#ffffcc}
 .prsg{display:flex;justify-content:space-between;margin:70px 60px 0;font-size:17px}.prsg div{text-align:center;width:220px}.prsg i{display:block;border-bottom:2px dotted #000;margin-top:40px}
+
+.prtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.prtile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:220px;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s;text-align:right}
+.prtile:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.14);border-color:var(--acc,#1f6b47)}
+.prtile .prt-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.prtile .prt-h b{font-size:20px}
+.prtile .prt-n{background:linear-gradient(135deg,var(--acc,#1f6b47),#0d3a25);color:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.prtile .prt-n span{font-size:13px;opacity:.85}.prtile .prt-n b{font-size:26px;font-variant-numeric:tabular-nums}
+.prtile .prt-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.prtile .prt-g div{display:flex;flex-direction:column;font-size:12px;opacity:.9}.prtile .prt-g b{font-size:15px}
+.prtile .prt-f{font-size:12px;opacity:.7;margin-top:auto}
+.prtile.orph{border-style:dashed}.prtile.orph .prt-n{background:linear-gradient(135deg,#8a8a8a,#555)}
+.prback{align-items:center}
+@media(max-width:600px){.prtiles{grid-template-columns:1fr 1fr;gap:10px}.prtile{min-height:180px;padding:12px}.prtile .prt-n b{font-size:19px}.prtile .prt-h{flex-direction:column;align-items:flex-start}.prtile .prt-h b{font-size:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(function(){try{var t=localStorage.getItem("lj-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script></head>
@@ -1677,7 +1689,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.9.2';
+const LJ_VER='2.9.3';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -3120,6 +3132,28 @@ window.prPrint=prPrint;
  V.payroll.bind=()=>{_b&&_b();const p=document.getElementById('prPr'),d=document.getElementById('prPdf');if(p)p.onclick=()=>prPrint('print');if(d)d.onclick=()=>prPrint()}}
 {const _e=editEmp;editEmp=function(i){_e(i);const ov=[...document.querySelectorAll('.ov')].pop();const g=ov&&ov.querySelector('.grid');if(!g)return;const e=i!=null?S.employees[i]:{};
  g.insertAdjacentHTML('beforeend',[['iqama','رقم الهوية/الإقامة'],['nat','الجنسية'],['spons','الكفالة']].map(([k,l])=>`<label>${l}<input data-k="${k}" value="${esc(e[k]||'')}" ${k==='spons'?'list="sponsL"':''}></label>`).join('')+'<datalist id="sponsL"><option>على الكفالة</option><option>خارج الكفالة</option><option>على التأمينات</option></datalist>')}}
+
+
+/* lj-prtiles */
+{const AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ const mName=m=>{const [y,mm]=String(m).split('-');return (AR[(+mm||1)-1]||m)+' '+y};
+ PR.grid=true;PR.cnt=-1;
+ const _v=V.payroll,_b=V.payroll.bind;
+ V.payroll=()=>{if(PR.cnt>=0&&S.payroll.length>PR.cnt){PR.grid=false;PR.cnt=-1}
+  const h=_v();const k=h.indexOf('<div class="bar"><label>مسير شهر');if(k<0)return h;
+  if(!PR.grid)return h.slice(0,k)+'<div class="bar prback"><button id="prAll">→ كل المسيرات</button><b style="font-size:17px">مسير '+mName(PR.m)+'</b></div>'+h.slice(k);
+  const runs=S.payroll.slice().sort((a,b)=>a.month<b.month?1:-1);
+  const tiles=runs.map(r=>{const t=r.rows.reduce((s,x)=>{const c=prRow(x);s.g+=c.gross;s.d+=c.ded;s.n+=c.net;s.p+=x.paid||0;return s},{g:0,d:0,n:0,p:0});const rem=t.n-t.p;
+   const st=r.je?(rem>0.004?'<span class="tag">مرحّل · متبقي '+fmt(rem)+'</span>':'<span class="tag ok">مرحّل ومسدد</span>'):'<span class="tag warn">غير مرحّل</span>';
+   return `<button class="prtile" data-prm="${r.month}"><div class="prt-h"><b>${mName(r.month)}</b>${st}</div><div class="prt-n"><span>صافي الرواتب</span><b>${fmt(t.n)}</b></div><div class="prt-g"><div><span>المستحق</span><b>${fmt(t.g)}</b></div><div><span>الاستقطاعات</span><b>${fmt(t.d)}</b></div><div><span>المدفوع</span><b>${fmt(t.p)}</b></div><div><span>الموظفون</span><b>${r.rows.length}</b></div></div>${r.je?`<div class="prt-f">قيد الاستحقاق رقم ${r.je}</div>`:''}</button>`}).join('');
+  const have=new Set(runs.map(r=>r.month)),orph={};
+  LINES.forEach(l=>{if(l.a===set().accrued&&l.cr&&/رواتب|راتب|مسير/.test((l.doc||'')+' '+(l.m||''))){const m=ym(l.d);if(have.has(m))return;(orph[m]=orph[m]||{n:0,no:new Set()}).n+=l.cr;orph[m].no.add(l.no)}});
+  const ot=Object.keys(orph).sort().reverse().map(m=>`<button class="prtile orph" data-prno="${[...orph[m].no][0]}"><div class="prt-h"><b>${mName(m)}</b><span class="tag warn">قيد بدون مسير</span></div><div class="prt-n"><span>رواتب مستحقة في القيود</span><b>${fmt(orph[m].n)}</b></div><div class="prt-f">القيد ${[...orph[m].no].join('، ')} · اضغط لعرض القيد</div></button>`).join('');
+  const T=`<h3 style="margin:4px 0 10px">مسيرات الرواتب</h3><div class="prtiles">${tiles}${ot}${!tiles&&!ot?'<p>لا يوجد مسير. أنشئ مسير شهر جديد.</p>':''}</div>`;const j=h.indexOf('<div class="card"><h3 style="margin:0 0 8px">الموظفون');const H=h.slice(0,k);return j>=0&&j<k?H.slice(0,j)+T+H.slice(j):H+T};
+ V.payroll.bind=()=>{const nr=document.getElementById('newRun');if(nr)nr.addEventListener('click',()=>{PR.cnt=S.payroll.length},true);if(PR.grid){try{_b&&_b()}catch(e){}
+   document.querySelectorAll('[data-prm]').forEach(b=>b.onclick=()=>{PR.m=b.dataset.prm;PR.grid=false;route()});
+   document.querySelectorAll('[data-prno]').forEach(b=>b.onclick=()=>openEntry(+b.dataset.prno));return}
+  _b&&_b();const a=document.getElementById('prAll');if(a)a.onclick=()=>{PR.grid=true;route()}}}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
