@@ -1751,7 +1751,7 @@ window.renumberAll=renumberAll;window.planEntries=planEntries;window.planAccount
 })();
 
 /* ============ lj-update ============ */
-const LJ_VER='2.9.5';
+const LJ_VER='2.9.6';
 function ljAutoApply(fn){/* lj-stay3: التحديث يتطبق بس أول ما البرنامج يفتح (قبل ما تلمسه)، ومايعملش ريلود وهو مفتوح أبداً */if(!window.__ljTouched&&performance.now()<15000){try{sessionStorage.setItem('lj-pos',JSON.stringify({h:location.hash,y:scrollY}))}catch(e){}fn()}}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{window.__ljTouched=1},{passive:true,once:true}));
 function updBanner(msg,fn){try{if(sessionStorage.getItem('lj-upd')!==msg){sessionStorage.setItem('lj-upd',msg);ljAutoApply(fn)}}catch(e){};let b=document.getElementById('ljupd');if(b)b.remove();b=document.createElement('div');b.id='ljupd';b.innerHTML='<span>'+msg+'</span><button class="btn">تحديث الآن</button><button class="x" aria-label="إغلاق">✕</button>';b.querySelector('.btn').onclick=fn;b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)}
@@ -3322,6 +3322,21 @@ function odBar(){let b=document.getElementById('odTop');if(!b){b=document.create
  const a=odApp(h),ht=document.querySelector('#main header.top h2');if(a&&ht&&!ht.querySelector('.odbc'))ht.insertAdjacentHTML('afterbegin',`<a class="odbc" href="#${a.p[0][0]}">${a.n}</a><span class="odsl"> / </span>`)}}
 window.ljOdoo=on=>{localStorage.setItem('lj-odoo',on?'1':'0');if(!on&&location.hash==='#apps')location.hash='dash';route()};
 {const _s=V.settings,_sb=V.settings.bind;V.settings=()=>_s()+`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">شكل البرنامج</h3><div class="bar"><button class="${odOn()?'':'p'}" id="odOff">الشكل القديم (القائمة الجانبية)</button><button class="${odOn()?'p':''}" id="odOnB">شكل أودو (التطبيقات)</button></div></div>`;V.settings.bind=()=>{_sb&&_sb();const a=document.getElementById('odOff'),b=document.getElementById('odOnB');if(a)a.onclick=()=>ljOdoo(false);if(b)b.onclick=()=>ljOdoo(true)}}
+
+
+/* lj-q4mig: نقل كل القيود قبل 1-10-2026 إلى 1-10-2026 مع حفظ تاريخ المستند في البيان (طلب المالك 2026-12-31)، مرة واحدة */
+const Q4D='2026-10-01';
+const dmy=d=>d?d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4):'';
+async function ljQ4Move(){const list=[...S.ent.values()].filter(e=>e.date<Q4D||e.lines.some(l=>l.d&&l.d<Q4D));if(!list.length)return {n:0};
+ const lt0=S.settings.lockTo||'';if(lt0)S.settings.lockTo='';let n=0;
+ try{for(const o of list){const e=JSON.parse(JSON.stringify(o));if(e.date<Q4D){e.dOrig=e.date;const tag='تاريخ المستند: '+dmy(e.date);if(!(e.memo||'').includes(tag))e.memo=(e.memo?e.memo+' · ':'')+tag;e.date=Q4D}
+  e.lines.forEach(l=>{if(l.d&&l.d<Q4D){l.dO=l.d;l.d=Q4D}});await saveEntry(e);n++}}
+ finally{if(lt0){S.settings.lockTo=lt0}}return {n}}
+window.ljQ4Move=ljQ4Move;window.ljQ4Info=()=>{const es=[...S.ent.values()];const e1=es.find(e=>e.dOrig);return {before:es.filter(e=>e.date<Q4D).length,moved:es.filter(e=>e.dOrig).length,lockTo:S.settings.lockTo||'',mig:S.settings.q4mig||'',sample:e1&&{no:e1.no,date:e1.date,memo:e1.memo,dOrig:e1.dOrig}}};
+window.ljQ4Undo=async()=>{const lt0=S.settings.lockTo||'';S.settings.lockTo='';let n=0;try{for(const o of [...S.ent.values()]){if(!o.dOrig&&!o.lines.some(l=>l.dO))continue;const e=JSON.parse(JSON.stringify(o));if(e.dOrig){e.date=e.dOrig;delete e.dOrig;e.memo=(e.memo||'').replace(/( · )?تاريخ المستند: \d\d-\d\d-\d{4}/,'')}e.lines.forEach(l=>{if(l.dO){l.d=l.dO;delete l.dO}});await saveEntry(e);n++}}finally{S.settings.lockTo=lt0}return n};
+{let tries=0;const run=async()=>{try{if(S.settings.q4mig)return true;if(typeof CL==='undefined'||!CL.client||!CL.user||CL.status!=='on'||!CL.lastAt)return false;if(!['owner','admin'].includes(myRole()))return true;
+ const r=await ljQ4Move();S.settings.q4mig=new Date().toISOString()+' n='+r.n;await saveSettings();try{await clSync()}catch(_){}route();toast('تم نقل '+r.n+' قيد لتاريخ 01-10-2026، وتاريخ المستند الأصلي مكتوب في البيان',8000);return true}catch(e){console.warn('q4mig',e);return false}};
+ const iv=setInterval(async()=>{if(++tries>120||await run())clearInterval(iv)},5000)}
 
 /* lj-logout */
 async function ljLogout(){const cl=typeof CL!=='undefined'&&CL.client&&CL.user;const pin=S.settings.pin;
